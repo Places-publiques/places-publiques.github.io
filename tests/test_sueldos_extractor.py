@@ -273,7 +273,7 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         self.assertEqual(ex["jornada"], "parcial (varias jornadas)")
 
     def test_el_fragmento_no_guarda_correos(self):
-        ex = sl.extraer("Retribució bruta anual: 30.000,00 €. Consultes a rrhh.persones@ajuntament-prova.cat "
+        ex = sl.extraer("Retribució bruta anual: 30.000,00 €. Consultes a plazas-publicas@example.invalid "
                         "o al telèfon de l'Ajuntament.")
         self.assertEqual(ex["bruto"], [30000.0])
         self.assertNotIn("@", ex["fragmento"])
