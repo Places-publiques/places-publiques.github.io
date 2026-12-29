@@ -168,8 +168,8 @@ python3 scripts/medir_extractor.py                   # precisión del extractor 
 - `.github/workflows/actualizar.yml` se ejecuta **cada día** (`17 5 * * *` UTC) y también a mano
   (`workflow_dispatch`). Tiene tres jobs:
   1. `actualizar` (`contents: write`): pasa los tests, ejecuta `fetch_plazas.py` y hace commit de
-     `site/data/` y `data-src/cido-documentos.json` solo si hay cambios, con la identidad
-     `Plazas públicas`.
+     `site/data/` y `data-src/cido-documentos.json` solo si hay cambios, con la identidad pública
+     del bot de Actions (`github-actions[bot]`), igual que el commit de `sueldos`.
   2. `sueldos` (`contents: write`, después de `actualizar`): instala `poppler-utils`, restaura
      `.cache/` (PDF de las bases y RLT) con `actions/cache` —clave `bases-v1-<hash de la caché del
      extractor>` y `restore-keys: bases-v1-`, así cada día parte de lo ya descargado—, ejecuta
@@ -180,13 +180,14 @@ python3 scripts/medir_extractor.py                   # precisión del extractor 
   3. `desplegar` (único con `pages: write` e `id-token: write`, entorno `github-pages`): con
      `!cancelled()` y `actualizar` correcto, publica `site/` si cambiaron las convocatorias o los
      sueldos, o si se lanzó a mano. Antes genera `site/data/sueldos.sqlite` desde los CSV
-     (`--solo-sqlite`; la SQLite no se versiona).
+     (`--solo-sqlite`; la SQLite no se versiona). Ese paso lleva `continue-on-error`: si falla, se
+     publica igual, sin la SQLite.
 - **Por qué el despliegue va en el mismo workflow:** un commit hecho con el `GITHUB_TOKEN` del propio
   workflow no dispara otros workflows por `push` (GitHub lo impide para evitar bucles). Si el
   despliegue dependiera solo de `pages.yml`, los datos nuevos se quedarían sin publicar.
 - `.github/workflows/pages.yml` despliega `site/` en cada push a `main` hecho por una persona
   (cambios de código o de documentación), después de pasar las dos baterías de tests; también genera
-  la SQLite de sueldos antes del artefacto.
+  la SQLite de sueldos antes del artefacto (sin bloquear la publicación si falla).
 - El test del `sueldos.json` publicado no exige que sus ids coincidan con `plazas.json`: si un día
   falla el job de sueldos, al día siguiente los tests (que corren antes de descargar) no bloquean las
   convocatorias. La construcción sí lo garantiza y se prueba con su salida.

@@ -48,7 +48,7 @@ jobs:
             echo "Sin cambios en los datos."
             echo "cambios=false" >> "$GITHUB_OUTPUT"
           else
-            git -c user.name="Plazas públicas" -c user.email="plazas-publicas@example.invalid" \
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Actualiza datos del CIDO"
             git push
             echo "cambios=true" >> "$GITHUB_OUTPUT"
@@ -95,7 +95,7 @@ jobs:
             echo "Sin cambios en los sueldos."
             echo "cambios=false" >> "$GITHUB_OUTPUT"
           else
-            git -c user.name="Plazas públicas" -c user.email="plazas-publicas@example.invalid" \
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Actualiza sueldos"
             git push
             echo "cambios=true" >> "$GITHUB_OUTPUT"
@@ -128,7 +128,9 @@ jobs:
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: "3.12"
+      # Si falla, se publican igual las convocatorias sin la SQLite (los CSV siguen ahí).
       - name: Generar la SQLite de sueldos desde los CSV (no se versiona)
+        continue-on-error: true
         run: python3 scripts/build_sueldos.py --solo-sqlite
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
