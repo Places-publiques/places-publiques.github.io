@@ -19,7 +19,7 @@ import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 4  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
+EXTRACTOR_VERSION = 5  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
@@ -548,6 +548,7 @@ P_JORNADA_PCT = re.compile(r"\bjornada\b[^.%\n]{0,40}?" + _NO_DECIMAL + r"(\d{1,
 P_JORNADA_HORAS = re.compile(_NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\s+"
                              r"(setmanals|a\s+la\s+setmana|per\s+setmana|semanales|a\s+la\s+semana|por\s+semana)\b",
                              re.I)
+P_CORREO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 P_REDUCCION = re.compile(r"reducci[óo]n?\s+(?:de\s+)?(?:la\s+)?$", re.I)
 P_FP = re.compile(r"tax[ae]s?|drets?\s+d.examen|derechos?\s+de\s+examen|autoliquidaci|tasa|ingr[ée]s|import\s+de\s+la\s+taxa|fiança|sanci|quota", re.I)
 
@@ -745,6 +746,7 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
         ex["fragmento"] = t1[max(0, p - 60):p + 240].strip()[:300]
     elif ex["cd"] and (m := P_CD_LINEA.search(t)):  # ficha ATRI: «Nivell: 21» en su propia línea
         ex["fragmento"] = re.sub(r"\s+", " ", t[max(0, m.start() - 120):m.end() + 240]).strip()[:300]
+    ex["fragmento"] = P_CORREO.sub("[correo]", ex["fragmento"])  # sin correos en los datos publicados
     ex["descartados"] = v["descartados"]
     ex["jornada"] = jornada_parcial(t1)
     return ex
