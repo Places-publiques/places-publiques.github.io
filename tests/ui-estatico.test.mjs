@@ -88,6 +88,12 @@ test('ids del DOM derivados con idDom, nunca con el id crudo', () => {
   assert.match(APP, /getElementById\(`c-\$\{idDom\(id\)\}`\)/);
 });
 
+test('teclado en el mapa: marcadores y grupos atienden Enter/Espacio (M1)', () => {
+  assert.match(APP, /m\.on\('keypress',/);
+  assert.match(APP, /clusters\.on\('clusterkeypress',/);
+  assert.match(APP, /esTeclaActivar\(/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

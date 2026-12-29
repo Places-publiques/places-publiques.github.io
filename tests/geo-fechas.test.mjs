@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { PLAZAS, HOY, MUNICIPIOS_JSON } from './datos-prueba.mjs';
 import {
   haversineKm, redondear3, formatoKm, claveDePunto, convocatoriasDePunto, agruparPorPunto,
-  municipioMasCercano, calcularDistancias, etiquetaPunto, enCataluna,
+  municipioMasCercano, calcularDistancias, etiquetaPunto, enCataluna, esTeclaActivar,
 } from '../site/js/geo.js';
 import {
   hoyISO, diasEntre, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos,
@@ -15,6 +15,14 @@ import { prepararRegistros } from '../site/js/filtros.js';
 const REGS = prepararRegistros(PLAZAS);
 
 describe('geo', () => {
+  test('teclas que activan marcadores y grupos: Enter y Espacio', () => {
+    for (const k of ['Enter', ' ', 'Spacebar']) assert.ok(esTeclaActivar({ key: k }), k);
+    for (const k of ['a', 'Tab', 'Escape', 'ArrowDown']) assert.ok(!esTeclaActivar({ key: k }), k);
+    assert.ok(esTeclaActivar({ keyCode: 13 }));
+    assert.ok(esTeclaActivar({ keyCode: 32 }));
+    assert.ok(!esTeclaActivar(null));
+  });
+
   test('haversine con valores conocidos', () => {
     assert.ok(Math.abs(haversineKm(0, 0, 1, 0) - 111.195) < 0.01);
     assert.equal(haversineKm(41.38, 2.17, 41.38, 2.17), 0);

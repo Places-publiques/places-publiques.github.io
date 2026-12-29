@@ -8,7 +8,7 @@ import {
 } from './js/fechas.js';
 import {
   calcularDistancias, municipioMasCercano, enCataluna, redondear3, etiquetaPunto,
-  convocatoriasDePunto, agruparPorPunto, LIMITES_CATALUNA,
+  convocatoriasDePunto, agruparPorPunto, LIMITES_CATALUNA, esTeclaActivar,
 } from './js/geo.js';
 import { prepararMunicipios, buscarMunicipios, normalizarNombre } from './js/texto.js';
 import {
@@ -520,6 +520,12 @@ function iniciarMapa() {
     iconCreateFunction: iconoCluster,
   });
   mapa.clusters.on('clusterclick', onClusterClick);
+  // Teclado: Leaflet solo abre con Enter los popups de bindPopup; aquí Enter/Espacio = clic.
+  mapa.clusters.on('clusterkeypress', (e) => {
+    if (!esTeclaActivar(e.originalEvent)) return;
+    e.originalEvent.preventDefault();
+    onClusterClick(e);
+  });
   map.addLayer(mapa.clusters);
   map.on('click', onClickMapa);
   map.on('popupopen', (e) => {
@@ -586,6 +592,11 @@ function crearMarcadores() {
     m.pk = r.pk;
     m.tipo = tipo;
     m.on('click', () => seleccionar(r.id, 'mapa'));
+    m.on('keypress', (e) => {
+      if (!esTeclaActivar(e.originalEvent)) return;
+      e.originalEvent.preventDefault();
+      seleccionar(r.id, 'mapa');
+    });
     mapa.marcadores.set(r.id, m);
   }
   mapa.firma = null;

@@ -72,7 +72,14 @@ export function municipioMasCercano(municipios, lat, lon) {
   return mejor;
 }
 
-export const LIMITES_CATALUNA = [[40.45, 0.10], [42.95, 3.40]];
+/** Enter o Espacio sobre un marcador o grupo enfocado: misma acción que el clic. */
+export function esTeclaActivar(ev) {
+  if (!ev) return false;
+  if (ev.key != null) return ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar';
+  return ev.keyCode === 13 || ev.keyCode === 32;
+}
+
+export const LIMITES_CATALUNA =[[40.45, 0.10], [42.95, 3.40]];
 
 export function enCataluna(lat, lon) {
   const [[s, o], [n, e]] = LIMITES_CATALUNA;
