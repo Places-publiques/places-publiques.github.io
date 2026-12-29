@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Convocatorias de empleo público vigentes en Cataluña, con filtros, mapa y distancias desde tu hogar. Datos del CIDO (Diputació de Barcelona).">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Plazas públicas · Cataluña</title>
+<link rel="preload" href="./data/plazas.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="./vendor/leaflet.markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#resultados">Saltar a la lista de plazas</a>
+<div class="page" id="page">
+  <header class="top">
+    <h1>Plazas públicas <span>· Cataluña</span></h1>
+    <div class="meta">
+      <span id="actualizado" class="upd"><span class="hide-m">Cargando datos…</span></span>
+      <span class="sep hide-m" aria-hidden="true">·</span>
+      <span class="hide-m">Fuente: <a href="https://cido.diba.cat/" target="_blank" rel="noopener">CIDO · Diputació de Barcelona</a></span>
+      <span class="sep about-txt" aria-hidden="true">·</span>
+      <button type="button" class="linklike about-txt" data-act="about">Acerca de</button>
+      <button type="button" class="icon-btn about-ico" data-act="about" aria-label="Acerca de, fuentes y atribuciones"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+    </div>
+  </header>
+
+  <main class="app" id="app" data-view="lista">
+    <!-- FILTROS -->
+    <aside class="filters" id="filtros" aria-labelledby="f-title">
+      <div class="f-head">
+        <h2 id="f-title">Filtros</h2>
+        <button type="button" class="icon-btn f-close" data-act="close-filters" aria-label="Cerrar filtros"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="f-body" id="fBody">
+        <fieldset class="f-group">
+          <legend>Distancia a tu hogar</legend>
+          <div id="kmBox"></div>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Estado</legend>
+          <div class="chips" data-f="estado"></div>
+          <p class="f-hint">«Pendiente»: anunciada, pero aún no se pueden presentar solicitudes.</p>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Plazo termina</legend>
+          <div class="chips" data-f="plazo">
+            <button type="button" class="chip" data-v="7" aria-pressed="false">En 7 días</button>
+            <button type="button" class="chip" data-v="30" aria-pressed="false">En 30 días</button>
+          </div>
+          <label class="f-hint f-date" for="fAntes">o antes del</label>
+          <input id="fAntes" type="date" class="txt">
+          <p class="f-hint">Las convocatorias sin fecha de cierre no entran en este filtro.</p>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Grupo</legend>
+          <div class="chips" data-f="grupo"></div>
+          <details class="f-help">
+            <summary>¿Qué es cada grupo?</summary>
+            <dl>
+              <dt>A1</dt><dd>Título universitario de grado (o licenciatura).</dd>
+              <dt>A2</dt><dd>Título universitario de grado (o diplomatura).</dd>
+              <dt>A (sin precisar A1/A2)</dt><dd>El CIDO no distingue el subgrupo. Aparece también al filtrar por A1 o por A2.</dd>
+              <dt>B</dt><dd>Técnico superior de FP.</dd>
+              <dt>C1</dt><dd>Bachillerato o técnico de FP.</dd>
+              <dt>C2</dt><dd>ESO o equivalente.</dd>
+              <dt>AP</dt><dd>Agrupaciones profesionales: sin titulación exigida.</dd>
+            </dl>
+          </details>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Tipo de ente</legend>
+          <div class="chips" data-f="ente"></div>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Tipo de vínculo</legend>
+          <div class="chips" data-f="vinculo"></div>
+          <p class="f-hint">Tal como lo indica el CIDO.</p>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Bolsa de trabajo</legend>
+          <div class="chips" data-f="bolsa">
+            <button type="button" class="chip" data-v="1" aria-pressed="false">Solo bolsas de trabajo</button>
+          </div>
+          <p class="f-hint">Indicador aparte: una bolsa puede ser de interinos, de laborales…</p>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Sistema de acceso</legend>
+          <div class="chips" data-f="acceso"></div>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend>Dónde</legend>
+          <div class="chips" data-f="prov"></div>
+          <label class="f-label f-sub" for="fLugar">Comarca o municipio</label>
+          <div class="combo">
+            <input id="fLugar" class="txt" type="text" role="combobox" aria-expanded="false" aria-controls="fLugarList" aria-autocomplete="list" autocomplete="off" placeholder="Ej.: Osona, Reus…">
+            <ul class="sugg" id="fLugarList" role="listbox" aria-label="Comarcas y municipios" hidden></ul>
+          </div>
+          <div class="chips chips-sel" id="fLugarSel"></div>
+          <p class="f-hint">Se aplica a la sede del ente. No afecta a las convocatorias estatales y sin ubicación.</p>
+        </fieldset>
+        <fieldset class="f-group">
+          <legend><label for="fNp">Número de plazas</label></legend>
+          <select id="fNp" class="sel">
+            <option value="0">Cualquiera</option><option value="2">2 o más</option><option value="5">5 o más</option><option value="10">10 o más</option>
+          </select>
+          <p class="f-hint">Las bolsas sin número de plazas no cuentan para un mínimo.</p>
+        </fieldset>
+      </div>
+      <div class="f-foot">
+        <button type="button" class="btn" data-act="clear">Limpiar filtros</button>
+        <button type="button" class="btn btn-primary f-apply" data-act="close-filters" id="applyBtn">Ver convocatorias</button>
+      </div>
+    </aside>
+
+    <!-- HERRAMIENTAS -->
+    <section class="tools" aria-label="Búsqueda y hogar">
+      <div class="search">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" class="sr">Buscar convocatorias</label>
+        <input id="q" type="search" placeholder="Buscar puesto, ente o municipio" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="home" id="homeBox"></div>
+      <div class="row only-mobile vbar">
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" data-act="view" data-v="lista" aria-pressed="true">Lista</button>
+          <button type="button" data-act="view" data-v="mapa" aria-pressed="false">Mapa</button>
+        </div>
+        <button type="button" class="btn" data-act="open-filters" aria-controls="filtros"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros <span class="badge" data-nf hidden></span></button>
+      </div>
+      <div id="avisos"></div>
+      <div class="active" id="active" aria-label="Filtros activos" hidden></div>
+      <div class="countbar">
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" class="btn btn-sm only-mid" data-act="open-filters" aria-controls="filtros">Filtros <span class="badge" data-nf hidden></span></button>
+          <label class="sort"><span class="lbl-txt">Orden</span>
+            <select id="sort">
+              <option value="plazo">Cierra antes</option>
+              <option value="dist">Más cerca</option>
+              <option value="pub">Más recientes</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="f-hint distnote" id="distnote" hidden></p>
+    </section>
+
+    <!-- LISTA -->
+    <section class="list" id="resultados" aria-label="Lista de convocatorias" tabindex="-1">
+      <ol class="cards" id="lista" aria-busy="true">
+        <li><div class="card skel" aria-hidden="true"><span></span><span></span><span></span></div></li>
+        <li><div class="card skel" aria-hidden="true"><span></span><span></span><span></span></div></li>
+        <li><div class="card skel" aria-hidden="true"><span></span><span></span><span></span></div></li>
+      </ol>
+      <div id="mas"></div>
+      <section class="nopoint" id="sinpunto" aria-labelledby="sp-title" hidden>
+        <h2 id="sp-title">Convocatorias estatales y sin ubicación <span class="sp-count" id="spCount"></span></h2>
+        <p class="f-hint">Cuerpos de ámbito estatal (destino en toda España) y convocatorias sin sede concreta en Cataluña. No salen en el mapa ni se filtran por distancia ni por lugar; el resto de filtros sí se aplica.</p>
+        <ol class="cards" id="listaSp"></ol>
+        <div id="masSp"></div>
+      </section>
+      <footer class="disclaimer" id="pie">
+        <p>Información orientativa recopilada del CIDO. Las bases y la ficha oficial son las que valen. Distancias en línea recta hasta la sede del ente convocante, no hasta el puesto.</p>
+        <p id="atribucion">Datos de convocatorias: <a href="https://cido.diba.cat/" target="_blank" rel="noopener">CIDO – Diputació de Barcelona</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>). Municipios: ICGC / Dades obertes de Catalunya (Llicència oberta d'ús d'informació – Catalunya). Mapa: © colaboradores de OpenStreetMap.</p>
+      </footer>
+    </section>
+
+    <!-- MAPA -->
+    <section class="map" id="mapa" aria-label="Mapa de convocatorias (la lista contiene la misma información)">
+      <div class="leaflet-host" id="leaflet"></div>
+      <div class="peek" id="peek" hidden></div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <div class="scrim" id="scrim" data-act="close-filters" hidden></div>
+</div>
+
+<!-- Diálogo «¿Dónde vives?» -->
+<dialog class="dlg" id="dlgHogar" aria-labelledby="dlg-t">
+  <button type="button" class="icon-btn dlg-x" data-act="close-home" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="dlg-t">¿Dónde vives?</h2>
+  <p class="sub">Lo usamos para centrar el mapa y calcular a qué distancia está cada convocatoria.</p>
+  <label class="f-label" for="hq">Escribe tu municipio</label>
+  <div class="combo">
+    <input id="hq" class="txt" type="text" role="combobox" aria-expanded="false" aria-controls="hl" aria-autocomplete="list" autocomplete="off" placeholder="Ej.: Manresa">
+    <ul class="sugg" id="hl" role="listbox" aria-label="Municipios" hidden></ul>
+  </div>
+  <div class="or">o bien</div>
+  <div class="opts">
+    <button type="button" class="btn" data-act="geo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Usar mi ubicación</button>
+    <button type="button" class="btn" data-act="pickmap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></svg>Tocar en el mapa</button>
+  </div>
+  <p class="geo-err" id="geoErr" role="alert" hidden></p>
+  <p class="privacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Se guarda <b>solo en este navegador</b> y no se envía a ningún sitio. Puedes quitarlo cuando quieras. Con «Usar mi ubicación» guardamos un punto aproximado (unos 100 m).</span></p>
+  <div class="row dlg-foot"><button type="button" class="btn" data-act="close-home">Cancelar</button></div>
+</dialog>
+
+<!-- Acerca de -->
+<dialog class="about" id="dlgAcerca" aria-labelledby="ab-t">
+  <button type="button" class="icon-btn dlg-x" data-act="close-about" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="ab-t">Acerca de</h2>
+  <div class="about-body">
+    <p>Buscador de convocatorias de empleo público vigentes en Cataluña (plazo abierto o pendiente de abrir): ayuntamientos, consells comarcals, diputaciones, Generalitat, universidades, Estado y otros entes. Es una herramienta informativa sin relación con ninguna administración.</p>
+    <h3>De dónde salen los datos</h3>
+    <p>Del <a href="https://cido.diba.cat/" target="_blank" rel="noopener">CIDO – Diputació de Barcelona</a>, a través de su API de datos abiertos, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Última actualización: <b id="abFecha">—</b>. El CIDO puede tardar unos días en catalogar una convocatoria. Las bases y la ficha oficial son las que valen.</p>
+    <p>Los datos se actualizan <b>a diario</b> de forma automática. Si la fecha de actualización tiene más de 4 días, la cabecera lo avisa: puede que la actualización esté fallando. Las convocatorias cuyo plazo ya ha terminado se ocultan en tu navegador.</p>
+    <p>Municipios: «Caps de municipi de Catalunya georeferenciats» (ICGC), <a href="https://analisi.transparenciacatalunya.cat/Sector-P-blic/Caps-de-municipi-de-Catalunya-georeferenciats/wpyq-we8x" target="_blank" rel="noopener">Dades obertes de Catalunya</a>, con la Llicència oberta d'ús d'informació – Catalunya (fuente actualizada el 27/11/2024).</p>
+    <h3>Ubicación y distancias</h3>
+    <p>Cada punto del mapa es la <b>sede del ente convocante</b>, no el lugar del puesto: las de la Generalitat o las universidades suelen caer en Barcelona aunque el puesto esté en otro sitio. Las distancias son <b>en línea recta</b> hasta esa sede. Las convocatorias estatales y las que no tienen sede en Cataluña van aparte, sin punto en el mapa.</p>
+    <h3>Privacidad</h3>
+    <p>Tu hogar se guarda <b>solo en tu navegador</b> (localStorage) y nunca va en la dirección de la página, así que compartir un enlace no revela dónde vives. Con «Usar mi ubicación» se guarda un punto aproximado (unos 100 m). No usamos cookies, analítica ni rastreadores. El mapa descarga las teselas de OpenStreetMap.</p>
+    <h3>Grupos</h3>
+    <p>A1 y A2: título universitario · A: A1 o A2 sin precisar · B: técnico superior de FP · C1: bachillerato o técnico de FP · C2: ESO · AP: agrupaciones profesionales, sin titulación exigida.</p>
+    <h3>Atribuciones</h3>
+    <ul>
+      <li>Mapa: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> (BSD-2) y Leaflet.markercluster (MIT).</li>
+      <li>Teselas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL).</li>
+      <li>Convocatorias: CIDO – Diputació de Barcelona (CC BY 4.0).</li>
+      <li>Municipios: ICGC / Dades obertes de Catalunya.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script src="./vendor/leaflet/leaflet.js" defer></script>
+<script src="./vendor/leaflet.markercluster/leaflet.markercluster.js" defer></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
