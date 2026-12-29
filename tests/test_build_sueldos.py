@@ -232,6 +232,25 @@ class TestContrato(Base):
             codigos = [r["codigo"] for r in csv.DictReader(f)]
         self.assertEqual(codigos, ["X123", "X125"])  # X124 ambiguo: descartado
 
+    def test_extraccion_dudosa_segun_la_medicion_del_holdout(self):
+        # sin medición fuera de muestra no se certifica el extractor: las cifras de bases se marcan
+        self.assertEqual(self.ejecutar(), 0)
+        d = self.sueldos()
+        self.assertIs(d["p"]["cido-100"]["extraccion_dudosa"], True)
+        self.assertNotIn("extraccion_dudosa", d["p"]["cido-104"])  # rpt: no sale del extractor de cifras
+        self.assertIsNone(d["meta"]["medicion_extractor"])
+        self.assertTrue(d["meta"]["extraccion_dudosa"])
+        # con precisión ≥ 90 % en CE y bruto, no
+        buena = {"muestra": "holdout", "n_etiquetadas": 10, "campos": {
+            c: {"vp": 9, "fp": 0, "fn": 1, "ambiguos": 0, "precision": 1.0, "recall": 0.9}
+            for c in ("cd", "ce", "bruto")}}
+        self.escribir_json(self.rutas.medicion, buena)
+        self.assertEqual(self.ejecutar(), 0)
+        d = self.sueldos()
+        self.assertNotIn("extraccion_dudosa", d["p"]["cido-100"])
+        self.assertEqual(d["meta"]["medicion_extractor"]["campos"]["bruto"]["precision"], 1.0)
+        self.assertFalse(d["meta"]["extraccion_dudosa"])
+
     def test_tasa_del_cruce_rpt_en_meta(self):
         plazas = PLAZAS + [
             # código que no está en la RLT y título idéntico a la denominación de X123: no cruza

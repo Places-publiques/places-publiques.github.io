@@ -47,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import medir_extractor as me  # noqa: E402
 import sueldos_lib as sl  # noqa: E402
 from fetch_plazas import escribir_si_cambia  # noqa: E402
 
@@ -127,6 +128,7 @@ CREATE TABLE convocatorias_sueldo (
   bruto_min_eur REAL CHECK (bruto_min_eur IS NOT NULL OR tipo = 'sin_dato'),
   bruto_max_eur REAL CHECK (bruto_max_eur IS NULL OR bruto_max_eur >= bruto_min_eur),
   incompleto INTEGER NOT NULL DEFAULT 0 CHECK (incompleto IN (0, 1)),
+  extraccion_dudosa INTEGER NOT NULL DEFAULT 0 CHECK (extraccion_dudosa IN (0, 1)),
   tipo TEXT NOT NULL CHECK (tipo IN ('bases','rpt','tabla','estimacion','sin_dato')),
   desglose_json TEXT NOT NULL, fuente_ids TEXT NOT NULL, fuente_url TEXT NOT NULL,
   extraccion_json TEXT, avisos TEXT, anio_tablas INTEGER NOT NULL, fecha_calculo TEXT NOT NULL,
@@ -149,12 +151,13 @@ COLUMNAS = {
     "puestos_rpt": ["ente_id", "anio", "codigo", "denominacion", "subgrupo", "nivel_cd", "ce_anual_eur",
                     "unidad_unidad_dep", "localidad", "cuerpos", "fuente_id"],
     "convocatorias_sueldo": ["id_cido", "ente_id", "subgrupo", "categoria", "nivel_cd", "ce_anual_eur",
-                             "bruto_publicado_eur", "bruto_min_eur", "bruto_max_eur", "incompleto", "tipo",
+                             "bruto_publicado_eur", "bruto_min_eur", "bruto_max_eur", "incompleto",
+                             "extraccion_dudosa", "tipo",
                              "desglose_json", "fuente_ids", "fuente_url", "extraccion_json", "avisos",
                              "anio_tablas", "fecha_calculo"],
     "bases_cache": ["id_doc", "id_cido", "url", "formato", "sha256", "chars", "extraido_json", "fecha"],
 }
-ENTEROS = {"anio", "nivel", "nivel_cd", "tiene_rpt", "chars", "anio_tablas", "incompleto"}
+ENTEROS = {"anio", "nivel", "nivel_cd", "tiene_rpt", "chars", "anio_tablas", "incompleto", "extraccion_dudosa"}
 REALES = {"importe_eur", "importe_anual_eur", "ce_anual_eur", "bruto_publicado_eur", "bruto_min_eur",
           "bruto_max_eur"}
 
@@ -173,6 +176,8 @@ class Rutas:
         self.cache_json = raiz / "data-src" / "cache" / "bases-extraido.json"
         self.cache_dir = raiz / ".cache"
         self.salida = raiz / "site" / "data"
+        self.etiquetas_holdout = raiz / "tests" / "fixtures" / "sueldos" / "etiquetas-holdout.csv"
+        self.medicion = raiz / "data-src" / "medicion-extractor.json"
         for k, v in otras.items():
             setattr(self, k, Path(v))
 
@@ -699,8 +704,9 @@ def departamentos_fuera_de_lista(plazas: list[dict], vi_entes) -> list[str]:
 
 
 def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_datos: str,
-              parcial: bool, estado_rlt: str) -> dict:
+              parcial: bool, estado_rlt: str, medicion: dict | None = None) -> dict:
     anio = tablas.anio
+    dudosa = me.dudosa(medicion)  # regla 9: precisión fuera de muestra < 90 % → «compruébalo»
     rpt = rpt_por_codigo(rlt)
     p, filas_conv, entes, bases_fuentes, filas_cache = {}, [], {}, {}, []
     conteo = {t: 0 for t in sl.TIPOS + (sl.TIPO_SIN_DATO,)}
@@ -747,6 +753,9 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
         entrada = {"min": r["min"], "max": r["max"], "tipo": r["tipo"], "fuente_url": r["fuente_url"]}
         if r.get("incompleto"):
             entrada["incompleto"] = True
+        dudosa_r = dudosa and r["tipo"] == "bases"
+        if dudosa_r:
+            entrada["extraccion_dudosa"] = True
         if r["desglose"]:
             entrada["desglose"] = r["desglose"]
         if r["avisos"]:
@@ -756,7 +765,7 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
             "id_cido": reg["id"], "ente_id": ente_id, "subgrupo": r["subgrupo"], "categoria": r["categoria"],
             "nivel_cd": r["nivel_cd"], "ce_anual_eur": r["ce_anual"], "bruto_publicado_eur": r["bruto_publicado"],
             "bruto_min_eur": r["min"], "bruto_max_eur": r["max"], "incompleto": 1 if r.get("incompleto") else 0,
-            "tipo": r["tipo"],
+            "extraccion_dudosa": 1 if dudosa_r else 0, "tipo": r["tipo"],
             "desglose_json": _dumps(r["desglose"]), "fuente_ids": _dumps(fuentes), "fuente_url": r["fuente_url"],
             "extraccion_json": _dumps({k: ex[k] for k in ("cd", "ce", "bruto", "metodo")}) if ex else None,
             "avisos": "; ".join(r["avisos"]) or None, "anio_tablas": anio, "fecha_calculo": fecha_datos})
@@ -789,6 +798,7 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
         "n_con_sueldo": len(p) - conteo[sl.TIPO_SIN_DATO], "n_sin_dato": conteo[sl.TIPO_SIN_DATO],
         "parcial": bool(parcial), "rlt": estado_rlt.split(" (")[0],
         "cruce_rpt": dict(cruce, metodo="solo por código de puesto (sin coincidencia por nombre)"),
+        "medicion_extractor": medicion, "extraccion_dudosa": dudosa,
         "trienio_anual": trienios,
         "nota": ("Bruto anual sin trienios, productividad ni pluses. "
                  "tipo: bases (cifra de las bases), rpt (RLT del puesto), tabla (tablas oficiales), "
@@ -1049,8 +1059,9 @@ def ejecutar(rutas: Rutas, *, limite=None, presupuesto_min=None, sin_red=False, 
     rutas.cache_json.parent.mkdir(parents=True, exist_ok=True)
     escribir_si_cambia(rutas.cache_json, serializar_cache(cache))
 
+    medicion = me.actualizar(rutas.etiquetas_holdout, cache, rutas.medicion)
     rlt, estado_rlt = cargar_rlt(rutas, desc, sin_red, tablas.anio, log=log)
-    datos = construir(plazas, docs, cache, tablas, rlt, fecha_datos, est["parcial"], estado_rlt)
+    datos = construir(plazas, docs, cache, tablas, rlt, fecha_datos, est["parcial"], estado_rlt, medicion)
     try:
         comprobar_guardarrail(datos["meta"]["conteo_por_tipo"], rutas.salida / "sueldos.json")
     except GuardarrailError as exc:
