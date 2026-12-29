@@ -542,8 +542,10 @@ def procesar_bases(plazas: list[dict], docs: dict, cache: dict, tablas: sl.Tabla
         cands = docs.get(reg["id"]) or []
         if not cands:
             continue
-        cand = cands[0]
         e = cache.get(reg["id"])
+        # si la caché se obtuvo con otro candidato (el primero falló), ese es el documento vigente
+        cand = next((c for c in cands if e and e.get("estado") == "ok" and c["id_doc"] == e.get("id_doc")),
+                    cands[0])
         if vigente(e, cand):
             est["en_cache"] += 1
             continue

@@ -411,6 +411,27 @@ class TestCachePorId(Base):
         self.assertEqual(fetch.llamadas, ["https://bop.example.cat/105.pdf"] * 1)  # el más reciente primero
         self.assertTrue(self.sueldos()["meta"]["parcial"])
 
+    def test_caché_obtenida_con_el_segundo_candidato_es_vigente(self):
+        # el primer documento falló y la caché guarda el segundo: no hay que volver a descargar
+        segundo = {"id_doc": "d106b", "fase": "Bases", "fecha": "2026-12-01", "pdf": "https://bop.example.cat/106b.pdf"}
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": dict(DOCS, **{"cido-106": doc(106) + [segundo]})})
+        e = bs.entrada_cache(segundo, segundo["pdf"], "pdf", "0" * 64, "texto", sl.extraccion_vacia(), "2026-12-02")
+        cache = dict(CACHE, **{"cido-106": e})
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        fetch = FetchFalso(error=OSError("red caída"))
+        self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch)[0]), 0)
+        self.assertEqual(fetch.llamadas, [])
+        self.assertFalse(self.sueldos()["meta"]["parcial"])
+        # y con una versión nueva del extractor se reextrae sin red desde el fichero del segundo
+        cache["cido-106"] = dict(e, extractor=sl.EXTRACTOR_VERSION - 1)
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        pdf = self.rutas.cache_dir / "bases" / "d106b.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"%PDF-1.4 falso")
+        self.assertEqual(self.ejecutar(pdftotext=lambda ruta: "Retribució bruta anual: 41.000,00 €"), 0)
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-106"]["extractor"], sl.EXTRACTOR_VERSION)
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-106"]["id_doc"], "d106b")
+
     def test_solo_ids_descarga_solo_esas(self):
         docs = dict(DOCS, **{"cido-102": doc(102), "cido-105": doc(105)})
         self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
