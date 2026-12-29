@@ -112,8 +112,14 @@ avisa cuando la actualización lleva más de 4 días sin terminar bien.
   se publica), `ce_referencia_p90` (solo referencia, no es cifra oficial del puesto), `jornada`
   (jornada parcial: «50 %», «20 h/setmana»…), o `sueldo` y `complemento_grupo` para el VI Conveni.
 - Jornada parcial: si consta, `desglose.jornada` y un aviso; si la cifra sale de las tablas, el aviso
-  dice que es a jornada completa. La web la muestra junto a la cifra y, al ordenar por sueldo, la
-  marca en la propia fila (no se mezcla en silencio).
+  dice que es a jornada completa. La web la muestra junto a la cifra y, al ordenar por sueldo, pone
+  las de jornada parcial detrás de las de jornada completa y lo dice junto al contador (no se mezclan
+  en silencio).
+- Cómo lo lee la web (`site/js/sueldos.js`, `infoSueldo`): solo acepta los cinco `tipo`, importes
+  numéricos finitos entre 0 y 1.000.000 con `min ≤ max`, `fuente_url` http(s), avisos de texto
+  (máx. 10, 300 caracteres) y los campos conocidos del desglose; una entrada que no cumple se trata
+  como «Sin sueldo calculable». Una clave que no esté en `plazas.json` se ignora (por ejemplo, si
+  `sueldos.json` va un día por detrás).
 - `fuente_url`: siempre `http(s)`, la más específica (bases > fila de la RLT > tabla).
 - `avisos` (opcional): «CE no publicado», «Varios importes: consulta las bases», «periodicidad del CE
   no consta…», «grupo sin precisar», «dos jornadas: se muestran las dos cifras», «jornada parcial…»…
@@ -129,7 +135,9 @@ avisa cuando la actualización lleva más de 4 días sin terminar bien.
 
 ## `sueldos-tablas.json`
 
-Referencias para consultar sueldos sin convocatoria concreta; cada fila lleva `fuente_url`:
+Lo lee solo la página `sueldos.html` (carga perezosa: la portada no lo pide). Referencias para
+consultar sueldos sin convocatoria concreta; cada fila lleva `fuente_url` (salvo los entes sin
+ninguna cifra):
 `subgrupos` (sueldo, extras, trienio anual, rangos p10–p50–p90 de la RLT), `niveles_cd` (1–30),
 `taula_general` (subgrupo, nivel, CE anual y bruto de la Generalitat), `laborales_vi_conveni`,
 `mossos`, `cuerpos_rlt` y `departamentos_rlt` (n.º de puestos, CD mínimo y máximo, bruto
