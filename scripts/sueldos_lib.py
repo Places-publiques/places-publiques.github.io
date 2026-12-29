@@ -35,6 +35,8 @@ TIPO_SIN_DATO = "sin_dato"
 # aplica a vínculo funcionario (carrera o interino) de estos tipos de ente.
 VINCULOS_ESTIMACION = ("funcionario_carrera", "funcionario_interino")
 ENTES_ESTIMACION = ("generalitat", "ayuntamiento", "consell_comarcal", "diputacion")
+ENTES_LOCALES = ("ayuntamiento", "consell_comarcal", "diputacion")
+VINCULOS_LABORALES = ("laboral", "laboral_temporal")
 AVISO_ESTIMACION = "referencia: Generalitat (administración general, funcionarios)"
 AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente: consulta las bases"
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
@@ -474,7 +476,11 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
             return sin_dato()
         # 3a) tabla: las bases dan solo el CD. No es un sueldo cerrado: «desde» el mínimo sin CE,
         #     sin máximo; el p90 del CE de la taula general solo va como referencia en el desglose.
-        if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
+        #     Al personal laboral de entes locales no se le supone el sueldo base de funcionario
+        #     (decisión m3): sin importe en las bases, va a «sin_dato» aunque haya CD.
+        laboral_local = te in ENTES_LOCALES and reg.get("v") in VINCULOS_LABORALES
+        if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30 \
+                and not laboral_local:
             b = bruto_funcionario(t, amb, sub, cds[0], None)
             p90 = p90_rango(t.ce_taula(sub, cds[0]))
             desglose = dict(b["desglose"], ce=None)
