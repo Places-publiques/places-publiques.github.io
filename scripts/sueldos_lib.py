@@ -327,7 +327,8 @@ def ambito_tabla(tipo_ente: str | None) -> str:
 
 
 def extraccion_vacia(url=None, **extra) -> dict:
-    ex = {"url": url, "formato": None, "cd": [], "ce": [], "ce_puntos": [], "ce_pagas": [], "bruto": [], "grupo": [],
+    ex = {"url": url, "formato": None, "cd": [], "ce": [], "ce_puntos": [], "ce_pagas": [], "bruto": [],
+          "brutos_jornada": [], "grupo": [],
           "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "jornada": None, "codigos_lloc": [],
           "metodo": "documento", "fragmento": "", "avisos": [], "descartados": 0}
     ex.update(extra)
@@ -356,6 +357,9 @@ def estimacion_aplicable(reg: dict) -> bool:
     return reg.get("v") in VINCULOS_ESTIMACION and reg.get("te") in ENTES_ESTIMACION
 
 
+_JORNADA_DE_LAS_BASES = object()  # salida(): por defecto, la jornada parcial extraída de las bases
+
+
 def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | None:
     """Entrada de sueldo de una convocatoria o None si no hay grupo preciso.
 
@@ -377,8 +381,9 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
     base = {"subgrupo": sub, "nivel_cd": None, "ce_anual": None, "bruto_publicado": None,
             "categoria": None, "fuentes": []}
 
-    def salida(tipo, mn, mx, desglose, fuente_url, fuentes):
-        jornada = ex.get("jornada") if ex else None
+    def salida(tipo, mn, mx, desglose, fuente_url, fuentes, jornada=_JORNADA_DE_LAS_BASES):
+        if jornada is _JORNADA_DE_LAS_BASES:
+            jornada = ex.get("jornada") if ex else None
         if jornada and tipo != TIPO_SIN_DATO:  # Regla 5: la jornada va junto a la cifra
             desglose = dict(desglose, jornada=jornada)
             if base["bruto_publicado"] is None:
@@ -419,6 +424,15 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
             if len(brutos) == 2:
                 avisos.append("dos jornadas: se muestran las dos cifras")
             base["bruto_publicado"] = brutos[-1]
+            pares = ex.get("brutos_jornada") or []
+            if len(brutos) == 2 and len(pares) == 2 and sorted(p[0] for p in pares) == brutos:
+                # J-B2: cada importe con su jornada. La jornada que acompaña a la cifra (la que
+                # usan el filtro y el orden, el máximo) es la del importe mayor, solo si es parcial.
+                horas = a_decimal(str(pares[0][1]).split(" ")[0])
+                return salida("bases", Decimal(str(brutos[0])), Decimal(str(brutos[-1])),
+                              {"jornadas": [{"jornada": j, "bruto": b} for b, j in pares]},
+                              url_bases, fuente_bases + _fuentes_tabla(amb),
+                              jornada=pares[0][1] if horas < 35 else None)
             if len(cds) == 1:
                 base["nivel_cd"] = cds[0]
             desglose = {}
@@ -592,6 +606,9 @@ P_BRUTO = [
 ]
 # Segunda cifra por jornada: «… o 46.776,44 € per a una jornada de 35 hores»
 P_BRUTO_JORNADA = re.compile(r"\bo\s+" + NUM + EUR + r"\s*(?:euros?\s*)?(?:bruts?\s+)?(?:per\s+a\s+una|para\s+una|en)\s+jornada\s+de\s+\d", re.I)
+# Importe con su jornada entre paréntesis: «38.658,26 € ( jornada 37,5 h) 25.772,17 € ( jornada 25 h)»
+P_BRUTO_PAR_JORNADA = re.compile(NUM + EUR + r"\s*\(\s*(?:per\s+a\s+una\s+|para\s+una\s+|en\s+)?jornada\s+(?:de\s+)?"
+                                 r"(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\b[^()]{0,30}\)", re.I)
 P_HORAS = re.compile(r"\b(\d{2})(?:[.,]\d+)?\s*(?:hores|horas|h)\b", re.I)
 P_TABLA_BASES = re.compile(r"(?:sou\s+base|sueldo\s+base|salari\s+base)(?:(?!\n\n).){0,200}?\bCD\b(?:(?!\n\n).){0,60}?\bCE\b", re.I | re.S)
 P_GRUPO = re.compile(r"\b(?:grup|grupo|subgrup|subgrupo)\s*(?:de\s+classificació\s*|profesional\s*)?[:\-]?\s*(A1|A2|C1|C2|AP|E|B)\b", re.I)
@@ -805,6 +822,7 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
         for c in brutos_ctx:
             horas |= set(P_HORAS.findall(c))
         ex["jornadas"] = len(horas) >= 2 or bool(re.search(r"jornada.{0,80}jornada", " ".join(brutos_ctx), re.I))
+    _brutos_con_jornada(t1, ex)
     ex["ce_pagas"] = _ce_pagas(t1, {c[0] for c in ex["ce"]})
     ex["ce_puntos"] = _ce_puntos(t1, titulo)
     ex["grupo"] = sorted({_subgrupo(g) for g in P_GRUPO.findall(t1)})
@@ -821,6 +839,31 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
     ex["descartados"] = v["descartados"]
     ex["jornada"] = jornada_parcial(t1)
     return ex
+
+
+def _brutos_con_jornada(t1: str, ex: dict) -> None:
+    """Pares «importe € (jornada N h)». Con dos pares de horas e importes distintos, coherentes
+    (más horas, más importe) y que sean todos los brutos del documento, cada importe queda atado a
+    su jornada en ``brutos_jornada`` (de mayor a menor). Si no, los importes cuentan como varios."""
+    pares = {}
+    for m in P_BRUTO_PAR_JORNADA.finditer(t1):
+        v = a_decimal(m.group(1))
+        h = a_decimal(m.group(2).replace(".", ","))
+        if v is None or not (8000 <= v <= 150000) or not h or not (0 < h <= 40):
+            continue
+        if P_FP.search(t1[max(0, m.start() - 40):m.end()]):
+            continue
+        pares.setdefault(round(float(v), 2), set()).add((h, m.group(2).replace(".", ",")))
+    if not pares:
+        return
+    ex["bruto"] = sorted(set(ex["bruto"]) | set(pares))
+    lista = sorted(((v, next(iter(hs))) for v, hs in pares.items() if len(hs) == 1), reverse=True)
+    if (len(pares) == 2 and len(lista) == 2 and ex["bruto"] == sorted(pares)
+            and lista[0][1][0] > lista[1][1][0]):
+        ex["brutos_jornada"] = [[v, f"{txt} h/setmana"] for v, (_, txt) in lista]
+        ex["jornadas"] = True
+    else:
+        ex["jornadas"] = False
 
 
 def _ce_pagas(t1: str, valores: set) -> list[int]:
