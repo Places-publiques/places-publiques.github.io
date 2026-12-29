@@ -503,7 +503,7 @@ def texto_local(cand: dict, dir_docs: Path, pdftotext) -> str | None:
 
 # ─────────────────────────────── Caché del extractor ───────────────────────────────
 
-CAMPOS_VALORES = ("cd", "ce", "bruto", "grupo", "jornadas", "jornada", "vi_conveni", "subgrupo_vi", "codigos_lloc",
+CAMPOS_VALORES = ("cd", "ce", "ce_puntos", "bruto", "grupo", "jornadas", "jornada", "vi_conveni", "subgrupo_vi", "codigos_lloc",
                   "avisos", "metodo", "descartados")
 
 

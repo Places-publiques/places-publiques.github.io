@@ -42,6 +42,7 @@ AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente:
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
 AVISO_CE_SIN_PERIODICIDAD = "periodicidad del CE no consta: se trata como CE no publicado"
 AVISO_VARIOS = "Varios importes: consulta las bases"
+AVISO_CE_PUNTOS = "CE en puntos, no convertido"
 AVISO_CD_FUERA = "nivel de CD fuera del intervalo del subgrupo: no se usa"
 AVISO_JORNADA_MIXTA = ("jornada parcial: el CE de las bases no se suma al sueldo y al CD de las tablas "
                        "(son de otra jornada)")
@@ -325,7 +326,7 @@ def ambito_tabla(tipo_ente: str | None) -> str:
 
 
 def extraccion_vacia(url=None, **extra) -> dict:
-    ex = {"url": url, "formato": None, "cd": [], "ce": [], "bruto": [], "grupo": [],
+    ex = {"url": url, "formato": None, "cd": [], "ce": [], "ce_puntos": [], "bruto": [], "grupo": [],
           "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "jornada": None, "codigos_lloc": [],
           "metodo": "documento", "fragmento": "", "avisos": [], "descartados": 0}
     ex.update(extra)
@@ -484,7 +485,12 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
             b = bruto_funcionario(t, amb, sub, cds[0], None)
             p90 = p90_rango(t.ce_taula(sub, cds[0]))
             desglose = dict(b["desglose"], ce=None)
-            avisos.append("CE no publicado")
+            puntos = sorted(set(ex.get("ce_puntos") or []))
+            if len(puntos) == 1:  # m1: el CE viene en puntos; no se convierte a euros
+                desglose["ce_puntos"] = puntos[0]
+                avisos.append(AVISO_CE_PUNTOS)
+            else:
+                avisos.append("CE no publicado")
             if p90 is not None:
                 desglose["ce_referencia_p90"] = q(p90 * 14)
                 avisos.append(AVISO_CE_REFERENCIA)
@@ -554,6 +560,10 @@ P_CONTEXTO_CD = re.compile(r"nivel|complement|retribu|dest[íi]|destino|\bsou\b|
 # Fichas ATRI por líneas: «Nivell: 21» o «Nivell: 24.3» (2 dígitos: «Nivell: 3.1» es nivel laboral)
 P_CD_LINEA = re.compile(r"(?mi)^\s*Nivell\s*:\s*(\d{2})(?:[.,]\d+)?\s*$")
 P_CE = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,120}?" + NUM + EUR, re.I | re.S)
+# CE en puntos (Reus: «Complement específic: 608 punts (20,97 euros/punt)»): no se convierte a euros.
+P_CE_PUNTOS = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,60}?(?<![\d.,])"
+                         r"((?:\d{1,3}(?:\.\d{3})+|\d{1,4})(?:,\d{1,2})?)\s*(?:punts|puntos)\b", re.I | re.S)
+P_POR_PUNTO = re.compile(r"\s*/\s*punt", re.I)
 # «CE: 1+ (860,38)»: código del puesto y el importe mensual entre paréntesis
 P_CE_PAREN = re.compile(r"\bCE\s*:\s*[\w+.]{1,6}\s*\(\s*" + NUM + r"\s*(?:€|euros?)?\s*\)")
 P_BRUTO = [
@@ -648,6 +658,8 @@ def _valores(t: str, t1: str, desde: int = 0, hasta: int | None = None) -> dict:
     for m in P_CE.finditer(seg):
         v = a_decimal(m.group(1))
         if v is None or v < 50:
+            continue
+        if P_POR_PUNTO.match(seg, m.end()):  # «60,50 euros/punt» es el valor del punto, no el CE
             continue
         frase = seg[max(0, m.start() - 80):m.end()]
         frase = frase[frase.rfind(". ") + 1:] if ". " in frase[:80] else frase
@@ -777,6 +789,7 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
         for c in brutos_ctx:
             horas |= set(P_HORAS.findall(c))
         ex["jornadas"] = len(horas) >= 2 or bool(re.search(r"jornada.{0,80}jornada", " ".join(brutos_ctx), re.I))
+    ex["ce_puntos"] = _ce_puntos(t1, titulo)
     ex["grupo"] = sorted({_subgrupo(g) for g in P_GRUPO.findall(t1)})
     ex["vi_conveni"] = bool(P_VI_CONVENI.search(t1))
     ex["subgrupo_vi"] = sorted({s.upper() for s in P_SUBGRUPO_VI.findall(t1)}) if ex["vi_conveni"] else []
@@ -791,6 +804,24 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
     ex["descartados"] = v["descartados"]
     ex["jornada"] = jornada_parcial(t1)
     return ex
+
+
+def _ce_puntos(t1: str, titulo: str | None) -> list[float]:
+    """Puntos de CE del documento; si hay varias cifras, solo las de la ventana del puesto."""
+    def puntos(seg):
+        vals = {a_decimal(x) for x in P_CE_PUNTOS.findall(seg)}
+        return sorted(float(v) for v in vals if v is not None and 0 < v < 10000)
+    todos = puntos(t1)
+    if len(todos) <= 1:
+        return todos
+    nucleo = _nucleo_titulo(titulo)
+    if not nucleo:
+        return todos
+    n1 = re.sub(r"/(?:a|as|es|ora|ra)\b", lambda m: " " * len(m.group(0)), normalizar_conservando(t1))
+    union = set()
+    for m in re.finditer(re.escape(nucleo), n1):
+        union.update(puntos(t1[max(0, m.start() - 150):m.start() + 1500]))
+    return sorted(union) if len(union) == 1 else todos
 
 
 def jornada_parcial(t1: str) -> str | None:
