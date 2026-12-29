@@ -257,6 +257,9 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
                       "Jornada de 35 hores setmanals.",
                       "En cas de jornada parcial, les retribucions seran proporcionals.",
                       "Curs de formació de 20 hores.",
+                      "Jornada laboral: 37, 5 hores setmanals",            # decimales partidos (casos reales)
+                      "Jornada laboral completa: 37’5 hores setmanals en horari flexible.",
+                      "Jornada del 37'5 % de dedicació docent?",
                       ""):
             self.assertIsNone(sl.extraer(texto)["jornada"], texto)
 

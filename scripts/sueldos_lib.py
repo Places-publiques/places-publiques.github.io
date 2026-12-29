@@ -19,7 +19,7 @@ import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 3  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
+EXTRACTOR_VERSION = 4  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
@@ -542,8 +542,10 @@ P_CODI_LLOC = re.compile(r"\bcodi\s+(?:del\s+)?lloc(?:\s+de\s+treball)?\s*[:\-]?
 P_CODI_ATRI = re.compile(r"\bCodi\s*:\s*(\d{7})\s+(?=(?:Grup|Subgrup|Nivell)\b)")
 # Jornada parcial: solo con cifra (porcentaje < 100 o menos de 35 horas semanales). La mención
 # genérica «en cas de jornada parcial…» no marca la plaza.
-P_JORNADA_PCT = re.compile(r"\bjornada\b[^.%\n]{0,40}?(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?)\s*%", re.I)
-P_JORNADA_HORAS = re.compile(r"(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\s+"
+# (?<!…): la cifra no puede ser la parte decimal de otra («37,5», «37, 5», «37’5»).
+_NO_DECIMAL = r"(?<![\d.,'’´])(?<!\d[.,'’´]\s)"
+P_JORNADA_PCT = re.compile(r"\bjornada\b[^.%\n]{0,40}?" + _NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*%", re.I)
+P_JORNADA_HORAS = re.compile(_NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\s+"
                              r"(setmanals|a\s+la\s+setmana|per\s+setmana|semanales|a\s+la\s+semana|por\s+semana)\b",
                              re.I)
 P_REDUCCION = re.compile(r"reducci[óo]n?\s+(?:de\s+)?(?:la\s+)?$", re.I)
