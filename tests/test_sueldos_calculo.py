@@ -575,5 +575,91 @@ class TestJB1PagasDelCE(unittest.TestCase):
         self.assertNotIn(AVISO_PAGAS, e["avisos"])
 
 
+# Texto real (pdftotext -layout) de las bases de cido-22722551 (CPNL, dos plazas de dos jornadas).
+TEXTO_22722551 = """S’ofereixen dues places de Tècnic/a de prevenció de riscos laborals, amb les
+dedicacions horàries següents:
+
+   •     Una plaça de 37,5 hores setmanals.
+   •     Una plaça de 25 hores setmanals.
+
+Tipus de contracte i retribucions
+   •     Contracte temporal d'interinitat per plaça vacant fins a la provisió amb caràcter
+         definitiu.
+   •     Retribució bruta anual: 38.658,26 € ( jornada 37,5 h)
+                                 25.772,17 € ( jornada 25 h)
+
+                                                                                           1
+Perfil sol·licitat
+  Titulació requerida:
+la candidatura a la plaça de 37,5 hores setmanals o a la de 25 hores setmanals.
+"""
+REG_22722551 = {"id": "cido-22722551", "t": "2 places de Tècnic de prevenció de riscos laborals",
+                "e": "Consorci per a la Normalització Lingüística (CNL)", "te": "generalitat",
+                "v": "laboral_temporal", "g": "A1"}
+URL_22722551 = ("https://www.cpnl.cat/media/upload/arxius/rh/"
+                "T%C3%A8cnic%20de%20prevenci%C3%B3%20de%20riscos%20laborals.pdf")
+
+
+class TestJB2DosImportesConSuJornada(unittest.TestCase):
+    """J-B2: «38.658,26 € (jornada 37,5 h) 25.772,17 € (jornada 25 h)»: cada importe con su
+    jornada; nunca un importe con la jornada de otro."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+        cls.ref = sl.referencias_tabla(cls.t)
+
+    def ex(self, texto=TEXTO_22722551):
+        ex = sl.extraer(texto, REG_22722551["t"], "A1", self.ref)
+        ex["url"] = URL_22722551
+        return ex
+
+    def test_el_extractor_capta_los_dos_importes_y_su_jornada(self):
+        ex = self.ex()
+        self.assertEqual(ex["bruto"], [25772.17, 38658.26])
+        self.assertTrue(ex["jornadas"])
+        self.assertEqual(ex["brutos_jornada"], [[38658.26, "37,5 h/setmana"], [25772.17, "25 h/setmana"]])
+
+    def test_se_publican_los_dos_importes_cada_uno_con_su_jornada(self):
+        e = sl.calcular_plaza(REG_22722551, self.ex(), self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 25772.17, 38658.26))
+        self.assertEqual(e["desglose"]["jornadas"], [{"jornada": "37,5 h/setmana", "bruto": 38658.26},
+                                                     {"jornada": "25 h/setmana", "bruto": 25772.17}])
+        # la cifra que usan el filtro y el orden (el máximo) es la de 37,5 h: no se marca como 25 h
+        self.assertNotIn("jornada", e["desglose"])
+        self.assertFalse([a for a in e["avisos"] if a.startswith("jornada parcial")], e["avisos"])
+
+    def test_si_las_dos_jornadas_son_parciales_la_del_maximo_va_junto_a_la_cifra(self):
+        texto = TEXTO_22722551.replace("37,5 h)", "30 h)").replace("37,5 hores", "30 hores")
+        e = sl.calcular_plaza(REG_22722551, self.ex(texto), self.t, {})
+        self.assertEqual(e["desglose"]["jornada"], "30 h/setmana")
+        self.assertEqual(e["desglose"]["jornadas"][0], {"jornada": "30 h/setmana", "bruto": 38658.26})
+
+    def test_sin_asociacion_coherente_varios_importes(self):
+        # más sueldo con menos horas: no se puede asociar sin duda → «Varios importes»
+        texto = TEXTO_22722551.replace("( jornada 37,5 h)", "( jornada 2X h)") \
+            .replace("( jornada 25 h)", "( jornada 37,5 h)").replace("( jornada 2X h)", "( jornada 25 h)")
+        ex = self.ex(texto)
+        self.assertEqual(ex["brutos_jornada"], [])
+        e = sl.calcular_plaza(REG_22722551, ex, self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None))
+        self.assertIn("Varios importes: consulta las bases", e["avisos"])
+
+    def test_otras_dos_jornadas_sin_par_importe_jornada_no_cambian(self):
+        # «… o 46.776,44 € per a una jornada de 35 hores» (cido-22545383): rango como antes
+        ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
+        ex.update(bruto=[46776.44, 50193.5], jornadas=True)
+        e = sl.calcular_plaza(reg(g="A1"), ex, self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 46776.44, 50193.5))
+        self.assertNotIn("jornadas", e["desglose"])
+
+    def test_la_cache_conserva_los_pares(self):
+        import build_sueldos as bs
+        ex = self.ex()
+        cand = {"id_doc": "22719977", "fecha": "2026-12-24"}
+        e = bs.entrada_cache(cand, URL_22722551, "pdf", "0" * 64, TEXTO_22722551, ex, "2026-12-29")
+        self.assertEqual(bs.extraccion_de_cache(e)["brutos_jornada"], ex["brutos_jornada"])
+
+
 if __name__ == "__main__":
     unittest.main()
