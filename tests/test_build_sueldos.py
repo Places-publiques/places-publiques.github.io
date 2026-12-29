@@ -6,6 +6,7 @@ Sin red real: la descarga se simula con un ``fetch`` inyectado.
 import csv
 import json
 import shutil
+import socket
 import sqlite3
 import sys
 import tempfile
@@ -485,6 +486,169 @@ class TestDescargaCortes(unittest.TestCase):
         self.assertIn("Sou base", bs.html_a_texto(h))
         self.assertEqual(bs.enlaces_pdf(h, "https://seu.example.cat/anunci/1"),
                          ["https://seu.example.cat/docs/bases.pdf"])
+
+
+def resolvedor(tabla):
+    """getaddrinfo falso: host → lista de IP (o excepción)."""
+    def resolver(host, puerto, *a, **k):
+        ips = tabla.get(host)
+        if ips is None:
+            raise socket.gaierror("no resuelve")
+        return [(socket.AF_INET6 if ":" in ip else socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, puerto))
+                for ip in ips]
+    return resolver
+
+
+class RespuestaFalsa:
+    def __init__(self, trozos, reloj=None, paso=0.0):
+        self.trozos = list(trozos)
+        self.reloj = reloj
+        self.paso = paso
+
+    def read1(self, n):
+        if self.reloj:
+            self.reloj.t += self.paso
+        return self.trozos.pop(0) if self.trozos else b""
+
+
+class TestDescargaSegura(unittest.TestCase):
+    """Regla 10: solo http(s) hacia hosts públicos, sin IP privadas ni redirecciones a ellas, con
+    tope de tamaño y de tiempo; pdftotext con timeout."""
+
+    PUBLICO = staticmethod(resolvedor({
+        "bop.example.cat": ["93.184.216.34"], "intranet.example.cat": ["10.1.2.3"],
+        "mixto.example.cat": ["93.184.216.34", "127.0.0.1"], "v6.example.cat": ["fd00::1"],
+        "localhost": ["127.0.0.1", "::1"]}))
+
+    def test_ip_literales_no_publicas(self):
+        for url in ("http://127.0.0.1/x", "http://10.0.0.5/", "http://172.16.3.4/", "http://169.254.169.254/latest",
+                    "http://100.64.0.1/", "http://0.0.0.0/", "http://224.0.0.1/", "http://[::1]/", "http://[fe80::1]/",
+                    "http://[fd12::1]/", "http://[::ffff:127.0.0.1]/", "https://2130706433/"):
+            with self.assertRaises(bs.DescargaError, msg=url):
+                bs.comprobar_destino(url, self.PUBLICO)
+        bs.comprobar_destino("https://93.184.216.34/bases.pdf", self.PUBLICO)
+
+    def test_resolucion_dns(self):
+        bs.comprobar_destino("https://bop.example.cat/a.pdf", self.PUBLICO)
+        for url in ("https://intranet.example.cat/a.pdf", "https://mixto.example.cat/a.pdf",
+                    "http://v6.example.cat/", "http://localhost:8080/", "https://no-existe.example.cat/"):
+            with self.assertRaises(bs.DescargaError, msg=url):
+                bs.comprobar_destino(url, self.PUBLICO)
+
+    def test_esquemas_y_urls_raras(self):
+        for url in ("file:///etc/passwd", "ftp://bop.example.cat/a", "javascript:alert(1)", "data:text/plain,x",
+                    "http:///sin-host", "http://bop.example.cat:99999/", ""):
+            with self.assertRaises(bs.DescargaError, msg=url):
+                bs.comprobar_destino(url, self.PUBLICO)
+
+    def test_redirecciones_hacia_hosts_no_publicos(self):
+        import urllib.request
+        h = bs.RedireccionSegura(self.PUBLICO)
+        req = urllib.request.Request("https://bop.example.cat/a")
+        for destino in ("http://127.0.0.1/admin", "http://intranet.example.cat/", "ftp://bop.example.cat/x",
+                        "file:///etc/passwd"):
+            with self.assertRaises(bs.DescargaError, msg=destino):
+                h.redirect_request(req, None, 302, "Found", {}, destino)
+        nuevo = h.redirect_request(req, None, 302, "Found", {}, "https://bop.example.cat/b.pdf")
+        self.assertEqual(nuevo.full_url, "https://bop.example.cat/b.pdf")
+        self.assertLessEqual(h.max_redirections, 5)
+
+    def test_la_conexion_comprueba_la_ip_real(self):
+        # contra el «DNS rebinding»: se verifica la IP del socket ya conectado
+        class Sock:
+            cerrado = False
+
+            def __init__(self, ip):
+                self.ip = ip
+
+            def getpeername(self):
+                return (self.ip, 443)
+
+            def close(self):
+                self.cerrado = True
+        s = Sock("10.0.0.7")
+        conectar = bs.conexion_publica(lambda *a, **k: s)
+        with self.assertRaises(bs.DescargaError):
+            conectar(("bop.example.cat", 443), 5, None)
+        self.assertTrue(s.cerrado)
+        s = Sock("93.184.216.34")
+        self.assertIs(bs.conexion_publica(lambda *a, **k: s)(("bop.example.cat", 443), 5, None), s)
+
+    def test_fetch_real_rechaza_loopback_sin_llegar_a_conectar(self):
+        import http.server
+        import threading
+        peticiones = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                peticiones.append(self.path)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"%PDF-1.4")
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+        hilo = threading.Thread(target=srv.serve_forever, daemon=True)
+        hilo.start()
+        try:
+            puerto = srv.server_address[1]
+            for url in (f"http://127.0.0.1:{puerto}/bases.pdf", f"http://localhost:{puerto}/bases.pdf"):
+                with self.assertRaises(bs.DescargaError, msg=url):
+                    bs.fetch_urllib(url, 5, 1000)
+            # y aunque el DNS mienta («público»), la IP real del socket lo delata
+            with self.assertRaises(bs.DescargaError):
+                bs.fetch_urllib(f"http://bop.example.cat:{puerto}/bases.pdf", 5, 1000,
+                                resolver=resolvedor({"bop.example.cat": ["93.184.216.34"]}),
+                                crear_conexion=lambda addr, *a, **k: socket.create_connection(
+                                    ("127.0.0.1", addr[1]), *a, **k))
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertEqual(peticiones, [])
+
+    def test_tope_de_tamano(self):
+        r = Reloj()
+        datos = bs.leer_acotado(RespuestaFalsa([b"a" * 10, b"b" * 10]), 20, 100, r)
+        self.assertEqual(len(datos), 20)
+        with self.assertRaises(bs.DescargaError):
+            bs.leer_acotado(RespuestaFalsa([b"a" * 10, b"b" * 11]), 20, 100, r)
+
+    def test_tope_de_tiempo_total(self):
+        r = Reloj()
+        lenta = RespuestaFalsa([b"x"] * 50, reloj=r, paso=10.0)  # goteo: cada trozo llega «a tiempo»
+        with self.assertRaises(bs.DescargaError):
+            bs.leer_acotado(lenta, 10_000, 120, r)
+        self.assertLessEqual(r.t, 140)
+        self.assertLessEqual(bs.TIEMPO_MAX_DESCARGA_S, 300)
+
+    def test_pdftotext_con_timeout(self):
+        import subprocess
+        llamadas = []
+
+        def run(cmd, **kw):
+            llamadas.append(kw)
+            raise subprocess.TimeoutExpired(cmd, kw.get("timeout"))
+        with self.assertRaises(bs.DescargaError):
+            bs.pdftotext_sistema(Path("x.pdf"), run=run)
+        self.assertTrue(0 < llamadas[0]["timeout"] <= 120)
+
+    def test_reextraccion_con_pdftotext_colgado_no_rompe_la_ejecucion(self):
+        b = Base("run")
+        b.setUp()
+        try:
+            cache = dict(CACHE)
+            cache["cido-106"] = dict(cache["cido-106"], extractor=sl.EXTRACTOR_VERSION - 1)
+            b.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+            pdf = b.rutas.cache_dir / "bases" / "d106.pdf"
+            pdf.parent.mkdir(parents=True)
+            pdf.write_bytes(b"%PDF-1.4 falso")
+
+            def colgado(ruta):
+                raise bs.DescargaError("pdftotext superó el tiempo máximo")
+            self.assertEqual(b.ejecutar(pdftotext=colgado), 0)
+        finally:
+            b.tearDown()
 
 
 if __name__ == "__main__":

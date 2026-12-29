@@ -26,11 +26,15 @@ import csv
 import datetime as dt
 import hashlib
 import html
+import http.client
 import io
+import ipaddress
 import json
 import os
 import re
+import socket
 import sqlite3
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -50,7 +54,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 UA = "plazas-publicas-cat/1.0 (datos abiertos)"
 RLT_URL = "https://analisi.transparenciacatalunya.cat/resource/cywt-i78c.csv?$limit=60000"
 MAX_BYTES = 30 * 1024 * 1024
-TIMEOUT_S = 45
+TIMEOUT_S = 45                # por operación de socket
+TIEMPO_MAX_DESCARGA_S = 120   # por documento, de principio a fin (contra el goteo lento)
+PDFTOTEXT_TIMEOUT_S = 120
+MAX_REDIRECCIONES = 5
 INTENTOS_HTTP = 3
 PAUSA_HOST_S = 1.0
 MAX_RETRY_AFTER_S = 60
@@ -208,23 +215,142 @@ def slug(texto: str) -> str:
 
 
 # ─────────────────────────────── Red ───────────────────────────────
+# Regla 10: solo http(s) hacia hosts públicos. Se comprueba la URL (IP literal o todas las IP que
+# devuelve el DNS), cada redirección y, además, la IP real del socket ya conectado (así un DNS que
+# cambie entre la comprobación y la conexión tampoco lleva a una IP privada). Sin proxies del
+# entorno. Tope de tamaño (30 MB) y de tiempo total por descarga; pdftotext con timeout.
 
-def fetch_urllib(url: str, timeout: float, max_bytes: int):
-    """GET con UA propio. Devuelve (status, cabeceras, bytes, url_final)."""
+def ip_publica(ip_txt: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(str(ip_txt).split("%")[0])
+    except ValueError:
+        return False
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return ip.is_global and not (ip.is_multicast or ip.is_reserved or ip.is_loopback or ip.is_link_local)
+
+
+def comprobar_destino(url: str, resolver=socket.getaddrinfo) -> None:
+    """DescargaError si la URL no es http(s) o su host no es público (IP literal o resuelta)."""
+    try:
+        partes = urllib.parse.urlsplit(url or "")
+        puerto = partes.port
+    except ValueError as exc:
+        raise DescargaError("enlace mal formado") from exc
+    esquema = partes.scheme.lower()
+    if esquema not in ("http", "https"):
+        raise DescargaError("enlace no http(s)")
+    host = partes.hostname
+    if not host:
+        raise DescargaError("enlace sin host")
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            infos = resolver(host, puerto or (443 if esquema == "https" else 80), proto=socket.IPPROTO_TCP)
+        except (OSError, UnicodeError) as exc:
+            raise DescargaError("el host no resuelve") from exc
+        ips = {i[4][0] for i in infos}
+    else:
+        ips = {host}
+    if not ips or not all(ip_publica(ip) for ip in ips):
+        raise DescargaError("host no público (IP privada, local o reservada)")
+
+
+def conexion_publica(crear=socket.create_connection):
+    """Sustituto de socket.create_connection que rechaza sockets conectados a IP no públicas."""
+    def conectar(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, **kw):
+        sock = crear(address, timeout, source_address, **kw)
+        try:
+            ip = sock.getpeername()[0]
+        except OSError as exc:
+            sock.close()
+            raise DescargaError("sin dirección remota") from exc
+        if not ip_publica(ip):
+            sock.close()
+            raise DescargaError("conexión a una IP no pública")
+        return sock
+    return conectar
+
+
+class RedireccionSegura(urllib.request.HTTPRedirectHandler):
+    max_redirections = MAX_REDIRECCIONES
+
+    def __init__(self, resolver=socket.getaddrinfo):
+        self.resolver = resolver
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        comprobar_destino(newurl, self.resolver)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _abridor(resolver, crear_conexion):
+    conectar = conexion_publica(crear_conexion)
+
+    class ConexionHTTP(http.client.HTTPConnection):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self._create_connection = conectar
+
+    class ConexionHTTPS(http.client.HTTPSConnection):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self._create_connection = conectar
+
+    class ManejadorHTTP(urllib.request.HTTPHandler):
+        def http_open(self, req):
+            return self.do_open(ConexionHTTP, req)
+
+    class ManejadorHTTPS(urllib.request.HTTPSHandler):
+        def https_open(self, req):
+            return self.do_open(ConexionHTTPS, req, context=self._context)
+
+    op = urllib.request.OpenerDirector()  # sin file:, ftp:, data: ni proxies del entorno
+    for h in (urllib.request.ProxyHandler({}), ManejadorHTTP(), ManejadorHTTPS(context=ssl.create_default_context()),
+              urllib.request.HTTPDefaultErrorHandler(), RedireccionSegura(resolver),
+              urllib.request.HTTPErrorProcessor()):
+        op.add_handler(h)
+    return op
+
+
+def leer_acotado(r, max_bytes: int, limite: float, reloj) -> bytes:
+    """Lee la respuesta por trozos con tope de bytes y de tiempo total (``limite`` en el reloj)."""
+    leer = getattr(r, "read1", None) or r.read
+    partes, total = [], 0
+    while True:
+        if reloj() > limite:
+            raise DescargaError(f"descarga de más de {TIEMPO_MAX_DESCARGA_S} s")
+        trozo = leer(64 * 1024)
+        if not trozo:
+            return b"".join(partes)
+        total += len(trozo)
+        if total > max_bytes:
+            raise DescargaError(f"documento de más de {max_bytes} bytes")
+        partes.append(trozo)
+
+
+def fetch_urllib(url: str, timeout: float, max_bytes: int, *, resolver=socket.getaddrinfo,
+                 crear_conexion=socket.create_connection, reloj=time.monotonic):
+    """GET con UA propio y las comprobaciones de la regla 10. Devuelve (status, cabeceras, bytes,
+    url_final)."""
+    comprobar_destino(url, resolver)
+    limite = reloj() + TIEMPO_MAX_DESCARGA_S
     req = urllib.request.Request(url, headers={"User-Agent": UA,
                                                "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.5"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with _abridor(resolver, crear_conexion).open(req, timeout=timeout) as r:
             cabeceras = {k.lower(): v for k, v in r.headers.items()}
             cl = cabeceras.get("content-length")
             if cl and cl.isdigit() and int(cl) > max_bytes:
                 raise DescargaError(f"documento de más de {max_bytes // 2**20} MB")
-            datos = r.read(max_bytes + 1)
-            if len(datos) > max_bytes:
-                raise DescargaError(f"documento de más de {max_bytes // 2**20} MB")
+            datos = leer_acotado(r, max_bytes, limite, reloj)
             return r.status, cabeceras, datos, r.geturl()
     except urllib.error.HTTPError as e:
         return e.code, {k.lower(): v for k, v in (e.headers or {}).items()}, b"", url
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, DescargaError):
+            raise e.reason
+        raise
 
 
 class Descargador:
@@ -309,9 +435,12 @@ def enlaces_pdf(datos: bytes, base: str) -> list[str]:
     return vistos
 
 
-def pdftotext_sistema(ruta: Path) -> str:
-    r = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(ruta), "-"],
-                       capture_output=True, timeout=120, check=False)
+def pdftotext_sistema(ruta: Path, run=subprocess.run) -> str:
+    try:
+        r = run(["pdftotext", "-layout", "-enc", "UTF-8", str(ruta), "-"],
+                capture_output=True, timeout=PDFTOTEXT_TIMEOUT_S, check=False)
+    except subprocess.TimeoutExpired as exc:
+        raise DescargaError("pdftotext superó el tiempo máximo") from exc
     if r.returncode != 0:
         raise DescargaError("pdftotext falló")
     return r.stdout.decode("utf-8", "replace")
@@ -415,7 +544,11 @@ def procesar_bases(plazas: list[dict], docs: dict, cache: dict, tablas: sl.Tabla
             est["en_cache"] += 1
             continue
         if e and e.get("id_doc") == cand["id_doc"] and e.get("estado") == "ok":
-            texto = texto_local(cand, dir_docs, pdftotext)
+            try:
+                texto = texto_local(cand, dir_docs, pdftotext)
+            except (DescargaError, OSError, subprocess.SubprocessError) as exc:
+                log(f"AVISO: no se pudo reextraer {reg['id']} ({exc}).", file=sys.stderr)
+                texto = None
             if texto is not None:  # nueva versión del extractor: se reextrae sin red
                 ex = sl.extraer(texto, reg.get("t"), reg.get("g"), ref)
                 cache[reg["id"]] = entrada_cache(cand, e["url"], e["formato"], e["sha256"], texto, ex,
