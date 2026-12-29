@@ -47,6 +47,8 @@ la de OpenStreetMap, en el mapa, al pie de la lista y en «Acerca de».
 - `.github/workflows/pages.yml` despliega `site/` en cada push a `main` hecho por una persona
   (cambios de código o de documentación), después de pasar las dos baterías de tests.
 - Permisos de nivel workflow: solo `contents: read`. Cada job declara los mínimos que necesita.
+- Las acciones oficiales van fijadas por SHA de commit (con la versión en un comentario) y los
+  checkouts de los jobs que no hacen push usan `persist-credentials: false`.
 - Guardarraíl: si la fuente devuelve 0 convocatorias, cae más de un 50 % respecto al JSON anterior o
   la respuesta es incoherente, el script termina con error y **no** sobrescribe los datos buenos.
 - `meta.json` solo cambia si cambian los datos: un día sin novedades no genera commit. La web avisa

@@ -42,11 +42,24 @@ class ComunWorkflows:
     def test_permisos_de_workflow_solo_lectura(self):
         self.assertEqual(permisos(cabecera(self.texto)), {"contents": "read"})
 
-    def test_acciones_fijadas_por_version_mayor_oficial(self):
-        usos = re.findall(r"uses:\s*(\S+)", self.texto)
-        self.assertTrue(usos)
-        for u in usos:
-            self.assertRegex(u, r"^actions/[a-z-]+@v\d+$", u)
+    def test_acciones_oficiales_fijadas_por_sha_con_version(self):
+        lineas = re.findall(r"uses:\s*(.+)", self.texto)
+        self.assertTrue(lineas)
+        for linea in lineas:
+            self.assertRegex(linea.strip(), r"^actions/[a-z-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$", linea)
+
+    def test_misma_version_de_cada_accion_en_todo_el_workflow(self):
+        pares = re.findall(r"uses:\s*(actions/[a-z-]+)@([0-9a-f]{40})", self.texto)
+        por_accion = {}
+        for accion, sha in pares:
+            por_accion.setdefault(accion, set()).add(sha)
+        for accion, shas in por_accion.items():
+            self.assertEqual(len(shas), 1, accion)
+
+    def test_despliegue_sin_credenciales_persistidas(self):
+        bloque = self.jobs["desplegar"]
+        self.assertIn("actions/checkout@", bloque)
+        self.assertRegex(bloque, r"persist-credentials:\s*false")
 
     def test_sin_propietario_ni_url_de_github(self):
         self.assertNotIn("github.io", self.texto)
