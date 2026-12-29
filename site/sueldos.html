@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sueldos del empleo público en Cataluña por categoría profesional y por destino: tablas oficiales 2026, registro de puestos de la Generalitat y convocatorias vigentes. Base de datos descargable.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sueldos · Plazas públicas · Cataluña</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="doc-page">
+<a class="skip" href="#tabla">Saltar a la tabla</a>
+<header class="top">
+  <h1><a class="marca" href="./index.html">Plazas públicas <span>· Cataluña</span></a></h1>
+  <nav class="meta nav" aria-label="Secciones">
+    <a href="./index.html">Convocatorias</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="./sueldos.html" aria-current="page">Sueldos</a>
+  </nav>
+</header>
+
+<main class="doc" id="main">
+  <h2 class="doc-t">Sueldos del empleo público en Cataluña</h2>
+  <p class="lead">Consulta el sueldo bruto anual por <b>categoría profesional</b> (grupo, cuerpo o escala, categoría laboral) y por <b>destino</b> (administración o ente, departamento, nivel de complemento de destino). Bruto sin trienios; <span id="sMeta">tablas 2026</span>. <a href="#metodo">Cómo se calcula</a> · <a href="#descargas">Descargar la base de datos</a></p>
+
+  <section class="s-ctl" aria-label="Elegir y filtrar la tabla">
+    <div class="s-campo s-tabla">
+      <label class="f-label" for="sTabla">Tabla</label>
+      <select id="sTabla" class="sel"></select>
+    </div>
+    <div class="s-campo">
+      <label class="f-label" for="sQ">Buscar</label>
+      <input id="sQ" class="txt" type="search" autocomplete="off" placeholder="Ente, cuerpo, departamento…" enterkeyhint="search">
+    </div>
+    <div class="s-campo" id="sGBox">
+      <label class="f-label" for="sG">Subgrupo</label>
+      <select id="sG" class="sel"></select>
+    </div>
+    <div class="s-campo" id="sTeBox">
+      <label class="f-label" for="sTe">Tipo de ente</label>
+      <select id="sTe" class="sel"></select>
+    </div>
+  </section>
+
+  <p class="f-hint s-desc" id="sDesc"></p>
+  <p class="s-count" id="sCount" aria-live="polite">Cargando las tablas…</p>
+  <div class="tabla-scroll" id="tabla" role="region" aria-labelledby="sCount" tabindex="0"></div>
+  <p class="f-hint">Toca el título de una columna para ordenar. En el móvil, desliza la tabla hacia los lados.</p>
+
+  <section class="doc-sec" id="descargas" aria-labelledby="d-t">
+    <h2 id="d-t">Descargar la base de datos</h2>
+    <p>La base de datos completa de sueldos (convocatorias, tablas oficiales, niveles, entes y la RLT de la Generalitat) se ofrece con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, citando las fuentes, que conservan su propia licencia: <a href="./data/sueldos/LICENCIA.md">licencia y atribución</a>.</p>
+    <ul class="descargas">
+      <li><a href="./data/sueldos.sqlite" download>SQLite</a> <small>(todas las tablas, con claves y restricciones)</small></li>
+      <li><a href="./data/sueldos/convocatorias_sueldo.csv">convocatorias_sueldo.csv</a> <small>(sueldo de cada convocatoria vigente)</small></li>
+      <li><a href="./data/sueldos/tablas_generales.csv">tablas_generales.csv</a> <small>(tablas oficiales 2026)</small></li>
+      <li><a href="./data/sueldos/niveles_cd.csv">niveles_cd.csv</a> <small>(complemento de destino por nivel)</small></li>
+      <li><a href="./data/sueldos/entes.csv">entes.csv</a></li>
+      <li><a href="./data/sueldos/puestos_rpt.csv">puestos_rpt.csv</a> <small>(RLT de la Generalitat, unos 8 MB)</small></li>
+      <li><a href="./data/sueldos/bases_cache.csv">bases_cache.csv</a> <small>(qué se extrajo de cada documento de bases)</small></li>
+      <li><a href="./data/sueldos/fuentes.csv">fuentes.csv</a></li>
+    </ul>
+    <h3>Fuentes</h3>
+    <div id="sFuentes"></div>
+  </section>
+
+  <section class="doc-sec" id="metodo" aria-labelledby="m-t">
+    <h2 id="m-t">Método</h2>
+    <p><b>Qué incluye.</b> El bruto anual es la suma del sueldo base (12 mensualidades), las dos pagas extra, el complemento de destino (CD, en 14 pagas) y el complemento específico (CE, anual): <i>bruto = sueldo + pagas extra + CD × 14/12 + CE</i>.</p>
+    <p><b>Qué no incluye.</b> No suma trienios (antigüedad), productividad, gratificaciones, pluses ni complementos personales. La tabla «Grupos y subgrupos» da el importe anual de cada trienio.</p>
+    <p><b>Año.</b> Todas las cifras usan las <b>tablas 2026</b>; las de 2027 aún no se han publicado y no se aplica ninguna subida estimada. Datos del <span id="mFecha">—</span>.</p>
+    <h3>Qué significa cada etiqueta</h3>
+    <dl class="metodo-et">
+      <dt>Según bases</dt><dd>La cifra (o el CD y el CE) sale de las bases de la convocatoria. Se extrae automáticamente del PDF: si la precisión medida no llega al 90 %, la tarjeta dice «extraído automáticamente, compruébalo en las bases».</dd>
+      <dt>Registro de puestos</dt><dd>El código de puesto de la convocatoria coincide con uno solo de la relación de llocs de treball (RLT) de la Generalitat, con el mismo subgrupo y nivel. Nunca por parecido del nombre.</dd>
+      <dt>Tabla oficial</dt><dd>Tablas retributivas oficiales. Si las bases solo dan el CD, se muestra «Desde X € + CE no publicado»: el CE no se conoce y no hay máximo oficial (el filtro compara X). También el personal laboral del VI Conveni en los entes de su ámbito.</dd>
+      <dt>Estimación (referencia Generalitat)</dt><dd>Solo se conoce el grupo: rango p10–p50 de los funcionarios de administración general de la Generalitat. Solo para funcionarios (de carrera o interinos) de la Generalitat, ayuntamientos, consells comarcals y diputaciones; cada ente local fija su propio CE.</dd>
+      <dt>Sueldo no publicado</dt><dd>No hay una referencia oficial aplicable (personal laboral de otros entes, estatutario, alta dirección, Estado sin nivel en las bases…) o las bases dan varios importes sin asignación clara: consulta las bases.</dd>
+      <dt>Sin sueldo calculable</dt><dd>La convocatoria no tiene entrada en la base (por ejemplo, el CIDO no indica el grupo).</dd>
+    </dl>
+    <p><b>Jornada parcial.</b> Si las bases indican una jornada parcial, se muestra junto a la cifra. No se prorratea: al ordenar por sueldo, las de jornada parcial van después de las de jornada completa.</p>
+    <p><b>Filtro de sueldo mínimo.</b> Con un rango se compara el máximo; con «Desde X € + CE no publicado», X. Las convocatorias sin cifra no se ocultan en silencio: junto al contador se dice cuántas quedan fuera, con un botón para incluirlas.</p>
+    <h3>Cobertura</h3>
+    <div id="mCobertura"><p>—</p></div>
+    <p class="f-hint">Información orientativa. Las bases y la ficha oficial de cada convocatoria son las que valen.</p>
+  </section>
+</main>
+
+<footer class="disclaimer doc-pie">
+  <p>Sueldos: cuantías retributivas 2026 de la SEPG (Ministerio de Hacienda), taules retributives y RLT de la Generalitat (<a href="https://analisi.transparenciacatalunya.cat/" target="_blank" rel="noopener noreferrer">Dades obertes de Catalunya</a>, Llicència oberta d'ús d'informació – Catalunya) y bases de cada convocatoria. Convocatorias: <a href="https://cido.diba.cat/" target="_blank" rel="noopener noreferrer">CIDO – Diputació de Barcelona</a> (CC BY 4.0).</p>
+</footer>
+
+<script type="module" src="./sueldos-app.js"></script>
+</body>
+</html>
