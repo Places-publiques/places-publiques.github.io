@@ -194,13 +194,18 @@ class TestTipo(unittest.TestCase):
         self.assertEqual(e["min"], 19277.86)
         self.assertEqual(e["desglose"]["ce"], 4330.9)
 
-    def test_ce_con_periodicidad_inferida_lleva_aviso(self):
+    def test_ce_con_periodicidad_inferida_no_da_cifra_cerrada(self):
         ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
         ex["cd"] = [22]
         ex["ce"] = [[433.87, "mensual", True]]
         e = self.calc(reg(g="A1"), ex)
-        self.assertEqual(e["tipo"], "bases")
-        self.assertIn("periodicidad del CE inferida", e["avisos"])
+        self.assertEqual(e["tipo"], "tabla")
+        self.assertTrue(e["incompleto"])
+        self.assertIn("periodicidad del CE no consta: se trata como CE no publicado", e["avisos"])
+        # sin CD tampoco hay cifra: cae a la estimación del funcionario (o sin_dato)
+        ex["cd"] = []
+        self.assertEqual(self.calc(reg(g="A1"), ex)["tipo"], "estimacion")
+        self.assertEqual(self.calc(reg(g="A1", v="laboral"), ex)["tipo"], "sin_dato")
 
     def test_varios_importes_no_publica_bases(self):
         ex = sl.extraccion_vacia(url="https://bop.cat/o.pdf")

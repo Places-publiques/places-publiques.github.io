@@ -33,6 +33,7 @@ ENTES_ESTIMACION = ("generalitat", "ayuntamiento", "consell_comarcal", "diputaci
 AVISO_ESTIMACION = "referencia: Generalitat (administración general, funcionarios)"
 AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente: consulta las bases"
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
+AVISO_CE_SIN_PERIODICIDAD = "periodicidad del CE no consta: se trata como CE no publicado"
 FICHERO_VI_ENTES ="gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
 CERO = Decimal(0)
@@ -385,16 +386,31 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
             base["bruto_publicado"] = brutos[-1]
             if len(cds) == 1:
                 base["nivel_cd"] = cds[0]
-            return salida("bases", Decimal(str(brutos[0])), Decimal(str(brutos[-1])), {},
+            desglose = {}
+            # El desglose CD + CE solo si la fórmula reproduce el bruto publicado (±1 %): así
+            # también se confirma una periodicidad del CE que el texto no dice.
+            if len(brutos) == 1 and len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos \
+                    and 1 <= cds[0] <= 30:
+                v, per, inferida = ces[0]
+                b = bruto_funcionario(t, amb, sub, cds[0], Decimal(str(v)) * (14 if per == "mensual" else 1))
+                publicado = Decimal(str(brutos[0]))
+                if abs(b["bruto"] - publicado) <= publicado / 100:
+                    desglose = b["desglose"]
+                    base["ce_anual"] = float(b["desglose"]["ce"])
+                    if inferida:
+                        avisos.append("periodicidad del CE confirmada por el bruto de las bases")
+            return salida("bases", Decimal(str(brutos[0])), Decimal(str(brutos[-1])), desglose,
                           url_bases, fuente_bases + _fuentes_tabla(amb))
         if len(brutos) > 1 or len(cds) > 1 or len(ces) > 1:
             avisos.append("varios importes en las bases")
+        # Regla 3: CE sin «mensual» ni «anual» en el texto → CE no publicado (sin cifra cerrada).
+        if len(ces) == 1 and ces[0][2]:
+            avisos.append(AVISO_CE_SIN_PERIODICIDAD)
+            ces = []
         # 1b) bases: CD + CE (el sueldo sale de la tabla del ámbito)
         if len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
-            v, per, inferida = ces[0]
+            v, per, _ = ces[0]
             ce_anual = Decimal(str(v)) * (14 if per == "mensual" else 1)
-            if inferida:
-                avisos.append("periodicidad del CE inferida")
             b = bruto_funcionario(t, amb, sub, cds[0], ce_anual)
             base.update({"nivel_cd": cds[0], "ce_anual": _f(ce_anual)})
             return salida("bases", b["bruto"], b["bruto"], b["desglose"], url_bases,

@@ -134,6 +134,47 @@ class TestExtractorMuestraReal(unittest.TestCase):
             self.assertLessEqual(len(ex["fragmento"]), 300)
 
 
+class TestRegla3PeriodicidadDelCE(unittest.TestCase):
+    """Si el CE no dice «mensual» ni «anual», no se infiere para dar una cifra cerrada (el error
+    sería de 14 veces): se trata como CE no publicado, salvo que el bruto de las bases lo confirme."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tablas = sl.cargar_tablas(TABLAS)
+        cls.ref = sl.referencias_tabla(cls.tablas)
+
+    def test_caso_real_consell_comarcal_del_girones(self):
+        caso = next(c for c in cargar_muestra() if c["id"] == "22723159")
+        ex = sl.extraer(caso["texto"], caso["titulo"], caso["grupo"], self.ref)
+        self.assertEqual(ex["cd"], [22])
+        self.assertEqual(ex["ce"], [[433.87, "mensual", True]])  # periodicidad inferida
+        ex["url"] = "https://ssl4.ddgi.cat/bopV1/pdf/2026/248/2026248011263.pdf"
+        reg = {"id": "cido-22723159", "g": "A2", "te": "consell_comarcal", "v": "funcionario_interino",
+               "e": "Consell Comarcal del Gironès"}
+        e = sl.calcular_plaza(reg, ex, self.tablas, {})
+        self.assertEqual(e["tipo"], "tabla")
+        self.assertTrue(e["incompleto"])
+        self.assertIsNone(e["max"])
+        self.assertIsNone(e["desglose"]["ce"])
+        self.assertIn("periodicidad del CE no consta: se trata como CE no publicado", e["avisos"])
+
+    def test_el_bruto_de_las_bases_confirma_el_ce(self):
+        # Tàrrega: CD 14 y CE 309,35 sin periodicidad, pero el total anual de las bases cuadra
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex.update(cd=[14], ce=[[309.35, "mensual", True]], bruto=[19277.86])
+        reg = {"id": "cido-1", "g": "AP", "te": "ayuntamiento", "v": "funcionario_carrera"}
+        e = sl.calcular_plaza(reg, ex, self.tablas, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 19277.86, 19277.86))
+        self.assertEqual(e["desglose"]["ce"], 4330.9)
+        self.assertNotIn("incompleto", e)
+        self.assertIn("periodicidad del CE confirmada por el bruto de las bases", e["avisos"])
+        # si el bruto no cuadra (±1 %), se publica el bruto, pero sin el desglose inferido
+        ex["bruto"] = [25000.0]
+        e = sl.calcular_plaza(reg, ex, self.tablas, {})
+        self.assertEqual((e["tipo"], e["min"]), ("bases", 25000.0))
+        self.assertNotIn("ce", e["desglose"])
+
+
 class TestFalsosPositivosSinteticos(unittest.TestCase):
     def test_tasas_no_son_sueldo(self):
         ex = sl.extraer("Els drets d'examen són de 30,00 € i la taxa d'inscripció 45.000,00 € anual "
