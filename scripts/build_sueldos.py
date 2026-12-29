@@ -527,9 +527,13 @@ def vigente(e: dict | None, cand: dict) -> bool:
         and (e.get("estado") == "ok" or int(e.get("intentos") or 0) >= MAX_INTENTOS_DOC)
 
 
+def leer_ids(texto: str) -> set[str]:
+    return {x.strip() for x in (texto or "").split(",") if x.strip()}
+
+
 def procesar_bases(plazas: list[dict], docs: dict, cache: dict, tablas: sl.Tablas, *, desc,
                    dir_docs: Path, pdftotext, sin_red: bool, limite, presupuesto_s, reloj, hoy: str,
-                   log=print) -> dict:
+                   log=print, solo_ids=None) -> dict:
     """Actualiza la caché (en sitio). Devuelve estadísticas."""
     ref = sl.referencias_tabla(tablas)
     inicio = reloj()
@@ -555,7 +559,7 @@ def procesar_bases(plazas: list[dict], docs: dict, cache: dict, tablas: sl.Tabla
                                                  e.get("fecha") or hoy, e.get("intentos", 1))
                 est["reextraidos"] += 1
                 continue
-        if sin_red:
+        if sin_red or (solo_ids is not None and reg["id"] not in solo_ids):
             est["pendientes"] += 1
             continue
         if (limite is not None and est["descargados"] + est["errores"] >= limite) or \
@@ -1016,7 +1020,7 @@ def hoy_iso() -> str:
 
 
 def ejecutar(rutas: Rutas, *, limite=None, presupuesto_min=None, sin_red=False, desc=None,
-             pdftotext=pdftotext_sistema, reloj=time.monotonic, hoy=hoy_iso, log=print) -> int:
+             pdftotext=pdftotext_sistema, reloj=time.monotonic, hoy=hoy_iso, log=print, solo_ids=None) -> int:
     t0 = reloj()
     try:
         tablas = sl.cargar_tablas(rutas.tablas)
@@ -1038,7 +1042,7 @@ def ejecutar(rutas: Rutas, *, limite=None, presupuesto_min=None, sin_red=False, 
     est = procesar_bases(plazas, docs, cache, tablas, desc=desc, dir_docs=rutas.cache_dir / "bases",
                          pdftotext=pdftotext, sin_red=sin_red, limite=limite,
                          presupuesto_s=None if presupuesto_min is None else presupuesto_min * 60,
-                         reloj=reloj, hoy=hoy(), log=log)
+                         reloj=reloj, hoy=hoy(), log=log, solo_ids=solo_ids)
     cache = {k: v for k, v in cache.items() if k in ids}  # solo convocatorias vigentes
     rutas.cache_json.parent.mkdir(parents=True, exist_ok=True)
     escribir_si_cambia(rutas.cache_json, serializar_cache(cache))
@@ -1077,6 +1081,8 @@ def main(argv=None) -> int:
     ap.add_argument("--presupuesto-min", type=float, default=None, help="minutos máximos de descarga")
     ap.add_argument("--sin-red", action="store_true", help="solo caché y copias locales")
     ap.add_argument("--solo-sqlite", action="store_true", help="solo genera site/data/sueldos.sqlite desde los CSV")
+    ap.add_argument("--solo-ids", default=None,
+                    help="descarga solo estas convocatorias (cido-N separados por comas); el resto, de la caché")
     a = ap.parse_args(argv)
     rutas = Rutas()
     if a.solo_sqlite:
@@ -1087,7 +1093,8 @@ def main(argv=None) -> int:
             return 2
         print("OK: sueldos.sqlite · " + ", ".join(f"{k} {v}" for k, v in conteos.items()))
         return 0
-    return ejecutar(rutas, limite=a.limite, presupuesto_min=a.presupuesto_min, sin_red=a.sin_red)
+    return ejecutar(rutas, limite=a.limite, presupuesto_min=a.presupuesto_min, sin_red=a.sin_red,
+                    solo_ids=leer_ids(a.solo_ids) if a.solo_ids is not None else None)
 
 
 if __name__ == "__main__":

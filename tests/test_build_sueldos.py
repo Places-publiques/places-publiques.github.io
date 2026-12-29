@@ -411,6 +411,15 @@ class TestCachePorId(Base):
         self.assertEqual(fetch.llamadas, ["https://bop.example.cat/105.pdf"] * 1)  # el más reciente primero
         self.assertTrue(self.sueldos()["meta"]["parcial"])
 
+    def test_solo_ids_descarga_solo_esas(self):
+        docs = dict(DOCS, **{"cido-102": doc(102), "cido-105": doc(105)})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
+        fetch = FetchFalso()
+        self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch)[0], solo_ids={"cido-102"}), 0)
+        self.assertEqual(fetch.llamadas, ["https://bop.example.cat/102.pdf"])
+        self.assertTrue(self.sueldos()["meta"]["parcial"])  # cido-105 queda pendiente
+        self.assertEqual(bs.leer_ids("cido-1, cido-2,,"), {"cido-1", "cido-2"})
+
     def test_sin_red_con_bases_pendientes_es_parcial(self):
         docs = dict(DOCS, **{"cido-102": doc(102)})
         self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
