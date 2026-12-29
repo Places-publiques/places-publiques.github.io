@@ -124,6 +124,12 @@ test('móvil: pie de filtros con 16 px a ambos lados y enlace «+ N» de 24 px (
   assert.match(CSS, /\.sp-link\{[^}]*min-height:24px/);
 });
 
+test('el pin del hogar queda por debajo de los grupos y no tapa su número (M10)', () => {
+  const cuerpo = APP.split('function dibujarHogar(')[1]?.split('\n}\n')[0] ?? '';
+  assert.match(cuerpo, /zIndexOffset: -\d+/);
+  assert.ok(!/zIndexOffset: 1000/.test(cuerpo));
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

@@ -696,7 +696,8 @@ function dibujarHogar() {
       html: `<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 39C17 39 3 25 3 15a14 14 0 0 1 28 0c0 10-14 24-14 24Z" fill="currentColor"/><path d="M10 17 17 11l7 6v7H10z" class="homepin-casa"/></svg><span class="homelabel">${esc(S.hogar.name)}</span>`,
       iconSize: [34, 40], iconAnchor: [17, 40],
     }),
-    interactive: false, keyboard: false, zIndexOffset: 1000,
+    // Por debajo de marcadores y grupos: si coinciden, se lee el número del grupo.
+    interactive: false, keyboard: false, zIndexOffset: -1000,
   }).addTo(mapa.hogar);
   if (S.f.km > 0) {
     L.circle(ll, { radius: S.f.km * 1000, className: 'radio', interactive: false }).addTo(mapa.hogar);
