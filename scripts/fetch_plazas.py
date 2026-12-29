@@ -350,6 +350,50 @@ def _documentos(item: dict, incluidos: dict) -> list[dict]:
     return docs
 
 
+_RE_HTTP = re.compile(r"^https?://\S+$", re.I)
+MAX_DOCS_BASES = 3
+
+
+def documentos_bases(docs: list) -> list[dict]:
+    """Candidatos a documento de bases (para la base de sueldos), del mejor al peor.
+
+    Prioridad: «Bases específiques» > «Bases» > «Convocatòria» o «Anunci de referència»;
+    nunca resoluciones ni listas. Dentro de cada prioridad, el más reciente. Solo enlaces http(s).
+    """
+    cands = []
+    for id_doc, d in docs:
+        fase = _texto(d.get("fase")) or ""
+        k = _clave_texto(fase)
+        if "resolucio" in k or "llista" in k:
+            continue
+        if "bases especifiques" in k or "bases especificas" in k:
+            prio = 0
+        elif "bases" in k:
+            prio = 1
+        elif "convocat" in k or "anunci de referencia" in k:
+            prio = 2
+        else:
+            continue
+        c = {"id_doc": str(id_doc), "fase": fase, "fecha": _texto(d.get("dataPublicacio"))}
+        for clave, campo in (("pdf", "urlPdf"), ("html", "urlHtml")):
+            u = _texto(d.get(campo))
+            if u and _RE_HTTP.match(u):
+                c[clave] = u
+        if "pdf" not in c and "html" not in c:
+            continue
+        cands.append((prio, c["fecha"] or "", _clave_id(c["id_doc"]), c))
+    cands.sort(key=lambda x: (x[0], _invertir(x[1]), _invertir_id(x[2])))
+    return [{k: v for k, v in c.items() if v is not None} for *_, c in cands[:MAX_DOCS_BASES]]
+
+
+def _invertir(s: str) -> tuple:
+    return tuple(-ord(ch) for ch in s) + (1,)
+
+
+def _invertir_id(k: tuple) -> tuple:
+    return (k[0], -k[1], _invertir(k[2]))
+
+
 def normalizar_registro(item: dict, incluidos: dict, indice: dict) -> dict | None:
     """Convierte un recurso ``oposicions`` del CIDO al registro normalizado (campos largos)."""
     attrs = item.get("attributes") or {}
@@ -456,8 +500,11 @@ def _clave_id(item_id) -> tuple:
 
 
 def normalizar_respuestas(respuestas: list[dict], municipios: list[dict],
-                          hoy: dt.date) -> list[dict]:
-    """Une las páginas, normaliza, descarta caducadas (fin_plazo < hoy) y ordena por id."""
+                          hoy: dt.date, docs_bases: dict | None = None) -> list[dict]:
+    """Une las páginas, normaliza, descarta caducadas (fin_plazo < hoy) y ordena por id.
+
+    Si se pasa ``docs_bases`` (dict), se rellena con los candidatos a documento de bases de cada
+    convocatoria conservada (``documentos_bases``)."""
     datos, incluidos = {}, {}
     for r in respuestas:
         for item in r.get("data") or []:
@@ -478,6 +525,10 @@ def normalizar_respuestas(respuestas: list[dict], municipios: list[dict],
         if reg["fin_plazo"] and reg["fin_plazo"] < hoy_iso:
             continue
         salida.append(reg)
+        if docs_bases is not None:
+            cands = documentos_bases(_documentos(datos[clave], incluidos))
+            if cands:
+                docs_bases[reg["id"]] = cands
     return salida
 
 
@@ -495,6 +546,13 @@ def serializar_plazas(registros: list[dict]) -> str:
     """Una convocatoria por línea (diffs legibles), claves ordenadas, sin marcas de tiempo."""
     lineas = [_dumps(compactar(r)) for r in registros]
     return '{"esquema":%d,"plazas":[\n' % ESQUEMA + ",\n".join(lineas) + "\n]}\n"
+
+
+def serializar_documentos(docs: dict) -> str:
+    """Documentos de bases por convocatoria: una por línea, orden por id, sin marcas de tiempo."""
+    ids = sorted(docs, key=lambda i: _clave_id(i.removeprefix("cido-")))
+    lineas = [_dumps(i) + ":" + _dumps(docs[i]) for i in ids]
+    return '{"esquema":1,"docs":{\n' + ",\n".join(lineas) + "\n}}\n"
 
 
 def serializar_municipios(fuente: dict) -> str:
@@ -691,7 +749,7 @@ def hoy_cataluna() -> dt.date:
 
 
 def ejecutar(salida: Path, origen_municipios: Path, descargar, hoy: dt.date,
-             ahora: dt.datetime) -> int:
+             ahora: dt.datetime, salida_docs: Path | None = None) -> int:
     salida = Path(salida)
     with open(origen_municipios, encoding="utf-8") as f:
         fuente_muni = json.load(f)
@@ -704,7 +762,8 @@ def ejecutar(salida: Path, origen_municipios: Path, descargar, hoy: dt.date,
         print(f"ERROR fuente: {exc}", file=sys.stderr)
         return 2
 
-    registros = normalizar_respuestas(respuestas, fuente_muni["municipios"], hoy)
+    docs_bases = {}
+    registros = normalizar_respuestas(respuestas, fuente_muni["municipios"], hoy, docs_bases)
     ruta_plazas = salida / "plazas.json"
     try:
         comprobar_guardarrail(len(registros), contar_previos(ruta_plazas))
@@ -714,6 +773,9 @@ def ejecutar(salida: Path, origen_municipios: Path, descargar, hoy: dt.date,
 
     cambiadas = escribir_si_cambia(ruta_plazas, serializar_plazas(registros))
     meta_cambiada = actualizar_meta(salida / "meta.json", registros, ahora, cambiadas)
+    if salida_docs is not None:
+        Path(salida_docs).parent.mkdir(parents=True, exist_ok=True)
+        escribir_si_cambia(Path(salida_docs), serializar_documentos(docs_bases))
     ubicados = sum(1 for r in registros if r["lat"] is not None)
     pct = 100.0 * ubicados / len(registros)
     print(f"OK: {len(registros)} convocatorias, {ubicados} ubicadas ({pct:.1f} %). "
@@ -729,6 +791,7 @@ def main() -> int:
         descargar=descargar_cido,
         hoy=hoy_cataluna(),
         ahora=dt.datetime.now(dt.timezone.utc).replace(microsecond=0),
+        salida_docs=RAIZ / "data-src" / "cido-documentos.json",
     )
 
 

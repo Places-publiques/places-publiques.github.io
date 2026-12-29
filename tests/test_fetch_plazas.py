@@ -407,6 +407,72 @@ class TestMunicipiosCompactos(unittest.TestCase):
         self.assertEqual(texto, fp.serializar_municipios(cargar("municipios_muestra.json")))
 
 
+class TestDocumentosDeBases(unittest.TestCase):
+    """Fichero auxiliar con el documento de bases de cada convocatoria (para la base de sueldos)."""
+
+    def doc(self, i, fase, fecha, pdf=None, html=None):
+        return (str(i), {"fase": fase, "dataPublicacio": fecha, "urlPdf": pdf, "urlHtml": html})
+
+    def test_prioridad_bases_especificas_y_mas_reciente(self):
+        docs = [
+            self.doc(1, "Convocatòria", "2026-12-01", pdf="https://a.cat/1.pdf"),
+            self.doc(2, "Bases específiques. Convocatòria", "2026-11-01", pdf="https://a.cat/2.pdf"),
+            self.doc(3, "Bases específiques", "2026-12-10", html="https://a.cat/3"),
+            self.doc(4, "Resolució de bases específiques", "2026-12-20", pdf="https://a.cat/4.pdf"),
+            self.doc(5, "Llista provisional d'admesos", "2026-12-28", pdf="https://a.cat/5.pdf"),
+            self.doc(6, "Bases", "2026-12-15", pdf="https://a.cat/6.pdf"),
+            self.doc(7, "Anunci de referència", "2026-12-16", pdf="https://a.cat/7.pdf"),
+        ]
+        cands = fp.documentos_bases(docs)
+        self.assertEqual([c["id_doc"] for c in cands], ["3", "2", "6"])
+        self.assertEqual(cands[0], {"id_doc": "3", "fase": "Bases específiques", "fecha": "2026-12-10",
+                                    "html": "https://a.cat/3"})
+
+    def test_solo_enlaces_http(self):
+        docs = [self.doc(1, "Bases", "2026-12-01", pdf="javascript:alert(1)", html="ftp://x/y"),
+                self.doc(2, "Bases", "2026-11-01", pdf="http://a.cat/2.pdf", html="mailto:a@b.c")]
+        self.assertEqual(fp.documentos_bases(docs),
+                         [{"id_doc": "2", "fase": "Bases", "fecha": "2026-11-01", "pdf": "http://a.cat/2.pdf"}])
+
+    def test_sin_documentos(self):
+        self.assertEqual(fp.documentos_bases([]), [])
+
+    def test_ejecutar_escribe_el_fichero_determinista(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            docs = tmp / "cido-documentos.json"
+            for _ in range(2):
+                rc = fp.ejecutar(salida=tmp, origen_municipios=FIX / "municipios_muestra.json",
+                                 descargar=lambda: [respuesta_muestra()], hoy=HOY,
+                                 ahora=dt.datetime.fromisoformat("2026-12-29T05:20:00+00:00"),
+                                 salida_docs=docs)
+                self.assertEqual(rc, 0)
+            texto = docs.read_text(encoding="utf-8")
+            d = json.loads(texto)
+            self.assertEqual(d["esquema"], 1)
+            self.assertEqual([c["id_doc"] for c in d["docs"]["cido-16716582"]], ["74238", "74237"])
+            self.assertEqual(d["docs"]["cido-16716582"][1]["pdf"], "https://bop.diba.cat/exemple.pdf")
+            plazas = json.loads((tmp / "plazas.json").read_text(encoding="utf-8"))
+            self.assertLessEqual(set(d["docs"]), {p["id"] for p in plazas["plazas"]})
+            self.assertEqual(texto, fp.serializar_documentos(d["docs"]))
+            self.assertNotIn("generado", texto)
+
+    def test_guardarrail_no_toca_el_fichero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            docs = tmp / "cido-documentos.json"
+            docs.write_text("previo", encoding="utf-8")
+            vacia = respuesta_muestra()
+            vacia["data"] = []
+            vacia["meta"]["totalResourceCount"] = 0
+            rc = fp.ejecutar(salida=tmp, origen_municipios=FIX / "municipios_muestra.json",
+                             descargar=lambda: [vacia], hoy=HOY,
+                             ahora=dt.datetime.fromisoformat("2026-12-29T05:20:00+00:00"),
+                             salida_docs=docs)
+            self.assertNotEqual(rc, 0)
+            self.assertEqual(docs.read_text(encoding="utf-8"), "previo")
+
+
 class TestMainConDescargaInyectada(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
