@@ -1,0 +1,24 @@
+{
+"_fuente": "Muestra copiada literalmente de docs-entrada/municipios-cat.json (Caps de municipi de Catalunya georeferenciats, ICGC; Dades obertes de Catalunya, dataset wpyq-we8x; Llicència oberta d'ús d'informació – Catalunya)",
+"_n": 18,
+"municipios": [
+{"codi_idescat": "430136", "codi_ine": "43013", "nombre": "l'Ametlla de Mar", "nombre_indexado": "Ametlla de Mar, l'", "comarca": "Baix Ebre", "provincia": "Tarragona", "lat": 40.883958, "lon": 0.803166},
+{"codi_idescat": "080193", "codi_ine": "08019", "nombre": "Barcelona", "nombre_indexado": "Barcelona", "comarca": "Barcelonès", "provincia": "Barcelona", "lat": 41.382721, "lon": 2.177033},
+{"codi_idescat": "430398", "codi_ine": "43039", "nombre": "Capafonts", "nombre_indexado": "Capafonts", "comarca": "Baix Camp", "provincia": "Tarragona", "lat": 41.294972, "lon": 1.027527},
+{"codi_idescat": "170792", "codi_ine": "17079", "nombre": "Girona", "nombre_indexado": "Girona", "comarca": "Gironès", "provincia": "Girona", "lat": 41.983191, "lon": 2.824666},
+{"codi_idescat": "081017", "codi_ine": "08101", "nombre": "l'Hospitalet de Llobregat", "nombre_indexado": "Hospitalet de Llobregat, l'", "comarca": "Barcelonès", "provincia": "Barcelona", "lat": 41.359698, "lon": 2.099725},
+{"codi_idescat": "251207", "codi_ine": "25120", "nombre": "Lleida", "nombre_indexado": "Lleida", "comarca": "Segrià", "provincia": "Lleida", "lat": 41.614814, "lon": 0.626649},
+{"codi_idescat": "081189", "codi_ine": "08118", "nombre": "el Masnou", "nombre_indexado": "Masnou, el", "comarca": "Maresme", "provincia": "Barcelona", "lat": 41.479227, "lon": 2.316344},
+{"codi_idescat": "430918", "codi_ine": "43091", "nombre": "Mont-ral", "nombre_indexado": "Mont-ral", "comarca": "Alt Camp", "provincia": "Tarragona", "lat": 41.286833, "lon": 1.096937},
+{"codi_idescat": "171181", "codi_ine": "17118", "nombre": "Palamós", "nombre_indexado": "Palamós", "comarca": "Baix Empordà", "provincia": "Girona", "lat": 41.846788, "lon": 3.129378},
+{"codi_idescat": "081672", "codi_ine": "08167", "nombre": "Polinyà", "nombre_indexado": "Polinyà", "comarca": "Vallès Occidental", "provincia": "Barcelona", "lat": 41.557633, "lon": 2.156559},
+{"codi_idescat": "081878", "codi_ine": "08187", "nombre": "Sabadell", "nombre_indexado": "Sabadell", "comarca": "Vallès Occidental", "provincia": "Barcelona", "lat": 41.54622, "lon": 2.108276},
+{"codi_idescat": "439057", "codi_ine": "43905", "nombre": "Salou", "nombre_indexado": "Salou", "comarca": "Tarragonès", "provincia": "Tarragona", "lat": 41.081472, "lon": 1.134227},
+{"codi_idescat": "082055", "codi_ine": "08205", "nombre": "Sant Cugat del Vallès", "nombre_indexado": "Sant Cugat del Vallès", "comarca": "Vallès Occidental", "provincia": "Barcelona", "lat": 41.470805, "lon": 2.08493},
+{"codi_idescat": "082172", "codi_ine": "08217", "nombre": "Sant Joan Despí", "nombre_indexado": "Sant Joan Despí", "comarca": "Baix Llobregat", "provincia": "Barcelona", "lat": 41.367027, "lon": 2.05604},
+{"codi_idescat": "082457", "codi_ine": "08245", "nombre": "Santa Coloma de Gramenet", "nombre_indexado": "Santa Coloma de Gramenet", "comarca": "Barcelonès", "provincia": "Barcelona", "lat": 41.451786, "lon": 2.208136},
+{"codi_idescat": "252038", "codi_ine": "25203", "nombre": "la Seu d'Urgell", "nombre_indexado": "Seu d'Urgell, la", "comarca": "Alt Urgell", "provincia": "Lleida", "lat": 42.358163, "lon": 1.462013},
+{"codi_idescat": "431482", "codi_ine": "43148", "nombre": "Tarragona", "nombre_indexado": "Tarragona", "comarca": "Tarragonès", "provincia": "Tarragona", "lat": 41.116928, "lon": 1.25533},
+{"codi_idescat": "082981", "codi_ine": "08298", "nombre": "Vic", "nombre_indexado": "Vic", "comarca": "Osona", "provincia": "Barcelona", "lat": 41.93049, "lon": 2.25434}
+]
+}
