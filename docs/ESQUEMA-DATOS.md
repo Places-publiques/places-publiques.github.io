@@ -92,20 +92,40 @@ avisa cuando la actualización lleva más de 4 días sin terminar bien.
 ```
 
 - Clave: el mismo id que `plazas.json` (`cido-<id>`). Una convocatoria por línea, ordenadas por id.
-  Las convocatorias sin grupo preciso no tienen entrada.
-- `min`, `max`: € brutos anuales a jornada completa, sin trienios (`min` = `max` si es una cifra
-  cerrada; dos cifras si las bases dan dos jornadas).
-- `tipo`: `bases` | `rpt` | `tabla` | `estimacion` (ver el README).
-- `desglose` (opcional): `sueldo`, `extras` (2 pagas), `cd` (CD × 14/12), `ce` (anual), o
-  `sueldo` y `complemento_grupo` para el VI Conveni; solo los conceptos conocidos.
+  Solo los funcionarios sin grupo preciso se quedan sin entrada («sin grupo»).
+- `min`, `max`: € brutos anuales sin trienios, tablas 2026 (`min` = `max` si es una cifra cerrada;
+  dos cifras si las bases dan dos jornadas). `null` en `sin_dato`; `max` = `null` si `incompleto`.
+- `tipo`: `bases` | `rpt` | `tabla` | `estimacion` | `sin_dato` (ver el README).
+  - `estimacion` solo para vínculo funcionario (carrera o interino) de Generalitat, ayuntamientos,
+    consells comarcals y diputaciones; la referencia son los funcionarios de administración general
+    de la Generalitat (aviso «referencia: Generalitat…»).
+  - `sin_dato` («Sueldo no publicado»): laborales, estatutarios, alta dirección, Estado, universidades
+    y otros entes sin cifra en las bases, y bases con varios importes sin asignación clara al puesto
+    («Varios importes: consulta las bases»). Sin cifra: `fuente_url` lleva a las bases o, si no hay,
+    a la ficha del CIDO. No cuenta como «con sueldo».
+- `incompleto` (opcional, `true`): las bases solo dan el CD (o un CE sin periodicidad). `min` es el
+  sueldo sin CE («Desde X € + complemento específico no publicado»); no hay máximo oficial. Filtros
+  y orden deben usar `min` y avisar del flag.
+- `extraccion_dudosa` (opcional, `true`, solo en `bases`): la precisión medida fuera de muestra del
+  extractor no llega al 90 % en CE o bruto («extraído automáticamente, compruébalo en las bases»).
+- `desglose` (opcional): `sueldo`, `extras` (2 pagas), `cd` (CD × 14/12), `ce` (anual; `null` si no
+  se publica), `ce_referencia_p90` (solo referencia, no es cifra oficial del puesto), `jornada`
+  (jornada parcial: «50 %», «20 h/setmana»…), o `sueldo` y `complemento_grupo` para el VI Conveni.
+- Jornada parcial: si consta, `desglose.jornada` y un aviso; si la cifra sale de las tablas, el aviso
+  dice que es a jornada completa. La web la muestra junto a la cifra y, al ordenar por sueldo, la
+  marca en la propia fila (no se mezcla en silencio).
 - `fuente_url`: siempre `http(s)`, la más específica (bases > fila de la RLT > tabla).
-- `avisos` (opcional): «CE no publicado», «varios importes en las bases», «periodicidad del CE
-  inferida», «grupo sin precisar», «dos jornadas: se muestran las dos cifras»…
+- `avisos` (opcional): «CE no publicado», «Varios importes: consulta las bases», «periodicidad del CE
+  no consta…», «grupo sin precisar», «dos jornadas: se muestran las dos cifras», «jornada parcial…»…
 - `meta`: `anio_tablas`, `fecha_tablas`, `etiqueta_tablas`, `aviso_tablas` (si el año de los datos
   no tiene tablas aún), `fecha_datos` (de `meta.json`), `fuentes`, `licencia`, `conteo_por_tipo`
-  (incluye `sin_sueldo`), `n_convocatorias`, `n_con_sueldo`, `parcial` (quedan bases sin procesar),
-  `rlt`, `trienio_anual` por subgrupo, `extractor` (versión) y `nota`. Sin marcas de tiempo de
-  ejecución: mismas entradas, mismos bytes.
+  (incluye `sin_dato` y `sin_sueldo` = sin grupo), `n_convocatorias`, `n_con_sueldo` (con cifra),
+  `n_sin_dato`, `parcial` (quedan bases sin procesar o con descarga fallida pendiente de reintento),
+  `rlt`, `cruce_rpt` (convocatorias de la Generalitat, con bases, con código de lloc, con cruce único
+  en la RLT y aceptadas; solo por código, nunca por nombre), `medicion_extractor` (precisión y recall
+  fuera de muestra, ver `data-src/medicion-extractor.json`), `extraccion_dudosa`, `trienio_anual` por
+  subgrupo, `extractor` (versión) y `nota`. Sin marcas de tiempo de ejecución: mismas entradas,
+  mismos bytes.
 
 ## `sueldos-tablas.json`
 
@@ -122,8 +142,21 @@ Una tabla por fichero (UTF-8, punto decimal, fin de línea `\n`): `fuentes`, `ta
 descartados), `convocatorias_sueldo` y `bases_cache` (sin texto de los PDF). `ente_id` es el nombre
 del ente normalizado (`plazas.json` no lleva el id de institución del CIDO); `bases_cache` usa
 `(id_doc, id_cido)` como clave porque un mismo documento puede servir a varias convocatorias.
+`convocatorias_sueldo` admite `bruto_min_eur`/`bruto_max_eur` vacíos (solo `sin_dato`, o el máximo
+si `incompleto` = 1) y lleva las columnas `incompleto` y `extraccion_dudosa` (0/1).
 `python3 scripts/build_sueldos.py --solo-sqlite` crea `site/data/sueldos.sqlite` (no versionada)
 con las mismas tablas, claves y restricciones.
+
+## `data-src/medicion-extractor.json` y `data-src/tablas/gencat_laborals_vi_conveni_entes.csv`
+
+- `medicion-extractor.json`: precisión y recall del extractor (CD, CE, bruto) sobre el holdout
+  etiquetado a mano (`tests/fixtures/sueldos/etiquetas-holdout.csv`). Lo rehace `build_sueldos.py`
+  (o `scripts/medir_extractor.py`) solo cuando todo el holdout evaluable sigue en la caché con la
+  versión actual del extractor; si no, se conserva la última medición.
+- `gencat_laborals_vi_conveni_entes.csv`: lista explícita (nombre exacto del ente) de los entes en
+  cuyo personal laboral se aplica la tabla del VI Conveni. Solo departamentos; organismos, empresas
+  públicas y fundaciones no se presuponen. `build_sueldos.py` avisa de departamentos nuevos que no
+  estén en la lista.
 
 ## `data-src/cido-documentos.json` (interno)
 
