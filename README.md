@@ -220,7 +220,7 @@ Sin instalar nada:
 
 ```sh
 python3 -m unittest discover -s tests   # scripts, normalización, sueldos, guardarraíles y workflows
-node --test tests/                      # lógica de la web (filtros, sueldos, URL, mapa, fechas), escape y comprobaciones estáticas
+node --test tests/*.test.mjs           # lógica de la web (filtros, sueldos, URL, mapa, fechas), escape y comprobaciones estáticas
 ```
 
 La lógica de la web está separada en módulos puros (`site/js/*.js`) para poder probarla con

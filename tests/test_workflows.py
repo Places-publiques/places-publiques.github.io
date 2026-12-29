@@ -209,7 +209,7 @@ class TestPages(ComunWorkflows, unittest.TestCase):
 
     def test_ejecuta_ambas_baterias_antes_de_desplegar(self):
         self.assertIn("python3 -m unittest discover -s tests", self.texto)
-        self.assertIn("node --test tests/", self.texto)
+        self.assertIn("node --test tests/*.test.mjs", self.texto)
         self.assertRegex(self.jobs["desplegar"], r"needs:\s*tests")
 
 

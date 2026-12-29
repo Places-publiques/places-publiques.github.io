@@ -34,7 +34,7 @@ jobs:
       - name: Tests de Python
         run: python3 -m unittest discover -s tests
       - name: Tests de JavaScript
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
 
   desplegar:
     needs: tests
