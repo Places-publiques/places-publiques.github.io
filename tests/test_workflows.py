@@ -96,13 +96,12 @@ class TestActualizar(ComunWorkflows, unittest.TestCase):
         self.assertRegex(cabecera(self.texto), re.compile(r"^\s+workflow_dispatch:", re.M))
 
     def test_jobs(self):
-        self.assertEqual(set(self.jobs), {"actualizar", "desplegar"})
+        self.assertEqual(set(self.jobs), {"actualizar", "sueldos", "desplegar"})
 
-    def test_contents_write_solo_en_actualizar(self):
+    def test_contents_write_solo_en_los_jobs_que_hacen_commit(self):
         self.assertEqual(permisos(self.jobs["actualizar"]), {"contents": "write"})
-        for nombre, bloque in self.jobs.items():
-            if nombre != "actualizar":
-                self.assertNotEqual(permisos(bloque).get("contents"), "write", nombre)
+        self.assertEqual(permisos(self.jobs["sueldos"]), {"contents": "write"})
+        self.assertNotEqual(permisos(self.jobs["desplegar"]).get("contents"), "write")
         self.assertNotIn("contents: write", cabecera(self.texto))
 
     def test_actualizar_ejecuta_script_y_commit_condicional(self):
@@ -112,14 +111,54 @@ class TestActualizar(ComunWorkflows, unittest.TestCase):
         self.assertIn('user.name="Plazas públicas"', b)
         self.assertIn('user.email="plazas-publicas@example.invalid"', b)
         self.assertIn("GITHUB_OUTPUT", b)
+        # Los documentos de bases que lee build_sueldos.py también se versionan cada día.
+        self.assertRegex(b, r"git add site/data data-src/cido-documentos\.json")
+
+    def test_un_fallo_de_sueldos_no_impide_actualizar_las_convocatorias(self):
+        # Todo lo de sueldos (descargas, pdftotext, caché) va en otro job: ni un error, ni un tiempo
+        # agotado, ni una acción que no se resuelva pueden impedir el commit de las convocatorias.
+        a = self.jobs["actualizar"]
+        for prohibido in ("build_sueldos", "actions/cache", "poppler"):
+            self.assertNotIn(prohibido, a)
+        s = self.jobs["sueldos"]
+        self.assertRegex(s, r"needs:\s*actualizar")
+        self.assertRegex(s, r"timeout-minutes:\s*\d+")
+        paso = s.split("python3 scripts/build_sueldos.py", 1)[0].rsplit("- name:", 1)[1]
+        self.assertRegex(paso, r"timeout-minutes:\s*\d+")
+        d = self.jobs["desplegar"]
+        self.assertIn("!cancelled()", d)
+        self.assertIn("needs.actualizar.result == 'success'", d)
+
+    def test_sueldos_job_diario_con_poppler_cache_y_commit_condicional(self):
+        s = self.jobs["sueldos"]
+        self.assertIn("ref: ${{ github.ref_name }}", s)  # parte del commit de convocatorias recién hecho
+        self.assertIn("sudo apt-get install -y poppler-utils", s)
+        self.assertIn("actions/cache@", s)
+        self.assertRegex(s, r"path:\s*\.cache\s*\n")
+        self.assertRegex(s, r"key:\s*bases-v\d+-\$\{\{ hashFiles\('data-src/cache/bases-extraido\.json'\) \}\}")
+        self.assertRegex(s, r"restore-keys:\s*\|\s*\n\s+bases-v\d+-\s*\n")
+        self.assertRegex(s, r"python3 scripts/build_sueldos\.py --presupuesto-min \d+")
+        self.assertNotIn("fetch_plazas", s)
+        self.assertIn("git diff --cached --quiet", s)
+        self.assertRegex(s, r"git add site/data/sueldos\.json site/data/sueldos-tablas\.json site/data/sueldos "
+                            r"data-src/cache data-src/medicion-extractor\.json")
+        self.assertIn('user.email="plazas-publicas@example.invalid"', s)
+        self.assertIn("cambios=true", s)
+        self.assertRegex(s, r"outputs:\s*\n\s+cambios:\s*\$\{\{ steps\.commit\.outputs\.cambios \}\}")
 
     def test_desplegar_tras_actualizar_si_hubo_cambios_o_manual(self):
         b = self.jobs["desplegar"]
-        self.assertRegex(b, r"needs:\s*actualizar")
+        self.assertRegex(b, r"needs:\s*\[\s*actualizar\s*,\s*sueldos\s*\]")
         self.assertIn("needs.actualizar.outputs.cambios == 'true'", b)
+        self.assertIn("needs.sueldos.outputs.cambios == 'true'", b)
         self.assertIn("github.event_name == 'workflow_dispatch'", b)
         # Debe publicar el commit recién hecho, no el SHA que disparó el workflow.
         self.assertIn("ref: ${{ github.ref_name }}", b)
+
+    def test_desplegar_genera_la_sqlite_antes_del_artefacto(self):
+        b = self.jobs["desplegar"]
+        self.assertIn("python3 scripts/build_sueldos.py --solo-sqlite", b)
+        self.assertLess(b.index("--solo-sqlite"), b.index("upload-pages-artifact"))
 
 
 class TestPages(ComunWorkflows, unittest.TestCase):
@@ -133,6 +172,11 @@ class TestPages(ComunWorkflows, unittest.TestCase):
 
     def test_ninguno_escribe_contenido(self):
         self.assertNotIn("contents: write", self.texto)
+
+    def test_desplegar_genera_la_sqlite_antes_del_artefacto(self):
+        b = self.jobs["desplegar"]
+        self.assertIn("python3 scripts/build_sueldos.py --solo-sqlite", b)
+        self.assertLess(b.index("--solo-sqlite"), b.index("upload-pages-artifact"))
 
     def test_ejecuta_ambas_baterias_antes_de_desplegar(self):
         self.assertIn("python3 -m unittest discover -s tests", self.texto)

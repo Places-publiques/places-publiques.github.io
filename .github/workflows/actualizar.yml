@@ -3,6 +3,10 @@
 # Un commit hecho con GITHUB_TOKEN NO dispara otros workflows por push (GitHub lo impide para
 # evitar bucles). Por eso pages.yml no se ejecutaría tras el commit de datos, y el despliegue va
 # aquí, en un job posterior que solo corre si hubo cambios o si se lanzó a mano.
+#
+# Los sueldos van en un job aparte (sueldos), después del de convocatorias: un fallo, un tiempo
+# agotado o una acción que no se resuelva en el cálculo de sueldos nunca impide que se actualicen
+# y publiquen las convocatorias (desplegar corre con !cancelled() aunque sueldos falle).
 # Acciones fijadas por SHA de commit; el comentario indica la versión.
 name: Actualizar datos
 
@@ -39,7 +43,7 @@ jobs:
       - name: Commit solo si hay cambios
         id: commit
         run: |
-          git add site/data
+          git add site/data data-src/cido-documentos.json
           if git diff --cached --quiet; then
             echo "Sin cambios en los datos."
             echo "cambios=false" >> "$GITHUB_OUTPUT"
@@ -50,9 +54,60 @@ jobs:
             echo "cambios=true" >> "$GITHUB_OUTPUT"
           fi
 
-  desplegar:
+  sueldos:
     needs: actualizar
-    if: needs.actualizar.outputs.cambios == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    outputs:
+      cambios: ${{ steps.commit.outputs.cambios }}
+    steps:
+      # Parte del commit de convocatorias recién hecho (no del SHA que disparó el workflow).
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Instalar pdftotext
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y poppler-utils
+      # PDF de las bases y RLT descargados (.cache/, no versionado). La clave cambia cuando cambia la
+      # caché del extractor versionada; restore-keys recupera la última, así cada día solo se
+      # descargan las bases nuevas.
+      - name: Caché de documentos de bases
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: .cache
+          key: bases-v1-${{ hashFiles('data-src/cache/bases-extraido.json') }}
+          restore-keys: |
+            bases-v1-
+      - name: Calcular sueldos (acotado; si se agota el presupuesto, sigue mañana)
+        timeout-minutes: 35
+        run: python3 scripts/build_sueldos.py --presupuesto-min 25
+      - name: Commit solo si hay cambios
+        id: commit
+        run: |
+          git add site/data/sueldos.json site/data/sueldos-tablas.json site/data/sueldos data-src/cache data-src/medicion-extractor.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los sueldos."
+            echo "cambios=false" >> "$GITHUB_OUTPUT"
+          else
+            git -c user.name="Plazas públicas" -c user.email="plazas-publicas@example.invalid" \
+              commit -m "Actualiza sueldos"
+            git push
+            echo "cambios=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  desplegar:
+    needs: [actualizar, sueldos]
+    # Aunque sueldos falle: se publican las convocatorias (con los últimos sueldos buenos).
+    if: >-
+      ${{ !cancelled() && needs.actualizar.result == 'success' &&
+      (needs.actualizar.outputs.cambios == 'true' || needs.sueldos.outputs.cambios == 'true' ||
+      github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -70,6 +125,11 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Generar la SQLite de sueldos desde los CSV (no se versiona)
+        run: python3 scripts/build_sueldos.py --solo-sqlite
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

@@ -180,7 +180,8 @@ class TestContrato(Base):
         self.assertTrue(all(sl.es_url_http(f["url"]) for f in m["fuentes"]))
 
     def validar_contrato(self, d, ids):
-        self.assertLessEqual(set(d["p"]), ids)
+        if ids is not None:
+            self.assertLessEqual(set(d["p"]), ids)
         for i, e in d["p"].items():
             self.assertIn(e["tipo"], sl.TIPOS + ("sin_dato",), i)
             self.assertRegex(e["fuente_url"], r"^https?://\S+$", i)
@@ -201,8 +202,18 @@ class TestContrato(Base):
         if not real.exists():
             self.skipTest("todavía no hay sueldos.json publicado")
         d = json.loads(real.read_text(encoding="utf-8"))
-        plazas = json.loads((RAIZ / "site" / "data" / "plazas.json").read_text(encoding="utf-8"))
-        self.validar_contrato(d, {r["id"] for r in plazas["plazas"]})
+        # Sin exigir ids ⊆ plazas.json: si un día falla el job de sueldos, sueldos.json va por detrás
+        # de las convocatorias y la web lo tolera. Este test corre antes de descargar el CIDO en el
+        # workflow diario y no debe bloquear las convocatorias. La construcción sí lo garantiza
+        # (test_contrato_del_json, con la salida recién generada).
+        self.validar_contrato(d, None)
+
+    def test_contrato_publicado_no_depende_de_que_coincidan_los_ids(self):
+        d = {"p": {"cido-999999999": {"tipo": "sin_dato", "min": None, "max": None,
+                                      "fuente_url": "https://cido.diba.cat/oposicions/999999999"}}}
+        self.validar_contrato(d, None)
+        with self.assertRaises(AssertionError):
+            self.validar_contrato(d, {"cido-1"})
 
     def test_tablas_web(self):
         self.ejecutar()
