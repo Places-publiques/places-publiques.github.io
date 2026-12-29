@@ -147,6 +147,9 @@ class TestContrato(Base):
         self.assertEqual(p["cido-100"]["fuente_url"], "https://bop.example.cat/100.pdf")
         self.assertEqual(p["cido-101"]["tipo"], "tabla")
         self.assertIn("CE no publicado", p["cido-101"]["avisos"])
+        self.assertIs(p["cido-101"]["incompleto"], True)
+        self.assertIsNone(p["cido-101"]["max"])
+        self.assertIsNone(p["cido-101"]["desglose"]["ce"])
         self.assertEqual(p["cido-102"]["tipo"], "estimacion")
         self.assertNotIn("cido-103", p)
         self.assertEqual(p["cido-104"]["tipo"], "rpt")
@@ -189,7 +192,8 @@ class TestContrato(Base):
                 self.assertLessEqual(e["min"], e["max"], i)
             else:
                 self.assertTrue(e.get("incompleto"), i)
-            self.assertLessEqual(set(e), {"min", "max", "tipo", "desglose", "fuente_url", "avisos"}, i)
+            self.assertLessEqual(set(e), {"min", "max", "tipo", "desglose", "fuente_url", "avisos", "incompleto",
+                                          "extraccion_dudosa"}, i)
 
     def test_json_publicado_cumple_el_contrato(self):
         real = RAIZ / "site" / "data" / "sueldos.json"
@@ -319,6 +323,9 @@ class TestSqlite(Base):
             fila = con.execute("SELECT tipo, bruto_min_eur, bruto_max_eur FROM convocatorias_sueldo "
                                "WHERE id_cido='cido-106'").fetchone()
             self.assertEqual(fila, ("sin_dato", None, None))
+            fila = con.execute("SELECT tipo, bruto_max_eur, incompleto FROM convocatorias_sueldo "
+                               "WHERE id_cido='cido-101'").fetchone()
+            self.assertEqual(fila, ("tabla", None, 1))
             with self.assertRaises(sqlite3.IntegrityError):  # solo sin_dato admite el mínimo vacío
                 con.execute("INSERT INTO convocatorias_sueldo (id_cido, bruto_min_eur, bruto_max_eur, tipo, "
                             "desglose_json, fuente_ids, fuente_url, anio_tablas, fecha_calculo) "

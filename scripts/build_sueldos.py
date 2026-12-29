@@ -119,9 +119,11 @@ CREATE TABLE convocatorias_sueldo (
   nivel_cd INTEGER, ce_anual_eur REAL, bruto_publicado_eur REAL,
   bruto_min_eur REAL CHECK (bruto_min_eur IS NOT NULL OR tipo = 'sin_dato'),
   bruto_max_eur REAL CHECK (bruto_max_eur IS NULL OR bruto_max_eur >= bruto_min_eur),
+  incompleto INTEGER NOT NULL DEFAULT 0 CHECK (incompleto IN (0, 1)),
   tipo TEXT NOT NULL CHECK (tipo IN ('bases','rpt','tabla','estimacion','sin_dato')),
   desglose_json TEXT NOT NULL, fuente_ids TEXT NOT NULL, fuente_url TEXT NOT NULL,
-  extraccion_json TEXT, avisos TEXT, anio_tablas INTEGER NOT NULL, fecha_calculo TEXT NOT NULL
+  extraccion_json TEXT, avisos TEXT, anio_tablas INTEGER NOT NULL, fecha_calculo TEXT NOT NULL,
+  CHECK (bruto_max_eur IS NOT NULL OR tipo = 'sin_dato' OR incompleto = 1)
 );
 CREATE TABLE bases_cache (
   id_doc TEXT NOT NULL, id_cido TEXT NOT NULL, url TEXT, formato TEXT, sha256 TEXT,
@@ -140,12 +142,12 @@ COLUMNAS = {
     "puestos_rpt": ["ente_id", "anio", "codigo", "denominacion", "subgrupo", "nivel_cd", "ce_anual_eur",
                     "unidad_unidad_dep", "localidad", "cuerpos", "fuente_id"],
     "convocatorias_sueldo": ["id_cido", "ente_id", "subgrupo", "categoria", "nivel_cd", "ce_anual_eur",
-                             "bruto_publicado_eur", "bruto_min_eur", "bruto_max_eur", "tipo",
+                             "bruto_publicado_eur", "bruto_min_eur", "bruto_max_eur", "incompleto", "tipo",
                              "desglose_json", "fuente_ids", "fuente_url", "extraccion_json", "avisos",
                              "anio_tablas", "fecha_calculo"],
     "bases_cache": ["id_doc", "id_cido", "url", "formato", "sha256", "chars", "extraido_json", "fecha"],
 }
-ENTEROS = {"anio", "nivel", "nivel_cd", "tiene_rpt", "chars", "anio_tablas"}
+ENTEROS = {"anio", "nivel", "nivel_cd", "tiene_rpt", "chars", "anio_tablas", "incompleto"}
 REALES = {"importe_eur", "importe_anual_eur", "ce_anual_eur", "bruto_publicado_eur", "bruto_min_eur",
           "bruto_max_eur"}
 
@@ -595,6 +597,8 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
                                     "anio": int((e.get("fecha_doc") or str(anio))[:4]),
                                     "fecha_consulta": e.get("fecha") or fecha_datos, "sha256": e.get("sha256")}
         entrada = {"min": r["min"], "max": r["max"], "tipo": r["tipo"], "fuente_url": r["fuente_url"]}
+        if r.get("incompleto"):
+            entrada["incompleto"] = True
         if r["desglose"]:
             entrada["desglose"] = r["desglose"]
         if r["avisos"]:
@@ -603,7 +607,8 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
         filas_conv.append({
             "id_cido": reg["id"], "ente_id": ente_id, "subgrupo": r["subgrupo"], "categoria": r["categoria"],
             "nivel_cd": r["nivel_cd"], "ce_anual_eur": r["ce_anual"], "bruto_publicado_eur": r["bruto_publicado"],
-            "bruto_min_eur": r["min"], "bruto_max_eur": r["max"], "tipo": r["tipo"],
+            "bruto_min_eur": r["min"], "bruto_max_eur": r["max"], "incompleto": 1 if r.get("incompleto") else 0,
+            "tipo": r["tipo"],
             "desglose_json": _dumps(r["desglose"]), "fuente_ids": _dumps(fuentes), "fuente_url": r["fuente_url"],
             "extraccion_json": _dumps({k: ex[k] for k in ("cd", "ce", "bruto", "metodo")}) if ex else None,
             "avisos": "; ".join(r["avisos"]) or None, "anio_tablas": anio, "fecha_calculo": fecha_datos})
@@ -758,7 +763,8 @@ def construir_tablas_web(tablas: sl.Tablas, datos: dict, plazas: list[dict]) -> 
             continue
         d["n_con_sueldo"] += 1
         d["_min"] = e["min"] if d["_min"] is None else min(d["_min"], e["min"])
-        d["_max"] = e["max"] if d["_max"] is None else max(d["_max"], e["max"])
+        tope = e["max"] if e["max"] is not None else e["min"]  # incompleto: solo el «desde»
+        d["_max"] = tope if d["_max"] is None else max(d["_max"], tope)
         clave = (orden_tipo[e["tipo"]], _clave_id(r["id"]) * -1)
         if d["_mejor"] is None or clave < d["_mejor"][0]:
             d["_mejor"] = (clave, e["fuente_url"])

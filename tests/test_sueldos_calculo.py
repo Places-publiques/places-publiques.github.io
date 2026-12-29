@@ -223,10 +223,22 @@ class TestTipo(unittest.TestCase):
         e = self.calc(reg(g="A1", te="generalitat", e="Departament de Salut"), ex)
         self.assertEqual(e["tipo"], "tabla")
         minimo = float(sl.bruto_anual(D("16646.88"), D("856.05"), D("7652.76"), D(0)))
+        # Regla 2: no es un sueldo cerrado. «Desde» min + CE no publicado; sin máximo oficial.
+        self.assertTrue(e["incompleto"])
         self.assertEqual(e["min"], minimo)
-        self.assertEqual(e["max"], round(minimo + 1035.17 * 14, 2))  # fila más alta de A1-22
+        self.assertIsNone(e["max"])
+        self.assertIsNone(e["desglose"]["ce"])
+        self.assertEqual(e["desglose"]["ce_referencia_p90"], round(1035.17 * 14, 2))  # fila más alta de A1-22
         self.assertIn("CE no publicado", e["avisos"])
+        self.assertIn("el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto",
+                      e["avisos"])
         self.assertEqual(e["fuente_url"], "https://dogc.cat/a.pdf")
+
+    def test_solo_las_entradas_con_solo_cd_son_incompletas(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/x.pdf")
+        ex["bruto"] = [21978.54]
+        self.assertNotIn("incompleto", self.calc(reg(g="C2"), ex))
+        self.assertNotIn("incompleto", self.calc(reg(g="C2")))
 
     def test_estimacion_por_subgrupo(self):
         e = self.calc(reg(g="C1"))

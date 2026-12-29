@@ -32,7 +32,8 @@ VINCULOS_ESTIMACION = ("funcionario_carrera", "funcionario_interino")
 ENTES_ESTIMACION = ("generalitat", "ayuntamiento", "consell_comarcal", "diputacion")
 AVISO_ESTIMACION = "referencia: Generalitat (administración general, funcionarios)"
 AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente: consulta las bases"
-FICHERO_VI_ENTES = "gencat_laborals_vi_conveni_entes.csv"
+AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
+FICHERO_VI_ENTES ="gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
 CERO = Decimal(0)
 
@@ -415,17 +416,18 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                     url_fila = t.urls["gencat_rlt"] + "?codi=" + urllib.parse.quote(codigos[0], safe="")
                     return salida("rpt", b["bruto"], b["bruto"], b["desglose"], url_fila,
                                   ["gencat_rlt"] + fuente_bases + _fuentes_tabla("gencat_funcionaris"))
-        # 3a) tabla: las bases dan solo el CD
+        # 3a) tabla: las bases dan solo el CD. No es un sueldo cerrado: «desde» el mínimo sin CE,
+        #     sin máximo; el p90 del CE de la taula general solo va como referencia en el desglose.
         if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
             b = bruto_funcionario(t, amb, sub, cds[0], None)
-            filas = t.ce_taula(sub, cds[0])
-            p90 = p90_rango(filas)
-            mx = b["bruto"] + (q(p90 * 14) if p90 is not None else CERO)
+            p90 = p90_rango(t.ce_taula(sub, cds[0]))
+            desglose = dict(b["desglose"], ce=None)
             avisos.append("CE no publicado")
-            if p90 is None:
-                avisos.append("sin CE de referencia para ese subgrupo y nivel")
-            base["nivel_cd"] = cds[0]
-            return salida("tabla", b["bruto"], mx, b["desglose"], url_bases,
+            if p90 is not None:
+                desglose["ce_referencia_p90"] = q(p90 * 14)
+                avisos.append(AVISO_CE_REFERENCIA)
+            base.update({"nivel_cd": cds[0], "incompleto": True})
+            return salida("tabla", b["bruto"], None, desglose, url_bases,
                           fuente_bases + _fuentes_tabla(amb) + ["gencat_taula"])
         # 3b) tabla: laborales del VI Conveni de la Generalitat identificados sin ambigüedad
         subs_vi = sorted(set(ex.get("subgrupo_vi") or []))
