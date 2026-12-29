@@ -68,24 +68,32 @@ python3 scripts/medir_extractor.py                   # precisión del extractor 
   coincide con un único puesto de la RLT de la Generalitat, con el mismo subgrupo y CD; solo por
   código, nunca por nombre; la tasa de cruce va en `meta.cruce_rpt`), `tabla` (las bases solo dan el
   CD: `incompleto`, «desde» sueldo + CD sin máximo, con el p90 del CE de la taula general solo como
-  referencia en el desglose; o laborales del VI Conveni de los entes listados en
+  referencia en el desglose; si el CE viene en puntos, `desglose.ce_puntos` y el aviso «CE en puntos,
+  no convertido», sin pasarlo a euros; o laborales del VI Conveni de los entes listados en
   `data-src/tablas/gencat_laborals_vi_conveni_entes.csv`), `estimacion` (solo funcionarios de
   carrera o interinos de Generalitat, ayuntamientos, consells comarcals y diputaciones, de los que se
   conoce el subgrupo: p10–p50 de los puestos de administración general de la RLT, con la referencia
   «Generalitat» explícita; grupo «A» sin precisar: A2 p10 – A1 p50 con aviso) y `sin_dato` («Sueldo
   no publicado»: laborales, estatutarios, Estado, universidades y demás vínculos o entes sin cifra en
-  las bases, o bases con varios importes; enlaza las bases o la ficha). Funcionario sin grupo: sin
+  las bases, o bases con varios importes; enlaza las bases o la ficha). El personal laboral de
+  ayuntamientos, consells y diputaciones sin importe en las bases también es `sin_dato`, aunque las
+  bases den el nivel de CD: no se le supone el sueldo base de funcionario. Funcionario sin grupo: sin
   entrada. `sin_dato` no cuenta como «con sueldo» en `meta` ni en las tablas por ente.
-- **Jornada parcial:** si las bases la dan con cifra (porcentaje o < 35 h), va en `desglose.jornada`
-  con aviso; una cifra de tablas sigue siendo a jornada completa. La web muestra la jornada al lado
-  de la cifra y, al ordenar por sueldo, pone las de jornada parcial detrás de las de jornada
-  completa, sin prorratear.
+- **Jornada parcial:** si las bases la dan con cifra (porcentaje o < 35 h: «20 hores setmanals»,
+  «20 hores/setmana», «27,87 h/setmana», «20 horas semanales», «50 %»…), va en `desglose.jornada`
+  con aviso. Una cifra calculada solo con tablas (sueldo + CD, RLT, estimación) es a jornada completa
+  y el aviso lo dice; un CE de las bases no se suma nunca a ese sueldo de jornada completa: «Varios
+  importes: consulta las bases». La web muestra la jornada al lado de la cifra y, al ordenar por
+  sueldo, pone las de jornada parcial detrás de las de jornada completa, sin prorratear.
 - **Ámbito de las tablas:** convocatorias del Estado con las tablas de la SEPG; el resto con las de la
   Generalitat. En 2026 sueldo, pagas extra y CD coinciden al céntimo; cada ente local fija su propio
   CE, que solo se usa si viene en las bases.
 - **Extractor de bases:** expresiones regulares sobre `pdftotext -layout` con ventana por la
   denominación del puesto o por bloque del subgrupo cuando el anuncio trae varias plazas, descarte de
-  tasas y cuotas, brutos entre 8.000 y 150.000 € y CD entre 1 y 30. Un CE sin periodicidad explícita
+  tasas y cuotas, brutos entre 8.000 y 150.000 € y CD entre 1 y 30. La sigla «CD» sola exige
+  separador y contexto retributivo cerca («limfòcits CD4» no es un CD), y el nivel se valida contra el
+  intervalo del subgrupo (A1 20–30, A2 16–26, B 11–26, C1 11–22, C2 9–18, AP 7–14): fuera de él no se
+  usa en ningún tipo. Un CE sin periodicidad explícita
   se trata como no publicado salvo que el bruto de las propias bases lo confirme (±1 %). Si quedan
   varios importes: `sin_dato` con «Varios importes: consulta las bases». Los correos del fragmento
   guardado se sustituyen por «[correo]». Se desarrolla con 72 bases etiquetadas y se **mide fuera de

@@ -101,15 +101,19 @@ avisa cuando la actualización lleva más de 4 días sin terminar bien.
     de la Generalitat (aviso «referencia: Generalitat…»).
   - `sin_dato` («Sueldo no publicado»): laborales, estatutarios, alta dirección, Estado, universidades
     y otros entes sin cifra en las bases, y bases con varios importes sin asignación clara al puesto
-    («Varios importes: consulta las bases»). Sin cifra: `fuente_url` lleva a las bases o, si no hay,
-    a la ficha del CIDO. No cuenta como «con sueldo».
+    («Varios importes: consulta las bases»). También el personal laboral de ayuntamientos, consells
+    y diputaciones sin importe en las bases, aunque den el CD (no se le supone el sueldo de
+    funcionario), y las bases de jornada parcial con CE, que no se suma a sueldo y CD de jornada
+    completa. Sin cifra: `fuente_url` lleva a las bases o, si no hay, a la ficha del CIDO. No cuenta
+    como «con sueldo».
 - `incompleto` (opcional, `true`): las bases solo dan el CD (o un CE sin periodicidad). `min` es el
   sueldo sin CE («Desde X € + complemento específico no publicado»); no hay máximo oficial. Filtros
   y orden deben usar `min` y avisar del flag.
 - `extraccion_dudosa` (opcional, `true`, solo en `bases`): la precisión medida fuera de muestra del
   extractor no llega al 90 % en CE o bruto («extraído automáticamente, compruébalo en las bases»).
 - `desglose` (opcional): `sueldo`, `extras` (2 pagas), `cd` (CD × 14/12), `ce` (anual; `null` si no
-  se publica), `ce_referencia_p90` (solo referencia, no es cifra oficial del puesto), `jornada`
+  se publica), `ce_puntos` (el CE de las bases viene en puntos: no se convierte a euros; aviso «CE en
+  puntos, no convertido»), `ce_referencia_p90` (solo referencia, no es cifra oficial del puesto), `jornada`
   (jornada parcial: «50 %», «20 h/setmana»…), o `sueldo` y `complemento_grupo` para el VI Conveni.
 - Jornada parcial: si consta, `desglose.jornada` y un aviso; si la cifra sale de las tablas, el aviso
   dice que es a jornada completa. La web la muestra junto a la cifra y, al ordenar por sueldo, pone
@@ -121,7 +125,7 @@ avisa cuando la actualización lleva más de 4 días sin terminar bien.
   como «Sin sueldo calculable». Una clave que no esté en `plazas.json` se ignora (por ejemplo, si
   `sueldos.json` va un día por detrás).
 - `fuente_url`: siempre `http(s)`, la más específica (bases > fila de la RLT > tabla).
-- `avisos` (opcional): «CE no publicado», «Varios importes: consulta las bases», «periodicidad del CE
+- `avisos` (opcional): «CE no publicado», «CE en puntos, no convertido», «Varios importes: consulta las bases», «periodicidad del CE
   no consta…», «grupo sin precisar», «dos jornadas: se muestran las dos cifras», «jornada parcial…»…
 - `meta`: `anio_tablas`, `fecha_tablas`, `etiqueta_tablas`, `aviso_tablas` (si el año de los datos
   no tiene tablas aún), `fecha_datos` (de `meta.json`), `fuentes`, `licencia`, `conteo_por_tipo`
