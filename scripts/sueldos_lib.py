@@ -1,0 +1,664 @@
+"""Lógica pura de la base de datos de sueldos (solo biblioteca estándar, sin red ni disco salvo
+la lectura de las tablas oficiales en ``cargar_tablas``).
+
+- Tablas oficiales (``data-src/tablas/*.csv``): carga y validación.
+- Cálculo del bruto anual sin trienios: sueldo (12) + 2 pagas extra + CD × 14/12 + CE anual.
+- Extractor de CD, CE, bruto y subgrupo desde el texto de las bases (``pdftotext -layout``).
+- Reglas de ``tipo`` por convocatoria: ``bases`` > ``rpt`` > ``tabla`` > ``estimacion``.
+
+Importes con ``Decimal`` y redondeo al céntimo (ROUND_HALF_UP) para que las cifras cuadren al
+céntimo con las tablas oficiales.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+import unicodedata
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from pathlib import Path
+
+EXTRACTOR_VERSION = 1
+SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
+SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
+SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
+TIPOS = ("bases", "rpt", "tabla", "estimacion")
+CENT = Decimal("0.01")
+CERO = Decimal(0)
+
+
+class TablasError(Exception):
+    """Falta la tabla general del año o una cifra clave: no se debe publicar nada."""
+
+
+def q(x) -> Decimal:
+    return Decimal(x).quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+def dec(s) -> Decimal | None:
+    if s is None:
+        return None
+    try:
+        return Decimal(str(s).strip())
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def es_url_http(u) -> bool:
+    return isinstance(u, str) and re.match(r"^https?://\S+$", u.strip()) is not None
+
+
+# ─────────────────────────────── Tablas oficiales ───────────────────────────────
+
+def _leer_csv(ruta: Path) -> list[dict]:
+    with open(ruta, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class Tablas:
+    """Tablas oficiales cargadas y validadas. Atributos de solo lectura tras ``cargar_tablas``."""
+
+    def __init__(self):
+        self.anio = None
+        self.fecha = None
+        self.sueldos = {}        # (ambito, subgrupo) -> dict(sueldo, extra, trienio, trienio_extra)
+        self.cd = {}             # nivel -> CD anual (12 mensualidades), Estado = Generalitat en 2026
+        self.ce = {}             # (subgrupo, nivel) -> [CE mensual por fila] (taula general)
+        self.taula_completa = []  # filas oficiales sou + CD + CE = total
+        self.estimacion = {}     # (subgrupo, ambito_llocs) -> fila
+        self.vi = {}             # subgrupo VI Conveni -> importes anuales
+        self.mossos = []
+        self.urls = {}           # clave de fuente -> URL
+        self.filas_generales = []  # para tablas_generales.csv
+        self.filas_cd = []         # para niveles_cd.csv
+        self.consultas = {}        # clave de fuente -> fecha_consulta
+
+    def sueldo(self, ambito: str, subgrupo: str):
+        s = self.sueldos.get((ambito, subgrupo))
+        return (s["sueldo"], s["extra"]) if s else None
+
+    def ce_taula(self, subgrupo: str, nivel: int) -> list[Decimal]:
+        return list(self.ce.get((subgrupo, int(nivel)), []))
+
+    def trienio_anual(self, subgrupo: str, ambito: str = "estado_age"):
+        s = self.sueldos.get((ambito, subgrupo))
+        return q(s["trienio"] + 2 * s["trienio_extra"]) if s else None
+
+
+def _subgrupo(s: str) -> str:
+    s = (s or "").strip().upper()
+    return {"E_AP": "AP", "E": "AP"}.get(s, s)
+
+
+def _exigir(cond, msg):
+    if not cond:
+        raise TablasError(msg)
+
+
+def cargar_tablas(directorio: Path) -> Tablas:
+    """Carga data-src/tablas. TablasError si falta la tabla general del año o una cifra clave."""
+    d = Path(directorio)
+    generales = sorted(d.glob("estado_*_sueldo_trienios.csv"))
+    _exigir(generales, "Falta la tabla general del Estado (estado_<año>_sueldo_trienios.csv).")
+    anio = max(int(re.search(r"estado_(\d{4})_", p.name).group(1)) for p in generales)
+    nombres = {
+        "estado": f"estado_{anio}_sueldo_trienios.csv",
+        "estado_cd": f"estado_{anio}_complemento_destino.csv",
+        "gencat_sou": f"gencat_funcionaris_{anio}_sou_trienis.csv",
+        "gencat_cd": f"gencat_funcionaris_{anio}_cd.csv",
+        "gencat_ce": f"gencat_funcionaris_{anio}_ce.csv",
+        "gencat_taula": f"gencat_funcionaris_{anio}_taula_general_completa.csv",
+        "estimacion": f"estimacion_rangos_grupo_gencat_rlt_{anio}.csv",
+        "vi": f"gencat_laborals_vi_conveni_{anio}.csv",
+        "mossos": f"rpt_mossos_{anio}.csv",
+    }
+    filas = {}
+    for clave, nombre in nombres.items():
+        ruta = d / nombre
+        _exigir(ruta.is_file(), f"Falta la tabla oficial {nombre}.")
+        filas[clave] = _leer_csv(ruta)
+        _exigir(filas[clave], f"Tabla vacía: {nombre}.")
+        for f in filas[clave]:
+            _exigir(es_url_http(f.get("fuente_url")), f"{nombre}: fila sin fuente_url http(s).")
+            _exigir(f.get("fecha_consulta"), f"{nombre}: fila sin fecha_consulta.")
+
+    t = Tablas()
+    t.anio = anio
+    t.fecha = max(f["fecha_consulta"] for v in filas.values() for f in v)
+
+    # Estado: sueldo, trienio y pagas extra por subgrupo.
+    est = {}
+    for f in filas["estado"]:
+        _exigir(int(f["anio"]) == anio, f"{nombres['estado']}: año distinto de {anio}.")
+        est.setdefault(_subgrupo(f["subgrupo"]), {})[f["concepto"]] = dec(f["importe_eur"])
+        t.urls["sepg"] = f["fuente_url"]
+        t.consultas["sepg"] = f["fecha_consulta"]
+        t.filas_generales.append(_fila_general("estado_age", anio, _subgrupo(f["subgrupo"]), "",
+                                               f["concepto"], f["importe_eur"], f["periodicidad"],
+                                               "sepg", f.get("fuente_pagina")))
+    for g in SUBGRUPOS:
+        c = est.get(g, {})
+        for k in ("sueldo", "sueldo_paga_extra", "trienio", "trienio_paga_extra"):
+            _exigir(c.get(k) and c[k] > 0, f"Cifra clave ausente: Estado {g} {k}.")
+        t.sueldos[("estado_age", g)] = {"sueldo": c["sueldo"], "extra": c["sueldo_paga_extra"],
+                                        "trienio": c["trienio"], "trienio_extra": c["trienio_paga_extra"]}
+
+    for f in filas["estado_cd"]:
+        n = int(f["nivel"])
+        t.cd[n] = dec(f["importe_anual_eur"])
+        t.filas_cd.append({"ambito": "estado_age", "anio": anio, "nivel": n,
+                           "importe_anual_eur": f["importe_anual_eur"], "fuente_id": "sepg",
+                           "fuente_pagina": f.get("fuente_pagina") or ""})
+    for n in range(1, 31):
+        _exigir(t.cd.get(n) and t.cd[n] > 0, f"Cifra clave ausente: CD nivel {n}.")
+
+    # Generalitat: ley de presupuestos (art. 26) y taula general.
+    gen = {}
+    for f in filas["gencat_sou"]:
+        fuente = "gencat_llei" if f["ambito"].endswith("llei_art26") else "gencat_taula"
+        t.urls[fuente] = f["fuente_url"]
+        t.consultas[fuente] = f["fecha_consulta"]
+        t.filas_generales.append(_fila_general(f["ambito"], anio, _subgrupo(f["subgrupo"]), "",
+                                               f["concepto"], f["importe_eur"], f["periodicidad"],
+                                               fuente, f.get("fuente_pagina")))
+        if f["ambito"] == "gencat_funcionaris_llei_art26":
+            gen.setdefault(_subgrupo(f["subgrupo"]), {})[f["concepto"]] = dec(f["importe_eur"])
+    for g in SUBGRUPOS:
+        c = gen.get(g, {})
+        for k in ("sou_base_anual", "sou_paga_extraordinaria", "trienni_anual", "trienni_paga_extraordinaria"):
+            _exigir(c.get(k) and c[k] > 0, f"Cifra clave ausente: Generalitat {g} {k}.")
+        t.sueldos[("gencat_funcionaris", g)] = {
+            "sueldo": c["sou_base_anual"], "extra": c["sou_paga_extraordinaria"],
+            "trienio": c["trienni_anual"], "trienio_extra": c["trienni_paga_extraordinaria"]}
+
+    for f in filas["gencat_cd"]:
+        n = int(f["nivel"])
+        v = dec(f["importe_anual_eur"])
+        if f["ambito"] == "gencat_funcionaris_llei_art26":
+            _exigir(v == t.cd.get(n), f"CD nivel {n}: la Generalitat no coincide con el Estado.")
+            t.filas_cd.append({"ambito": "gencat_funcionaris", "anio": anio, "nivel": n,
+                               "importe_anual_eur": f["importe_anual_eur"], "fuente_id": "gencat_llei",
+                               "fuente_pagina": f.get("fuente_pagina") or ""})
+
+    for f in filas["gencat_ce"]:
+        nivel_txt = f["nivel"].strip()
+        g = _subgrupo(f["subgrupo"])
+        cat = f"nivell {nivel_txt} fila {f['orden_fila_mismo_nivel']}"
+        t.filas_generales.append(_fila_general("gencat_funcionaris_taula_general", anio, g, cat,
+                                               "complement_especific", f["ce_mensual_eur"],
+                                               "mensual_14_pagas", "gencat_taula", f.get("fuente_pagina")))
+        if nivel_txt.endswith("*"):  # secretaría de alto cargo: no es referencia general
+            continue
+        t.ce.setdefault((g, int(nivel_txt)), []).append(dec(f["ce_mensual_eur"]))
+    _exigir(t.ce, "Taula general sin filas de CE.")
+
+    for f in filas["gencat_taula"]:
+        nivel_txt = f["nivel"].strip()
+        t.taula_completa.append({
+            "subgrupo": _subgrupo(f["subgrupo"]), "nivel": int(nivel_txt.rstrip("*")),
+            "secretaria": nivel_txt.endswith("*"), "fila": int(f["orden_fila_mismo_nivel"]),
+            "sou_mensual": dec(f["sou_mensual_eur"]), "cd_mensual": dec(f["cd_mensual_eur"]),
+            "ce_mensual": dec(f["ce_mensual_eur"]), "total_anual": dec(f["total_anual_eur"]),
+            "fuente_url": f["fuente_url"]})
+    # Comprobación fuerte: la fórmula reproduce al céntimo el total anual oficial de cada fila.
+    for f in t.taula_completa:
+        b = bruto_funcionario(t, "gencat_funcionaris", f["subgrupo"], f["nivel"], f["ce_mensual"] * 14)
+        _exigir(b["bruto"] == f["total_anual"],
+                f"Taula general {f['subgrupo']}-{f['nivel']}: {b['bruto']} ≠ {f['total_anual']}.")
+
+    for f in filas["estimacion"]:
+        t.estimacion[(_subgrupo(f["subgrupo"]), f["ambito_llocs"])] = {
+            "n": int(f["n_llocs"]), "nivel_p10": int(f["nivel_p10"]), "nivel_p50": int(f["nivel_p50"]),
+            "nivel_p90": int(f["nivel_p90"]), "p10": dec(f["bruto_p10_eur"]),
+            "p50": dec(f["bruto_p50_eur"]), "p90": dec(f["bruto_p90_eur"]), "fuente_url": f["fuente_url"]}
+        t.urls["gencat_rlt"] = f["fuente_url"]
+        t.consultas["gencat_rlt"] = f["fecha_consulta"]
+    for g in SUBGRUPOS_ESTIMACION:
+        e = t.estimacion.get((g, "cos_AG"))
+        _exigir(e and e["p10"] > 0 and e["p50"] >= e["p10"], f"Cifra clave ausente: estimación {g}.")
+
+    vi = {}
+    for f in filas["vi"]:
+        t.urls["gencat_vi"] = f["fuente_url"]
+        t.consultas["gencat_vi"] = f["fecha_consulta"]
+        per = f["periodicidad"]
+        concepto = f["concepto"]
+        if per.startswith("anual"):
+            concepto += "_anual"
+        elif per.startswith("mensual"):
+            concepto += "_mensual"
+        t.filas_generales.append(_fila_general("gencat_laborals_vi_conveni", anio, f["grupo"],
+                                               f["categoria"], concepto, f["importe_eur"], per,
+                                               "gencat_vi", f.get("fuente_pagina")))
+        if f["categoria"] == "subgrup":
+            vi.setdefault(f["grupo"], {})[concepto] = dec(f["importe_eur"])
+    for g in SUBGRUPOS_VI:
+        c = vi.get(g, {})
+        for k in ("sou_base_anual", "complement_de_grup_anual", "total_retribucions_basiques_anual"):
+            _exigir(c.get(k) and c[k] > 0, f"Cifra clave ausente: VI Conveni {g} {k}.")
+        _exigir(c["sou_base_anual"] + c["complement_de_grup_anual"] == c["total_retribucions_basiques_anual"],
+                f"VI Conveni {g}: sou base + complement de grup ≠ total.")
+        t.vi[g] = {"sou_base": c["sou_base_anual"], "complement_grup": c["complement_de_grup_anual"],
+                   "total": c["total_retribucions_basiques_anual"]}
+
+    for f in filas["mossos"]:
+        t.urls["gencat_mossos"] = f["fuente_url"]
+        t.consultas["gencat_mossos"] = f["fecha_consulta"]
+        t.mossos.append({"denominacion": f["denominacion"].strip(), "subgrupo": _subgrupo(f["subgrupo"]),
+                         "nivel_cd": int(f["nivel_cd"]) if f["nivel_cd"].strip() else None,
+                         "ce_anual": dec(f["ce_anual_eur"]),
+                         "fuente_url": f["fuente_url"]})
+    for clave in ("sepg", "gencat_llei", "gencat_taula", "gencat_rlt", "gencat_vi", "gencat_mossos"):
+        _exigir(es_url_http(t.urls.get(clave)), f"Sin URL de la fuente {clave}.")
+    return t
+
+
+def _fila_general(ambito, anio, subgrupo, categoria, concepto, importe, periodicidad, fuente_id, pagina):
+    return {"ambito": ambito, "anio": anio, "subgrupo": subgrupo, "categoria": categoria or "",
+            "concepto": concepto, "importe_eur": str(dec(importe)), "periodicidad": periodicidad,
+            "fuente_id": fuente_id, "fuente_pagina": pagina or ""}
+
+
+# ─────────────────────────────── Cálculo ───────────────────────────────
+
+def bruto_anual(sueldo_12, extra, cd_anual, ce_anual) -> Decimal:
+    """bruto = sueldo (12 mensualidades) + 2 × paga extra + CD × 14/12 + CE anual."""
+    return q(Decimal(sueldo_12) + 2 * Decimal(extra) + q(Decimal(cd_anual) * 14 / 12) + Decimal(ce_anual))
+
+
+def bruto_funcionario(t: Tablas, ambito: str, subgrupo: str, nivel: int, ce_anual) -> dict:
+    s = t.sueldos[(ambito, subgrupo)]
+    cd = q(t.cd[int(nivel)] * 14 / 12)
+    desglose = {"sueldo": q(s["sueldo"]), "extras": q(2 * s["extra"]), "cd": cd}
+    if ce_anual is not None:
+        desglose["ce"] = q(ce_anual)
+    return {"bruto": bruto_anual(s["sueldo"], s["extra"], t.cd[int(nivel)], ce_anual or CERO),
+            "desglose": desglose}
+
+
+def p90_rango(valores) -> Decimal | None:
+    """Percentil 90 por rango más cercano (con 9 valores o menos, es el máximo)."""
+    v = sorted(valores)
+    if not v:
+        return None
+    k = -(-9 * len(v) // 10)  # ceil(0,9 · n)
+    return v[k - 1]
+
+
+def ambito_tabla(tipo_ente: str | None) -> str:
+    """Estado → tablas del Estado; Generalitat y entes locales → tablas de la Generalitat
+    (en 2026 coinciden al céntimo con las del Estado; cada ente local puede fijar su CE)."""
+    return "estado_age" if tipo_ente == "estado" else "gencat_funcionaris"
+
+
+def extraccion_vacia(url=None, **extra) -> dict:
+    ex = {"url": url, "formato": None, "cd": [], "ce": [], "bruto": [], "grupo": [],
+          "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "codigos_lloc": [],
+          "metodo": "documento", "fragmento": "", "avisos": []}
+    ex.update(extra)
+    return ex
+
+
+def _f(x) -> float:
+    return float(q(x))
+
+
+def _ce_unicos(ces):
+    vistos = {}
+    for v, per, inf in ces:
+        vistos.setdefault(round(float(v), 2), (round(float(v), 2), per, bool(inf)))
+    return list(vistos.values())
+
+
+def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | None:
+    """Entrada de sueldo de una convocatoria o None si no hay grupo preciso.
+
+    Devuelve {min, max, tipo, desglose, fuente_url, avisos, fuentes, subgrupo, nivel_cd,
+    ce_anual, bruto_publicado, categoria}. Importes en €/año (float con 2 decimales).
+    """
+    g = reg.get("g")
+    te = reg.get("te")
+    amb = ambito_tabla(te)
+    avisos = []
+    sub = g if g in SUBGRUPOS else None
+    ex = ex or None
+    if ex and sub is None and g in (None, "A"):
+        cands = sorted({_subgrupo(x) for x in ex.get("grupo") or []})
+        if len(cands) == 1 and (g is None or cands[0] in ("A1", "A2")) and cands[0] in SUBGRUPOS:
+            sub = cands[0]
+            avisos.append("subgrupo tomado de las bases")
+    url_bases = ex.get("url") if ex and es_url_http(ex.get("url")) else None
+    base = {"subgrupo": sub, "nivel_cd": None, "ce_anual": None, "bruto_publicado": None,
+            "categoria": None, "fuentes": []}
+
+    def salida(tipo, mn, mx, desglose, fuente_url, fuentes):
+        av = list(dict.fromkeys(avisos + (ex.get("avisos") if ex else [])))
+        r = dict(base)
+        r.update({"tipo": tipo, "min": _f(mn), "max": _f(mx),
+                  "desglose": {k: (_f(v) if isinstance(v, (Decimal, int, float)) else v)
+                               for k, v in desglose.items()},
+                  "fuente_url": fuente_url, "avisos": av, "fuentes": fuentes})
+        return r
+
+    if url_bases:
+        brutos = sorted({round(float(b), 2) for b in ex.get("bruto") or []})
+        cds = sorted({int(c) for c in ex.get("cd") or []})
+        ces = _ce_unicos(ex.get("ce") or [])
+        fuente_bases = ["bases:" + str(ex.get("id_doc") or reg.get("id"))]
+        # 1) bases: bruto anual publicado (uno, o dos si son dos jornadas)
+        if len(brutos) == 1 or (len(brutos) == 2 and ex.get("jornadas")):
+            if len(brutos) == 2:
+                avisos.append("dos jornadas: se muestran las dos cifras")
+            base["bruto_publicado"] = brutos[-1]
+            if len(cds) == 1:
+                base["nivel_cd"] = cds[0]
+            return salida("bases", Decimal(str(brutos[0])), Decimal(str(brutos[-1])), {},
+                          url_bases, fuente_bases + _fuentes_tabla(amb))
+        if len(brutos) > 1 or len(cds) > 1 or len(ces) > 1:
+            avisos.append("varios importes en las bases")
+        # 1b) bases: CD + CE (el sueldo sale de la tabla del ámbito)
+        if len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
+            v, per, inferida = ces[0]
+            ce_anual = Decimal(str(v)) * (14 if per == "mensual" else 1)
+            if inferida:
+                avisos.append("periodicidad del CE inferida")
+            b = bruto_funcionario(t, amb, sub, cds[0], ce_anual)
+            base.update({"nivel_cd": cds[0], "ce_anual": _f(ce_anual)})
+            return salida("bases", b["bruto"], b["bruto"], b["desglose"], url_bases,
+                          fuente_bases + _fuentes_tabla(amb))
+        # 2) rpt: cruce inequívoco por código de puesto con la RLT de la Generalitat
+        if te == "generalitat" and ex.get("codigos_lloc"):
+            puestos = [rpt[c] for c in sorted(set(ex["codigos_lloc"])) if c in rpt]
+            if len(puestos) == 1:
+                p = puestos[0]
+                ps = _subgrupo(p.get("subgrupo"))
+                if (ps in SUBGRUPOS and (sub is None or ps == sub) and p.get("nivel_cd")
+                        and p.get("ce_anual_eur") is not None):
+                    b = bruto_funcionario(t, "gencat_funcionaris", ps, int(p["nivel_cd"]),
+                                          Decimal(str(p["ce_anual_eur"])))
+                    base.update({"subgrupo": ps, "nivel_cd": int(p["nivel_cd"]),
+                                 "ce_anual": float(p["ce_anual_eur"]), "categoria": p.get("cuerpos")})
+                    return salida("rpt", b["bruto"], b["bruto"], b["desglose"], t.urls["gencat_rlt"],
+                                  ["gencat_rlt"] + fuente_bases + _fuentes_tabla("gencat_funcionaris"))
+        # 3a) tabla: las bases dan solo el CD
+        if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
+            b = bruto_funcionario(t, amb, sub, cds[0], None)
+            filas = t.ce_taula(sub, cds[0])
+            p90 = p90_rango(filas)
+            mx = b["bruto"] + (q(p90 * 14) if p90 is not None else CERO)
+            avisos.append("CE no publicado")
+            if p90 is None:
+                avisos.append("sin CE de referencia para ese subgrupo y nivel")
+            base["nivel_cd"] = cds[0]
+            return salida("tabla", b["bruto"], mx, b["desglose"], url_bases,
+                          fuente_bases + _fuentes_tabla(amb) + ["gencat_taula"])
+        # 3b) tabla: laborales del VI Conveni de la Generalitat identificados sin ambigüedad
+        subs_vi = sorted(set(ex.get("subgrupo_vi") or []))
+        if (ex.get("vi_conveni") and te == "generalitat" and reg.get("v") in ("laboral", "laboral_temporal")
+                and len(subs_vi) == 1 and subs_vi[0] in t.vi):
+            c = t.vi[subs_vi[0]]
+            base.update({"subgrupo": subs_vi[0], "categoria": f"VI Conveni, subgrup {subs_vi[0]}"})
+            return salida("tabla", c["total"], c["total"],
+                          {"sueldo": c["sou_base"], "complemento_grupo": c["complement_grup"]},
+                          t.urls["gencat_vi"], ["gencat_vi"] + fuente_bases)
+
+    # 4) estimación por subgrupo (administración general de la RLT de la Generalitat)
+    if sub in SUBGRUPOS_ESTIMACION:
+        e = t.estimacion[(sub, "cos_AG")]
+        return salida("estimacion", e["p10"], e["p50"], {}, e["fuente_url"], ["gencat_rlt"])
+    if g == "A" and sub is None:
+        a2 = t.estimacion[("A2", "cos_AG")]
+        a1 = t.estimacion[("A1", "cos_AG")]
+        avisos.append("grupo sin precisar")
+        return salida("estimacion", a2["p10"], a1["p50"], {}, a1["fuente_url"], ["gencat_rlt"])
+    return None
+
+
+def _fuentes_tabla(ambito: str) -> list[str]:
+    return ["sepg"] if ambito == "estado_age" else ["gencat_llei", "gencat_taula"]
+
+
+# ─────────────────────────────── Extractor ───────────────────────────────
+
+NUM = r"(\d{1,3}(?:\.\d{3})+,\d{1,2}|\d+\.\d{2}(?!\d)|\d{1,3}(?:[.\s]\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)"
+EUR = r"\s*(?:€|euros?|eur\b)"
+_DEST = r"(?:destinaci[óo]|destino|dest[íi])"
+_COMP = r"(?:complement|complemento)"
+P_CD = [
+    re.compile(r"nivel+\s+(?:de\s+)?" + _COMP + r"\s+(?:de\s+)?" + _DEST + r"\b\s*(?:\(\s*CD\s*\))?\s*[:\-]?\s*(?:nivel+\s*)?\(?\s*(\d{1,2})\b(?![.,]\d{3})", re.I),
+    re.compile(_COMP + r"\s+(?:de\s+)?" + _DEST + r"\b\s*(?:\(\s*CD\s*\))?\s*[:\-]?\s*(?:corresponent\s+al\s+|correspondiente\s+al\s+|de\s+)?nivel+\s*[:\-]?\s*(\d{1,2})\b", re.I),
+    re.compile(_COMP + r"\s+(?:de\s+)?" + _DEST + r"\b\s*[:\-]?\s*(\d{1,2})\b(?![.,]\d)", re.I),
+    re.compile(r"\bnivel+\s+(?:de\s+)?CD\s*[:\-]?\s*(\d{1,2})\b", re.I),
+    re.compile(r"\bCD\s*[:\-]?\s*(?:nivel+\s*)?(\d{1,2})\b(?![.,]\d)"),
+    re.compile(r"\bnivel+\s*(\d{1,2})\s+(?:de\s+)?" + _COMP + r"\s+(?:de\s+)?(?:destinaci[óo]|destino)", re.I),
+    re.compile(r"\bnivel+\s+(?:de\s+)?dest[íi](?:naci[óo])?\b\s*[:\-]?\s*(\d{1,2})\b", re.I),
+    re.compile(r"\bnivel\s+(?:de\s+)?destino\s*[:\-]?\s*(\d{1,2})\b", re.I),
+    re.compile(r"\bnivel+\s*(?:CD|C\.D\.)\s*[:\-]?\s*(\d{1,2})\b", re.I),
+    re.compile(r"\bsubgrup\s+i\s+nivell\s*:\s*(?:A1|A2|B|C1|C2|AP|E)\s*[-–]\s*(\d{1,2})\b", re.I),
+    re.compile(r"\bCD\s*/\s*CE\s*[:\-]?\s*(\d{1,2})\b"),
+    # Fichas ATRI en una sola línea: «Nivell: 24.3 Complement específic…» (seguido de otro campo)
+    re.compile(r"\bNivell\s*:\s*(\d{2})(?:[.,]\d)?\s+(?=(?:Complement|Jornada|Horari|Tipus|R[èe]gim|Retribuci|Localitat|Unitat|Subgrup|Grup|Cos\b|Escala|Dedicaci))"),
+]
+# Fichas ATRI por líneas: «Nivell: 21» o «Nivell: 24.3» (2 dígitos: «Nivell: 3.1» es nivel laboral)
+P_CD_LINEA = re.compile(r"(?mi)^\s*Nivell\s*:\s*(\d{2})(?:[.,]\d+)?\s*$")
+P_CE = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,120}?" + NUM + EUR, re.I | re.S)
+# «CE: 1+ (860,38)»: código del puesto y el importe mensual entre paréntesis
+P_CE_PAREN = re.compile(r"\bCE\s*:\s*[\w+.]{1,6}\s*\(\s*" + NUM + r"\s*(?:€|euros?)?\s*\)")
+P_BRUTO = [
+    re.compile(r"(?:retribuci[óo]n?s?|sou|salari[os]?|remuneraci[óo]n?|salario)\s+(?:\w+\s+){0,4}?(?:brut[ao]?s?\s+)?(?:anual|íntegr[ao]s?\s+anual)\w*(?:(?!\n\n).){0,80}?" + NUM + EUR, re.I | re.S),
+    re.compile(NUM + EUR + r"\s*(?:\w+\s+){0,3}?(?:bruts?|brutos?|íntegres?)\s+(?:anuals?|anuales?|a l.any|al año)", re.I),
+    re.compile(r"(?:brut|bruto|bruta)\s+anual\w*(?:(?!\n\n).){0,60}?" + NUM + EUR, re.I | re.S),
+    re.compile(r"(?:import|importe|retribuci\w+|sou|salari\w*)\s+anual\w*\s+brut\w*\s*[:\-]?\s*(?:de\s+)?" + NUM + EUR, re.I),
+    re.compile(r"(?:import|importe)\s+brut\w*\s+anual\w*\s*[:\-]?\s*(?:de\s+)?" + NUM + EUR, re.I),
+    re.compile(NUM + r"\s*€?\s*(?:euros?)?\s*brut\w*\s+(?:any|anuals?)\b", re.I),
+]
+# Segunda cifra por jornada: «… o 46.776,44 € per a una jornada de 35 hores»
+P_BRUTO_JORNADA = re.compile(r"\bo\s+" + NUM + EUR + r"\s*(?:euros?\s*)?(?:bruts?\s+)?(?:per\s+a\s+una|para\s+una|en)\s+jornada\s+de\s+\d", re.I)
+P_HORAS = re.compile(r"\b(\d{2})(?:[.,]\d+)?\s*(?:hores|horas|h)\b", re.I)
+P_TABLA_BASES = re.compile(r"(?:sou\s+base|sueldo\s+base|salari\s+base)(?:(?!\n\n).){0,200}?\bCD\b(?:(?!\n\n).){0,60}?\bCE\b", re.I | re.S)
+P_GRUPO = re.compile(r"\b(?:grup|grupo|subgrup|subgrupo)\s*(?:de\s+classificació\s*|profesional\s*)?[:\-]?\s*(A1|A2|C1|C2|AP|E|B)\b", re.I)
+P_SUBGRUPO_VI = re.compile(r"\bsubgrup\s*(?:professional\s*)?[:\-]?\s*(A1|A2|A3|B1|C1|C2|D1|D2|E)\b", re.I)
+P_VI_CONVENI = re.compile(r"\bVI\s+Conveni\b", re.I)
+P_CODI_LLOC = re.compile(r"\bcodi\s+(?:del\s+)?lloc(?:\s+de\s+treball)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9.\-/]{3,19})\b", re.I)
+P_FP = re.compile(r"tax[ae]s?|drets?\s+d.examen|derechos?\s+de\s+examen|autoliquidaci|tasa|ingr[ée]s|import\s+de\s+la\s+taxa|fiança|sanci|quota", re.I)
+
+
+def a_decimal(s: str) -> Decimal | None:
+    """«1.234,56» · «1234,56» · «834.90» (punto decimal) · «46.762» (miles) → Decimal."""
+    s = (s or "").strip()
+    if re.fullmatch(r"\d+\.\d{2}", s):
+        return dec(s)
+    return dec(s.replace(" ", "").replace(".", "").replace(",", "."))
+
+
+def _base_char(c: str) -> str:
+    if c in "’‘´`ʼ":
+        return "'"
+    b = unicodedata.normalize("NFD", c)[0]
+    return b.lower() if len(b) == 1 else c.lower()[:1] or " "
+
+
+def normalizar_conservando(texto: str) -> str:
+    """Minúsculas sin acentos carácter a carácter (misma longitud: las posiciones coinciden)."""
+    return "".join(_base_char(c) for c in texto)
+
+
+def _nucleo_titulo(titulo: str | None) -> str | None:
+    if not titulo:
+        return None
+    t = normalizar_conservando(titulo)
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.sub(r"/(?:a|as|es|ora|ra)\b", "", t)
+    # (texto ya sin acentos: «plaça» → «placa»)
+    t = re.sub(r"^\s*(?:(?:borsa|bolsa)\s+de\s+(?:treball|trabajo)\s+(?:de\s+|d')?)?(?:\d+\s+)?"
+               r"(?:plac[ae]s?|plazas?|llocs?)\s+(?:de\s+|d')?", "", t)
+    t = re.sub(r"\s+", " ", t).strip(" .,-")
+    palabras = t.split(" ")
+    if len(palabras) < 2 and len(t) < 8:
+        return None
+    return " ".join(palabras[:6])
+
+
+def _valores(t: str, t1: str, desde: int = 0, hasta: int | None = None) -> dict:
+    """CD, CE y bruto en t1[desde:hasta] (una línea). ``t`` (multilínea) solo para el patrón ATRI."""
+    seg = t1[desde:hasta]
+    res = {"cd": [], "ce": [], "bruto": [], "pos": [], "descartados": 0, "brutos_ctx": []}
+    for pat in P_CD:
+        for m in pat.finditer(seg):
+            v = int(m.group(1))
+            if 1 <= v <= 30:
+                res["cd"].append(v)
+                res["pos"].append(desde + m.start())
+    if desde == 0 and hasta is None:
+        for m in P_CD_LINEA.finditer(t):
+            v = int(m.group(1))
+            if 1 <= v <= 30:
+                res["cd"].append(v)
+    for m in P_CE.finditer(seg):
+        v = a_decimal(m.group(1))
+        if v is None or v < 50:
+            continue
+        frase = seg[max(0, m.start() - 80):m.end()]
+        frase = frase[frase.rfind(". ") + 1:] if ". " in frase[:80] else frase
+        if P_FP.search(frase):
+            res["descartados"] += 1
+            continue
+        ctx = seg[m.start():m.end() + 40]
+        if re.search(r"mensual|al mes|/mes|per mes|cada mes", ctx, re.I):
+            per, inferida = "mensual", False
+        elif re.search(r"anual|a l.any|al año|anuals", ctx, re.I):
+            per, inferida = "anual", False
+        else:
+            per, inferida = ("mensual" if v < 3000 else "anual"), True
+        res["ce"].append([float(v), per, inferida])
+        res["pos"].append(desde + m.start())
+    for m in P_CE_PAREN.finditer(seg):
+        v = a_decimal(m.group(1))
+        if v is not None and 50 <= v < 3000:
+            res["ce"].append([float(v), "mensual", True])
+            res["pos"].append(desde + m.start())
+    for pat in P_BRUTO:
+        for m in pat.finditer(seg):
+            v = a_decimal(m.group(1))
+            if v is None or not (8000 <= v <= 150000):
+                res["descartados"] += v is not None
+                continue
+            if P_FP.search(seg[max(0, m.start() - 40):m.end()]):
+                res["descartados"] += 1
+                continue
+            res["bruto"].append(float(v))
+            res["pos"].append(desde + m.start())
+            res["brutos_ctx"].append(seg[max(0, m.start() - 150):m.end() + 150])
+    if res["bruto"]:
+        for m in P_BRUTO_JORNADA.finditer(seg):
+            v = a_decimal(m.group(1))
+            if v is not None and 8000 <= v <= 150000:
+                res["bruto"].append(float(v))
+                res["brutos_ctx"].append(seg[max(0, m.start() - 150):m.end() + 150])
+    return res
+
+
+def _distintos(vals, ce=False):
+    if ce:
+        return {round(v[0], 2) for v in vals}
+    return set(vals)
+
+
+def _tabla_en_bases(t1: str, referencias: dict | None):
+    """Tabla «SOU BASE · CD · CE» de las bases: se acepta solo si cuadra aritméticamente."""
+    if not referencias:
+        return None
+    m = P_TABLA_BASES.search(t1)
+    if not m:
+        return None
+    seg = t1[m.end():m.end() + 2000]
+    imps = [a_decimal(x) for x in re.findall(NUM + r"\s*€", seg)]
+    imps = [x for x in imps if x is not None]
+    sueldos = referencias.get("sueldos_mensuales", set())
+    cds = referencias.get("cd_mensual", {})
+    for i in range(len(imps) - 3):
+        s, cd, ce, tot = imps[i:i + 4]
+        if s in sueldos and cd in cds and s + cd + ce == tot and ce > 0:
+            anual = q(tot * 14)
+            bruto = float(anual) if anual in imps[i + 4:] else None
+            return {"cd": cds[cd], "ce_mensual": float(ce), "bruto": bruto}
+    return None
+
+
+def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
+            referencias: dict | None = None) -> dict:
+    """Valores retributivos de unas bases. Mitigaciones de falsos positivos:
+    ventana por la denominación del puesto y por bloque del subgrupo cuando hay varios importes,
+    descarte de tasas y cuotas, bruto entre 8.000 y 150.000 €, CD entre 1 y 30, decimal con punto,
+    periodicidad del CE inferida (marcada) y tabla retributiva verificada aritméticamente."""
+    t = (texto or "").replace("\u00ad", "")
+    t1 = re.sub(r"\s+", " ", t)
+    ex = extraccion_vacia()
+    v = _valores(t, t1)
+    campos = {"cd": v["cd"], "ce": v["ce"], "bruto": v["bruto"]}
+    ambiguos = [k for k in campos if len(_distintos(campos[k], k == "ce")) > 1]
+    brutos_ctx = v["brutos_ctx"]
+    if ambiguos:
+        n1 = normalizar_conservando(t1)
+        nucleo = _nucleo_titulo(titulo)
+        n1_sin_genero = re.sub(r"/(?:a|as|es|ora|ra)\b", lambda m: " " * len(m.group(0)), n1)
+        ventanas = []
+        if nucleo:
+            ventanas = [(m.start() - 150, m.start() + 1500) for m in re.finditer(re.escape(nucleo), n1_sin_genero)]
+        for k in list(ambiguos):
+            if not ventanas:
+                break
+            union = []
+            for a, b in ventanas:
+                union += _valores(t, t1, max(0, a), b)[k]
+            if union and len(_distintos(union, k == "ce")) == 1:
+                campos[k] = union
+                ambiguos.remove(k)
+                ex["avisos"].append("importe tomado del bloque del puesto")
+                ex["metodo"] = "titulo"
+        if ambiguos and grupo in SUBGRUPOS:
+            marcas = [(m.start(), _subgrupo(m.group(1))) for m in P_GRUPO.finditer(t1)]
+            bloques = [(p, marcas[i + 1][0] if i + 1 < len(marcas) else min(len(t1), p + 1500))
+                       for i, (p, g) in enumerate(marcas) if g == grupo]
+            for k in list(ambiguos):
+                union = []
+                for a, b in bloques:
+                    union += _valores(t, t1, a, min(b, a + 1500))[k]
+                if union and len(_distintos(union, k == "ce")) == 1:
+                    campos[k] = union
+                    ambiguos.remove(k)
+                    ex["avisos"].append("importe tomado del bloque del subgrupo")
+                    ex["metodo"] = "subgrupo"
+    tb = _tabla_en_bases(t1, referencias)
+    if tb:
+        campos["cd"] = campos["cd"] or [tb["cd"]]
+        if not campos["ce"]:
+            campos["ce"] = [[tb["ce_mensual"], "mensual", False]]
+        if tb["bruto"] and not campos["bruto"]:
+            campos["bruto"] = [tb["bruto"]]
+        ex["avisos"].append("tabla retributiva de las bases")
+    ex["cd"] = sorted(set(campos["cd"]))
+    ex["ce"] = sorted({(round(c[0], 2), c[1], c[2]) for c in campos["ce"]})
+    ex["ce"] = [list(c) for c in ex["ce"]]
+    ex["bruto"] = sorted({round(b, 2) for b in campos["bruto"]})
+    if len(ex["bruto"]) == 2:
+        horas = set()
+        for c in brutos_ctx:
+            horas |= set(P_HORAS.findall(c))
+        ex["jornadas"] = len(horas) >= 2 or bool(re.search(r"jornada.{0,80}jornada", " ".join(brutos_ctx), re.I))
+    ex["grupo"] = sorted({_subgrupo(g) for g in P_GRUPO.findall(t1)})
+    ex["vi_conveni"] = bool(P_VI_CONVENI.search(t1))
+    ex["subgrupo_vi"] = sorted({s.upper() for s in P_SUBGRUPO_VI.findall(t1)}) if ex["vi_conveni"] else []
+    ex["codigos_lloc"] = sorted({c.upper().rstrip(".-/") for c in P_CODI_LLOC.findall(t1)})
+    if v["pos"]:
+        p = min(v["pos"])
+        ex["fragmento"] = t1[max(0, p - 60):p + 240].strip()[:300]
+    ex["descartados"] = v["descartados"]
+    return ex
+
+
+def referencias_tabla(t: Tablas) -> dict:
+    """Importes mensuales conocidos para validar tablas retributivas dentro de las bases."""
+    sueldos = {q(s["sueldo"] / 12) for s in t.sueldos.values()}
+    cd = {q(v / 12): n for n, v in t.cd.items()}
+    return {"sueldos_mensuales": sueldos, "cd_mensual": cd}

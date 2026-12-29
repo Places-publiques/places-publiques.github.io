@@ -1,0 +1,201 @@
+"""Extractor de CD, CE y bruto anual desde el texto de las bases (SPEC §2).
+
+Se evalúa con las ventanas de texto reales de 72 bases etiquetadas a mano
+(tests/fixtures/sueldos) y con casos sintéticos de falsos positivos conocidos.
+Criterio: lo que se publicaría como ``bases`` (un único valor) debe coincidir con la etiqueta
+manual; cuando hay varios importes, la convocatoria no se publica como ``bases``.
+"""
+
+import csv
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+import sueldos_lib as sl  # noqa: E402
+
+FIX = RAIZ / "tests" / "fixtures" / "sueldos"
+TABLAS = RAIZ / "data-src" / "tablas"
+
+
+def _num(s):
+    return [round(float(x), 2) for x in (s or "").split(";") if x.strip()]
+
+
+def cargar_muestra():
+    etiquetas = {}
+    with open(FIX / "etiquetas-manuales.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            etiquetas[r["id_cido"]] = r
+    muestra = {}
+    with open(FIX / "muestra-bases.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            muestra[r["id_cido"]] = r
+    casos = []
+    with open(FIX / "ventanas.jsonl", encoding="utf-8") as f:
+        for linea in f:
+            v = json.loads(linea)
+            e = etiquetas[v["id"]]
+            if (e["nota"] or "").startswith("no_evaluable"):
+                continue
+            casos.append({
+                "id": v["id"], "titulo": v["titulo"], "texto": "\n\n".join(v["ventanas"]),
+                "grupo": muestra[v["id"]]["grupo_cido"] or None,
+                "cd": [int(x) for x in _num(e["cd"])], "ce": _num(e["ce"]), "bruto": _num(e["bruto_anual"]),
+            })
+    return casos
+
+
+class TestExtractorMuestraReal(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tablas = sl.cargar_tablas(TABLAS)
+        cls.ref = sl.referencias_tabla(cls.tablas)
+        cls.casos = cargar_muestra()
+        cls.ex = {c["id"]: sl.extraer(c["texto"], c["titulo"], c["grupo"], cls.ref) for c in cls.casos}
+
+    def test_la_muestra_tiene_casos_evaluables(self):
+        self.assertGreaterEqual(len(self.casos), 60)
+
+    def test_ningun_valor_unico_contradice_la_etiqueta(self):
+        errores = []
+        for c in self.casos:
+            ex = self.ex[c["id"]]
+            if len(ex["bruto"]) == 1 and ex["bruto"][0] not in c["bruto"]:
+                errores.append((c["id"], "bruto", ex["bruto"], c["bruto"]))
+            if len(ex["cd"]) == 1 and ex["cd"][0] not in c["cd"]:
+                errores.append((c["id"], "cd", ex["cd"], c["cd"]))
+            ces = {v[0] for v in ex["ce"]}
+            if len(ces) == 1 and ces - set(c["ce"]):
+                errores.append((c["id"], "ce", sorted(ces), c["ce"]))
+        self.assertEqual(errores, [])
+
+    def test_cobertura_minima(self):
+        # Solo cuentan los valores que aparecen en las ventanas guardadas: algunas etiquetas
+        # manuales se tomaron de partes del documento que no están en la fixture.
+        def presente(c, campo):
+            if campo == "cd":
+                return all(re.search(rf"(?i)(?:nivel+|\bCD\b|destinaci)[^0-9]{{0,40}}\b{v}\b", c["texto"])
+                           for v in c["cd"])
+            return all(f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") in c["texto"]
+                       or f"{v:.2f}" in c["texto"] for v in c[campo])
+
+        def cobertura(campo):
+            con = [c for c in self.casos if c[campo] and presente(c, campo)]
+            ok = [c for c in con if {(v[0] if campo == "ce" else v) for v in self.ex[c["id"]][campo]}
+                  == set(c[campo])]
+            return len(ok), len(con), sorted(set(x["id"] for x in con) - set(x["id"] for x in ok))
+        cd, ce, bruto = cobertura("cd"), cobertura("ce"), cobertura("bruto")
+        msg = f"cd {cd} · ce {ce} · bruto {bruto}"
+        self.assertGreaterEqual(cd[0] / cd[1], 0.85, msg)
+        self.assertGreaterEqual(ce[0] / ce[1], 0.70, msg)
+        self.assertGreaterEqual(bruto[0] / bruto[1], 0.85, msg)
+
+    def test_tabla_retributiva_de_tarrega(self):
+        ex = self.ex["20881923"]
+        self.assertEqual(ex["cd"], [14])
+        self.assertEqual(ex["ce"], [[309.35, "mensual", False]])
+        self.assertEqual(ex["bruto"], [19277.86])
+
+    def test_dos_jornadas(self):
+        ex = self.ex["22545383"]
+        self.assertEqual(ex["bruto"], [46776.44, 50193.5])
+        self.assertTrue(ex["jornadas"])
+
+    def test_otras_plazas_del_mismo_anuncio_quedan_ambiguas(self):
+        # Olot: cinco plazas con su bruto; la ventana de la fixture no trae la denominación del
+        # puesto, así que el extractor no debe elegir ninguna (no se publica como «bases»).
+        ex = self.ex["19106869"]
+        self.assertGreater(len(ex["bruto"]), 1)
+        self.assertIn(21978.54, ex["bruto"])
+        self.assertFalse(ex["jornadas"])
+
+    def test_otras_plazas_del_mismo_anuncio_por_subgrupo(self):
+        ex = self.ex["22484862"]
+        self.assertEqual(ex["cd"], [22])
+        self.assertEqual([v[0] for v in ex["ce"]], [19564.15])
+
+    def test_nivel_laboral_no_es_cd(self):
+        ex = self.ex["22691869"]
+        self.assertEqual(ex["cd"], [])
+        self.assertEqual(ex["bruto"], [38401.2])
+
+    def test_nivel_atri_con_decimal(self):
+        ex = self.ex["22629770"]
+        self.assertEqual(ex["cd"], [24])
+        self.assertEqual([v[0] for v in ex["ce"]], [23943.0])
+
+    def test_fragmento_acotado(self):
+        for ex in self.ex.values():
+            self.assertLessEqual(len(ex["fragmento"]), 300)
+
+
+class TestFalsosPositivosSinteticos(unittest.TestCase):
+    def test_tasas_no_son_sueldo(self):
+        ex = sl.extraer("Els drets d'examen són de 30,00 € i la taxa d'inscripció 45.000,00 € anual "
+                        "segons l'ordenança fiscal.")
+        self.assertEqual(ex["bruto"], [])
+        self.assertEqual(ex["ce"], [])
+
+    def test_nivel_de_catala_no_es_cd(self):
+        ex = sl.extraer("Cal acreditar el nivell C1 de català. Nivell de suficiència C2.")
+        self.assertEqual(ex["cd"], [])
+
+    def test_directiva_ce_no_es_complemento(self):
+        ex = sl.extraer("D'acord amb la Directiva 2005/36/CE i el Reial decret 1837/2008.")
+        self.assertEqual((ex["cd"], ex["ce"], ex["bruto"]), ([], [], []))
+
+    def test_cd_fuera_de_rango(self):
+        ex = sl.extraer("Complement de destinació: nivell 45.")
+        self.assertEqual(ex["cd"], [])
+
+    def test_bruto_fuera_de_rango(self):
+        ex = sl.extraer("Retribució bruta anual: 1.200,00 €.")
+        self.assertEqual(ex["bruto"], [])
+        ex = sl.extraer("Retribució bruta anual: 250.000,00 €.")
+        self.assertEqual(ex["bruto"], [])
+
+    def test_decimal_con_punto(self):
+        ex = sl.extraer("Complement específic: 834.90 euros mensuals.")
+        self.assertEqual(ex["ce"], [[834.9, "mensual", False]])
+
+    def test_periodicidad_del_ce_inferida(self):
+        ex = sl.extraer("Complement específic: 433,87 €")
+        self.assertEqual(ex["ce"], [[433.87, "mensual", True]])
+        ex = sl.extraer("Complement específic: 11.903,92 €")
+        self.assertEqual(ex["ce"], [[11903.92, "anual", True]])
+
+    def test_ce_anual_explicito(self):
+        ex = sl.extraer("Complement específic de 5.355,78 euros anuals.")
+        self.assertEqual(ex["ce"], [[5355.78, "anual", False]])
+
+    def test_varias_plazas_sin_titulo_quedan_ambiguas(self):
+        texto = ("Plaça 1. Retribució bruta anual: 30.000,00 €.\n\n"
+                 "Plaça 2. Retribució bruta anual: 40.000,00 €.")
+        ex = sl.extraer(texto)
+        self.assertEqual(ex["bruto"], [30000.0, 40000.0])
+        self.assertFalse(ex["jornadas"])
+
+    def test_varias_plazas_con_titulo_toma_la_suya(self):
+        texto = ("Plaça d'auxiliar administratiu. Retribució bruta anual: 24.000,00 €. " + "x " * 800 +
+                 "\n\nPlaça de tècnic de medi ambient. Retribució bruta anual: 38.500,00 €.")
+        ex = sl.extraer(texto, titulo="1 plaça de Tècnic/a de medi ambient")
+        self.assertEqual(ex["bruto"], [38500.0])
+
+    def test_vi_conveni_y_codigo_de_lloc(self):
+        ex = sl.extraer("Personal laboral del VI Conveni únic. Subgrup: C1. Codi del lloc: ABC12345.")
+        self.assertTrue(ex["vi_conveni"])
+        self.assertEqual(ex["subgrupo_vi"], ["C1"])
+        self.assertEqual(ex["codigos_lloc"], ["ABC12345"])
+
+    def test_texto_vacio(self):
+        ex = sl.extraer("")
+        self.assertEqual((ex["cd"], ex["ce"], ex["bruto"], ex["fragmento"]), ([], [], [], ""))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,213 @@
+"""Cálculo del bruto anual y reglas de «tipo» (scripts/sueldos_lib.py, solo stdlib).
+
+Los tres casos de referencia se recalcularon a mano contra data-src/tablas/*.csv:
+- Tàrrega, AP nivel 14, CE 309,35 €/mes:
+  8.232,84 + 2 × 686,07 + 4.578,84 × 14/12 + 309,35 × 14
+  = 8.232,84 + 1.372,14 + 5.341,98 + 4.330,90 = 19.277,86 €
+- Generalitat, A1 nivel 30, primera fila de la taula general (CE 3.214,42 €/mes):
+  16.646,88 + 1.712,10 + 14.541,24 × 14/12 + 3.214,42 × 14
+  = 16.646,88 + 1.712,10 + 16.964,78 + 45.001,88 = 80.325,64 €
+- Estado, A1 nivel 21, CE 8.359,44 €/año:
+  16.646,88 + 1.712,10 + 7.105,32 × 14/12 + 8.359,44
+  = 16.646,88 + 1.712,10 + 8.289,54 + 8.359,44 = 35.007,96 € (redondeado: 35.008 €)
+"""
+
+import sys
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+import sueldos_lib as sl  # noqa: E402
+
+TABLAS = RAIZ / "data-src" / "tablas"
+D = Decimal
+
+
+class TestBrutoAMano(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+
+    def test_tarrega_ap_nivel_14(self):
+        b = sl.bruto_funcionario(self.t, "gencat_funcionaris", "AP", 14, D("309.35") * 14)
+        self.assertEqual(b["bruto"], D("19277.86"))
+        self.assertEqual(b["desglose"], {"sueldo": D("8232.84"), "extras": D("1372.14"),
+                                         "cd": D("5341.98"), "ce": D("4330.90")})
+
+    def test_generalitat_a1_nivel_30_primera_fila(self):
+        ce_mes = self.t.ce_taula("A1", 30)[0]
+        self.assertEqual(ce_mes, D("3214.42"))
+        b = sl.bruto_funcionario(self.t, "gencat_funcionaris", "A1", 30, ce_mes * 14)
+        self.assertEqual(b["bruto"], D("80325.64"))
+
+    def test_estado_a1_nivel_21_con_ce_de_la_rlt(self):
+        b = sl.bruto_funcionario(self.t, "estado_age", "A1", 21, D("8359.44"))
+        self.assertEqual(b["bruto"], D("35007.96"))
+        self.assertEqual(round(b["bruto"]), 35008)
+
+    def test_formula_basica(self):
+        self.assertEqual(sl.bruto_anual(D("100"), D("10"), D("1200"), D("50")),
+                         D("100") + D("20") + D("1400") + D("50"))
+
+    def test_taula_general_completa_cuadra_con_la_formula(self):
+        """Cada fila oficial (sou + CD + CE) da el mismo total anual que nuestra fórmula."""
+        filas = self.t.taula_completa
+        self.assertGreater(len(filas), 60)
+        for f in filas:
+            b = sl.bruto_funcionario(self.t, "gencat_funcionaris", f["subgrupo"], f["nivel"],
+                                     f["ce_mensual"] * 14)
+            self.assertEqual(b["bruto"], f["total_anual"], f)
+
+
+class TestCargaDeTablas(unittest.TestCase):
+    def test_estado_y_generalitat_iguales_en_2026(self):
+        t = sl.cargar_tablas(TABLAS)
+        for g in ("A1", "A2", "C1", "C2", "AP"):
+            self.assertEqual(t.sueldo("estado_age", g), t.sueldo("gencat_funcionaris", g), g)
+        self.assertEqual(t.anio, 2026)
+        self.assertEqual(t.fecha, "2026-12-29")
+
+    def test_falta_la_tabla_general_falla(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for p in TABLAS.glob("*.csv"):
+                if p.name != "estado_2026_sueldo_trienios.csv":
+                    shutil.copy(p, d)
+            with self.assertRaises(sl.TablasError):
+                sl.cargar_tablas(Path(d))
+
+    def test_falta_una_cifra_clave_falla(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for p in TABLAS.glob("*.csv"):
+                shutil.copy(p, d)
+            ruta = Path(d) / "estado_2026_complemento_destino.csv"
+            lineas = ruta.read_text(encoding="utf-8").splitlines(keepends=True)
+            ruta.write_text("".join(l for l in lineas if not l.startswith("estado_age,2026,21,")),
+                            encoding="utf-8")
+            with self.assertRaises(sl.TablasError):
+                sl.cargar_tablas(Path(d))
+
+
+def reg(**kw):
+    base = {"id": "cido-1", "t": "Plaça", "e": "Ajuntament de Prova", "te": "ayuntamiento"}
+    base.update(kw)
+    return base
+
+
+class TestTipo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+
+    def calc(self, r, ex=None, rpt=None):
+        return sl.calcular_plaza(r, ex, self.t, rpt or {})
+
+    def test_bases_con_bruto_unico(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/x.pdf")
+        ex["bruto"] = [21978.54]
+        e = self.calc(reg(g="C2"), ex)
+        self.assertEqual(e["tipo"], "bases")
+        self.assertEqual((e["min"], e["max"]), (21978.54, 21978.54))
+        self.assertEqual(e["fuente_url"], "https://bop.cat/x.pdf")
+
+    def test_bases_con_cd_y_ce(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex["cd"] = [14]
+        ex["ce"] = [[309.35, "mensual", False]]
+        e = self.calc(reg(g="AP"), ex)
+        self.assertEqual(e["tipo"], "bases")
+        self.assertEqual(e["min"], 19277.86)
+        self.assertEqual(e["desglose"]["ce"], 4330.9)
+
+    def test_ce_con_periodicidad_inferida_lleva_aviso(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex["cd"] = [22]
+        ex["ce"] = [[433.87, "mensual", True]]
+        e = self.calc(reg(g="A1"), ex)
+        self.assertEqual(e["tipo"], "bases")
+        self.assertIn("periodicidad del CE inferida", e["avisos"])
+
+    def test_varios_importes_no_publica_bases(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/o.pdf")
+        ex["bruto"] = [18274.76, 21978.54]
+        e = self.calc(reg(g="C2"), ex)
+        self.assertEqual(e["tipo"], "estimacion")
+        self.assertIn("varios importes en las bases", e["avisos"])
+
+    def test_dos_jornadas_dan_rango_bases(self):
+        ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
+        ex["bruto"] = [46776.44, 50193.50]
+        ex["jornadas"] = True
+        e = self.calc(reg(g="A1"), ex)
+        self.assertEqual(e["tipo"], "bases")
+        self.assertEqual((e["min"], e["max"]), (46776.44, 50193.5))
+
+    def test_tabla_con_solo_cd(self):
+        ex = sl.extraccion_vacia(url="https://dogc.cat/a.pdf")
+        ex["cd"] = [22]
+        e = self.calc(reg(g="A1", te="generalitat", e="Departament de Salut"), ex)
+        self.assertEqual(e["tipo"], "tabla")
+        minimo = float(sl.bruto_anual(D("16646.88"), D("856.05"), D("7652.76"), D(0)))
+        self.assertEqual(e["min"], minimo)
+        self.assertEqual(e["max"], round(minimo + 1035.17 * 14, 2))  # fila más alta de A1-22
+        self.assertIn("CE no publicado", e["avisos"])
+        self.assertEqual(e["fuente_url"], "https://dogc.cat/a.pdf")
+
+    def test_estimacion_por_subgrupo(self):
+        e = self.calc(reg(g="C1"))
+        self.assertEqual(e["tipo"], "estimacion")
+        self.assertEqual((e["min"], e["max"]), (23835.04, 24777.62))
+        self.assertTrue(e["fuente_url"].startswith("https://"))
+
+    def test_grupo_a_sin_precisar(self):
+        e = self.calc(reg(g="A"))
+        self.assertEqual(e["tipo"], "estimacion")
+        self.assertEqual((e["min"], e["max"]), (30484.86, 35007.96))
+        self.assertIn("grupo sin precisar", e["avisos"])
+
+    def test_sin_grupo_sin_entrada(self):
+        self.assertIsNone(self.calc(reg()))
+        self.assertIsNone(self.calc(reg(g="B")))
+
+    def test_estado_usa_su_tabla(self):
+        ex = sl.extraccion_vacia(url="https://boe.es/x")
+        ex["cd"] = [21]
+        ex["ce"] = [[8359.44, "anual", False]]
+        e = self.calc(reg(g="A1", te="estado", e="Ministerio de Defensa"), ex)
+        self.assertEqual(e["min"], 35007.96)
+
+    def test_laborales_vi_conveni(self):
+        ex = sl.extraccion_vacia(url="https://dogc.cat/l.pdf")
+        ex["vi_conveni"] = True
+        ex["subgrupo_vi"] = ["C1"]
+        e = self.calc(reg(g="C1", te="generalitat", e="Departament d'Educació", v="laboral"), ex)
+        self.assertEqual(e["tipo"], "tabla")
+        self.assertEqual((e["min"], e["max"]), (25619.12, 25619.12))
+
+    def test_rpt_solo_con_cruce_inequivoco(self):
+        rpt = {"0001234": {"codigo": "0001234", "subgrupo": "A2", "nivel_cd": 20, "ce_anual_eur": 9000.0}}
+        ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")
+        ex["codigos_lloc"] = ["0001234"]
+        e = self.calc(reg(g="A2", te="generalitat", e="Departament de Salut"), ex, rpt)
+        self.assertEqual(e["tipo"], "rpt")
+        esperado = float(sl.bruto_anual(D("14394.24"), D("874.83"), D("6600.12"), D("9000")))
+        self.assertEqual(e["min"], esperado)
+        ex["codigos_lloc"] = ["0001234", "0009999"]
+        rpt["0009999"] = dict(rpt["0001234"], codigo="0009999")
+        self.assertNotEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
+
+    def test_min_no_supera_max_y_fuente_http(self):
+        for g in ("A1", "A2", "C1", "C2", "AP", "A"):
+            e = self.calc(reg(g=g))
+            self.assertLessEqual(e["min"], e["max"])
+            self.assertRegex(e["fuente_url"], r"^https?://")
+
+
+if __name__ == "__main__":
+    unittest.main()
