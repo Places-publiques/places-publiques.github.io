@@ -175,6 +175,7 @@ function pintarActualizado() {
       el.innerHTML = `<span class="hide-m">Actualizado el </span><span class="only-m-inline">Act. </span><time datetime="${esc(g)}" title="${esc(formatoFecha(iso, true))}">${esc(formatoFecha(iso))}<span class="hide-m"> ${d.getFullYear()}</span></time>`;
     }
     $('#abFecha').textContent = formatoFecha(iso, true);
+    $('#pieFecha').textContent = `, actualizado el ${formatoFecha(iso, true)}`;
   }
 }
 
