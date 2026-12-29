@@ -246,6 +246,24 @@ class TestTipo(unittest.TestCase):
         ex.update(codigos_lloc=["0001234"], ce=[[300.0, "mensual", False], [400.0, "mensual", False]])
         self.assertEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
 
+    def test_jornada_parcial_va_junto_a_la_cifra(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/x.pdf")
+        ex.update(bruto=[12000.0], jornada="50 %")
+        e = self.calc(reg(g="C2"), ex)
+        self.assertEqual((e["tipo"], e["desglose"]["jornada"]), ("bases", "50 %"))
+        self.assertIn("jornada parcial (50 %)", e["avisos"])
+        # cifra calculada con las tablas: es a jornada completa y se dice
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex.update(cd=[14], ce=[[309.35, "mensual", False]], jornada="20 h/setmana")
+        e = self.calc(reg(g="AP"), ex)
+        self.assertEqual(e["min"], 19277.86)
+        self.assertEqual(e["desglose"]["jornada"], "20 h/setmana")
+        self.assertIn("jornada parcial (20 h/setmana): cifra calculada a jornada completa", e["avisos"])
+        # sin cifra no hay desglose que mostrar
+        ex = sl.extraccion_vacia(url="https://bop.cat/l.pdf")
+        ex["jornada"] = "50 %"
+        self.assertEqual(self.calc(reg(g="C2", v="laboral"), ex).get("desglose"), {})
+
     def test_dos_jornadas_dan_rango_bases(self):
         ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
         ex["bruto"] = [46776.44, 50193.50]

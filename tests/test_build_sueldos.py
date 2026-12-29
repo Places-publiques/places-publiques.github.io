@@ -365,6 +365,13 @@ class TestCachePorId(Base):
         self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch2)[0]), 0)
         self.assertEqual(fetch2.llamadas, [])
 
+    def test_la_jornada_se_guarda_en_la_cache_y_llega_al_json(self):
+        cache = dict(CACHE, **{"cido-100": entrada(100, bruto=[12500.0], jornada="50 %")})
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        self.assertEqual(self.ejecutar(), 0)
+        self.assertEqual(self.sueldos()["p"]["cido-100"]["desglose"]["jornada"], "50 %")
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-100"]["valores"]["jornada"], "50 %")
+
     def test_error_se_reintenta_una_vez_y_luego_se_deja(self):
         docs = dict(DOCS, **{"cido-102": doc(102)})
         self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})

@@ -244,6 +244,31 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         self.assertEqual(ex["cd"], [21])
         self.assertIn("Nivell: 21", ex["fragmento"])
 
+    def test_jornada_parcial_con_cifra(self):
+        self.assertEqual(sl.extraer("Contracte laboral amb una jornada parcial del 50 % de la jornada ordinària.")
+                         ["jornada"], "50 %")
+        self.assertEqual(sl.extraer("Jornada: 20 hores setmanals, de dilluns a divendres.")["jornada"],
+                         "20 h/setmana")
+        self.assertEqual(sl.extraer("La jornada será de 25 horas semanales.")["jornada"], "25 h/semana")
+        self.assertEqual(sl.extraer("Jornada de treball al 66,66% de la jornada completa.")["jornada"], "66,66 %")
+
+    def test_jornada_completa_o_sin_cifra_no_es_parcial(self):
+        for texto in ("La jornada ordinària és de 37,5 hores setmanals.",
+                      "Jornada de 35 hores setmanals.",
+                      "En cas de jornada parcial, les retribucions seran proporcionals.",
+                      "Curs de formació de 20 hores.",
+                      ""):
+            self.assertIsNone(sl.extraer(texto)["jornada"], texto)
+
+    def test_dos_jornadas_completas_no_son_parciales(self):
+        ex = sl.extraer("Retribució bruta anual: 50.193,50 € per a una jornada de 37,5 hores setmanals "
+                        "o 46.776,44 € per a una jornada de 35 hores setmanals.")
+        self.assertIsNone(ex["jornada"])
+
+    def test_jornadas_parciales_distintas_quedan_como_parcial(self):
+        ex = sl.extraer("Plaça A: jornada del 50 %. Plaça B: jornada del 75 %.")
+        self.assertEqual(ex["jornada"], "parcial (varias jornadas)")
+
     def test_texto_vacio(self):
         ex = sl.extraer("")
         self.assertEqual((ex["cd"], ex["ce"], ex["bruto"], ex["fragmento"]), ([], [], [], ""))

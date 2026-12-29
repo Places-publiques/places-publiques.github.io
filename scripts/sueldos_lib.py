@@ -19,7 +19,7 @@ import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 2  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
+EXTRACTOR_VERSION = 3  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
@@ -316,7 +316,7 @@ def ambito_tabla(tipo_ente: str | None) -> str:
 
 def extraccion_vacia(url=None, **extra) -> dict:
     ex = {"url": url, "formato": None, "cd": [], "ce": [], "bruto": [], "grupo": [],
-          "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "codigos_lloc": [],
+          "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "jornada": None, "codigos_lloc": [],
           "metodo": "documento", "fragmento": "", "avisos": [], "descartados": 0}
     ex.update(extra)
     return ex
@@ -361,6 +361,13 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
             "categoria": None, "fuentes": []}
 
     def salida(tipo, mn, mx, desglose, fuente_url, fuentes):
+        jornada = ex.get("jornada") if ex else None
+        if jornada and tipo != TIPO_SIN_DATO:  # Regla 5: la jornada va junto a la cifra
+            desglose = dict(desglose, jornada=jornada)
+            if base["bruto_publicado"] is None:
+                avisos.append(f"jornada parcial ({jornada}): cifra calculada a jornada completa")
+            else:
+                avisos.append(f"jornada parcial ({jornada})")
         av = list(dict.fromkeys(avisos + (ex.get("avisos") if ex else [])))
         r = dict(base)
         r.update({"tipo": tipo, "min": None if mn is None else _f(mn), "max": None if mx is None else _f(mx),
@@ -533,6 +540,13 @@ P_VI_CONVENI = re.compile(r"\bVI\s+Conveni\b", re.I)
 P_CODI_LLOC = re.compile(r"\bcodi\s+(?:del\s+)?lloc(?:\s+de\s+treball)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9.\-/]{3,19})\b", re.I)
 # Fichas ATRI: «Codi: 0029882 Grup: C Subgrup: C2 …» (7 dígitos seguidos de los campos del puesto)
 P_CODI_ATRI = re.compile(r"\bCodi\s*:\s*(\d{7})\s+(?=(?:Grup|Subgrup|Nivell)\b)")
+# Jornada parcial: solo con cifra (porcentaje < 100 o menos de 35 horas semanales). La mención
+# genérica «en cas de jornada parcial…» no marca la plaza.
+P_JORNADA_PCT = re.compile(r"\bjornada\b[^.%\n]{0,40}?(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?)\s*%", re.I)
+P_JORNADA_HORAS = re.compile(r"(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\s+"
+                             r"(setmanals|a\s+la\s+setmana|per\s+setmana|semanales|a\s+la\s+semana|por\s+semana)\b",
+                             re.I)
+P_REDUCCION = re.compile(r"reducci[óo]n?\s+(?:de\s+)?(?:la\s+)?$", re.I)
 P_FP = re.compile(r"tax[ae]s?|drets?\s+d.examen|derechos?\s+de\s+examen|autoliquidaci|tasa|ingr[ée]s|import\s+de\s+la\s+taxa|fiança|sanci|quota", re.I)
 
 
@@ -730,7 +744,29 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
     elif ex["cd"] and (m := P_CD_LINEA.search(t)):  # ficha ATRI: «Nivell: 21» en su propia línea
         ex["fragmento"] = re.sub(r"\s+", " ", t[max(0, m.start() - 120):m.end() + 240]).strip()[:300]
     ex["descartados"] = v["descartados"]
+    ex["jornada"] = jornada_parcial(t1)
     return ex
+
+
+def jornada_parcial(t1: str) -> str | None:
+    """«50 %», «20 h/setmana», «parcial (varias jornadas)» o None (completa o sin cifra)."""
+    vistas = []
+    for m in P_JORNADA_PCT.finditer(t1):
+        if P_REDUCCION.search(t1[max(0, m.start() - 25):m.start()]):
+            continue
+        v = a_decimal(m.group(1).replace(".", ","))
+        if v is not None and 0 < v < 100:
+            vistas.append(m.group(1).replace(".", ",") + " %")
+    for m in P_JORNADA_HORAS.finditer(t1):
+        v = a_decimal(m.group(1).replace(".", ","))
+        if v is not None and 0 < v < 35:
+            unidad = "h/setmana" if m.group(2).lower().startswith(("setmanal", "a la setmana", "per setmana")) \
+                else "h/semana"
+            vistas.append(f"{m.group(1).replace('.', ',')} {unidad}")
+    distintas = sorted(set(vistas))
+    if not distintas:
+        return None
+    return distintas[0] if len(distintas) == 1 else "parcial (varias jornadas)"
 
 
 def referencias_tabla(t: Tablas) -> dict:
