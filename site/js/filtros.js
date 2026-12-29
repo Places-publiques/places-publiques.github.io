@@ -2,6 +2,7 @@
 import { normalizarTexto } from './texto.js';
 import { claveDePunto, convocatoriasDePunto, etiquetaPunto } from './geo.js';
 import { diasEntre, formatoFecha } from './fechas.js';
+import { conCifra, cumpleMinimo, compararPorSueldo, fmtEuros } from './sueldos.js';
 
 export const SIN = 'sin'; // valor de «Sin especificar»
 
@@ -31,7 +32,10 @@ export const ETIQUETAS = {
     libre_designacion: 'Libre designación', [SIN]: 'Sin especificar',
   },
   prov: { Barcelona: 'Barcelona', Girona: 'Girona', Lleida: 'Lleida', Tarragona: 'Tarragona' },
-  orden: { plazo: 'Cierra antes', dist: 'Más cerca', pub: 'Más recientes' },
+  orden: {
+    plazo: 'Cierra antes', dist: 'Más cerca', pub: 'Más recientes',
+    sueldo: 'Sueldo: mayor primero', sueldo_asc: 'Sueldo: menor primero',
+  },
 };
 
 // Orden canónico de las opciones (las que se muestran se derivan de los datos).
@@ -58,6 +62,9 @@ export function filtrosPorDefecto() {
   return {
     q: '', estado: [], plazo: null, antes: null, grupo: [], ente: [], vinculo: [], acceso: [],
     bolsa: false, prov: [], lugar: [], minPlazas: 0, km: 0, punto: null, orden: 'plazo',
+    // Sueldo: mínimo en € (0 = sin filtro); estimaciones incluidas; las sin sueldo calculable
+    // quedan fuera del mínimo salvo que se pulse «Incluirlas» (inclSin).
+    sueldoMin: 0, estimaciones: true, inclSin: false,
   };
 }
 
@@ -93,6 +100,17 @@ function puntosDe(punto) {
 }
 
 /**
+ * Filtro de sueldo. Con mínimo: pasa si la cifra comparable (máximo del rango; mínimo si es
+ * incompleto) llega al mínimo; las sin sueldo calculable (sin_dato o sin entrada) solo si inclSin.
+ * Sin «Incluir estimaciones», las estimaciones no pasan (haya mínimo o no).
+ */
+function pasaSueldo(r, f) {
+  if (f.estimaciones === false && r.su?.tipo === 'estimacion') return false;
+  if (f.sueldoMin > 0 && !cumpleMinimo(r.su, f.sueldoMin)) return f.inclSin === true && !conCifra(r.su);
+  return true;
+}
+
+/**
  * ¿Pasa el registro los filtros? `omitir` = grupos que no se aplican (para recuentos y
  * sugerencias). Los filtros de ubicación no se aplican a registros sin punto.
  */
@@ -114,6 +132,7 @@ export function pasa(r, f, ctx, omitir = null, toks = tokens(f.q), puntos = punt
   if (!om('antes') && f.antes) {
     if (!r.fin || r.es === 'pendiente' || r.fin > f.antes) return false;
   }
+  if (!om('sueldo') && !pasaSueldo(r, f)) return false;
   if (!conPunto) return true;
   if (!om('prov') && f.prov.length && !f.prov.includes(r.pr)) return false;
   if (!om('lugar') && f.lugar.length && !coincideLugar(r, f.lugar)) return false;
@@ -172,16 +191,44 @@ export function chipsActivos(f, ctx = {}) {
     out.push({ clave: 'lugar', valor: v, etiqueta: v.startsWith('c:') ? `Comarca: ${v.slice(2)}` : `Municipio: ${v.slice(2)}` });
   }
   if (f.minPlazas > 0) out.push({ clave: 'minPlazas', valor: null, etiqueta: `${f.minPlazas} o más plazas` });
+  if (f.sueldoMin > 0) out.push({ clave: 'sueldoMin', valor: null, etiqueta: `Sueldo desde ${fmtEuros(f.sueldoMin)}` });
+  if (f.estimaciones === false) out.push({ clave: 'estimaciones', valor: null, etiqueta: 'Sin estimaciones' });
   return out;
 }
 
-const VACIOS = { q: '', km: 0, punto: null, plazo: null, antes: null, bolsa: false, minPlazas: 0 };
+const VACIOS = { q: '', km: 0, punto: null, plazo: null, antes: null, bolsa: false, minPlazas: 0, estimaciones: true };
 
 export function quitarChip(f, chip) {
   const n = { ...f };
   if (GRUPOS_MULTI.includes(chip.clave)) n[chip.clave] = f[chip.clave].filter((v) => v !== chip.valor);
+  else if (chip.clave === 'sueldoMin') { n.sueldoMin = 0; n.inclSin = false; }
   else if (chip.clave in VACIOS) n[chip.clave] = VACIOS[chip.clave];
   return n;
+}
+
+/**
+ * Lo que la interfaz cuenta junto al contador. Entre las que cumplen el resto de filtros:
+ * `sinCifra` (sin sueldo calculable), `fuera` (de esas, las que el mínimo deja fuera ahora),
+ * `incompletos` y `parciales` (con cifra «desde» o de jornada parcial).
+ */
+export function resumenSueldo(registros, f, ctx) {
+  const activo = f.sueldoMin > 0;
+  const fi = { ...f, inclSin: true };
+  const toks = tokens(f.q);
+  const puntos = puntosDe(f.punto);
+  let sinCifra = 0;
+  let incompletos = 0;
+  let parciales = 0;
+  for (const r of registros) {
+    if (!pasa(r, fi, ctx, null, toks, puntos)) continue;
+    if (!conCifra(r.su)) sinCifra++;
+    else {
+      if (r.su.incompleto) incompletos++;
+      if (r.su.jornada) parciales++;
+    }
+  }
+  const inclSin = activo && f.inclSin === true;
+  return { activo, inclSin, sinCifra, fuera: activo && !inclSin ? sinCifra : 0, incompletos, parciales };
 }
 
 /** «Limpiar filtros»: todo a su valor por defecto, incluido el punto; el orden se conserva. */
@@ -263,7 +310,10 @@ function porPlazo(a, b) {
   return ra - rb || cmp(fa, fb) || cmp(a.id, b.id);
 }
 
-/** Orden: 'plazo' (cierra antes), 'dist' (más cerca; requiere hogar) o 'pub' (más recientes). */
+/**
+ * Orden: 'plazo' (cierra antes), 'dist' (más cerca; requiere hogar), 'pub' (más recientes),
+ * 'sueldo' / 'sueldo_asc' (jornada completa, luego jornada parcial, luego sin cifra).
+ */
 export function ordenar(registros, orden, ctx) {
   const lista = registros.slice();
   if (orden === 'dist' && ctx.hogar && ctx.distancias) {
@@ -272,6 +322,10 @@ export function ordenar(registros, orden, ctx) {
   }
   if (orden === 'pub') {
     return lista.sort((a, b) => cmp(b.fu ?? '', a.fu ?? '') || porPlazo(a, b));
+  }
+  if (orden === 'sueldo' || orden === 'sueldo_asc') {
+    const dir = orden === 'sueldo' ? 'desc' : 'asc';
+    return lista.sort((a, b) => compararPorSueldo(a, b, dir) || porPlazo(a, b));
   }
   return lista.sort(porPlazo);
 }

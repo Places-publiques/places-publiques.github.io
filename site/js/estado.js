@@ -2,6 +2,7 @@
 // El hogar NUNCA va en la URL: solo en localStorage.
 import { filtrosPorDefecto, MIN_PLAZAS, PLAZOS, ETIQUETAS } from './filtros.js';
 import { redondear3 } from './geo.js';
+import { MAX_SUELDO_FILTRO } from './sueldos.js';
 
 export const VERSION_FILTROS = 1;
 export const CLAVE_FILTROS = 'plazas.filtros';
@@ -26,6 +27,9 @@ export function filtrosAURL(f) {
   if (f.minPlazas) p.set('np', String(f.minPlazas));
   if (f.km) p.set('km', String(f.km));
   if (f.punto) p.set('punto', f.punto);
+  if (f.sueldoMin) p.set('sueldo', String(f.sueldoMin));
+  if (f.estimaciones === false) p.set('estim', '0');
+  if (f.sueldoMin && f.inclSin) p.set('ss', '1');
   if (f.orden && f.orden !== 'plazo') p.set('orden', f.orden);
   return p.toString();
 }
@@ -63,14 +67,19 @@ export function validarFiltros(entrada, opciones) {
     const ok = claves.every((c) => RE_PUNTO.test(c) && (!opciones?.puntos || opciones.puntos.has(c)));
     if (ok) f.punto = e.punto; else descartados++;
   }
-  if (typeof e.orden === 'string' && e.orden in ETIQUETAS.orden) f.orden = e.orden; else if (e.orden) descartados++;
+  const sm = Number(e.sueldoMin);
+  if (Number.isInteger(sm) && sm > 0 && sm <= MAX_SUELDO_FILTRO) f.sueldoMin = sm; else if (e.sueldoMin) descartados++;
+  f.estimaciones = !(e.estimaciones === false || e.estimaciones === '0' || e.estimaciones === 0);
+  f.inclSin = f.sueldoMin > 0 && (e.inclSin === true || e.inclSin === '1' || e.inclSin === 1);
+  if (typeof e.orden === 'string' && Object.hasOwn(ETIQUETAS.orden, e.orden)) f.orden = e.orden; else if (e.orden) descartados++;
   return { filtros: f, descartados };
 }
 
 /** Query string → {filtros, descartados, hayParametros}. Ignora cualquier «hogar». */
 export function filtrosDesdeURL(search, opciones) {
   const p = new URLSearchParams(search || '');
-  const conocidas = new Set(['q', 'bolsa', 'plazo', 'antes', 'np', 'km', 'punto', 'orden', ...Object.keys(URL_MULTI)]);
+  const conocidas = new Set(['q', 'bolsa', 'plazo', 'antes', 'np', 'km', 'punto', 'orden', 'sueldo', 'estim', 'ss',
+    ...Object.keys(URL_MULTI)]);
   let desconocidas = 0;
   let hayParametros = false;
   for (const k of p.keys()) {
@@ -87,6 +96,9 @@ export function filtrosDesdeURL(search, opciones) {
   if (p.has('km')) e.km = p.get('km');
   if (p.has('punto')) e.punto = p.get('punto');
   if (p.has('orden')) e.orden = p.get('orden');
+  if (p.has('sueldo')) e.sueldoMin = p.get('sueldo');
+  if (p.has('estim')) e.estimaciones = p.get('estim');
+  if (p.has('ss')) e.inclSin = p.get('ss');
   const { filtros, descartados } = validarFiltros(e, opciones);
   return { filtros, descartados: descartados + desconocidas, hayParametros };
 }
