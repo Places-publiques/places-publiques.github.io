@@ -277,7 +277,7 @@ function pintarNotaSueldo(rs, orden) {
       partes.push(`<span>Incluidas ${plural(rs.sinCifra, 'convocatoria', 'convocatorias')} sin sueldo calculable</span> <button type="button" class="btn-link" data-act="excl-sin">Quitarlas</button>`);
     }
     if (rs.activo && rs.incompletos) {
-      partes.push(`<span>${plural(rs.incompletos, 'cifra', 'cifras')} con CE no publicado: se compara el «desde».</span>`);
+      partes.push(`<span>${plural(rs.incompletos, 'cifra', 'cifras')} sin complemento específico publicado: se compara el «desde».</span>`);
     }
     if (porSueldo) {
       const detras = [];

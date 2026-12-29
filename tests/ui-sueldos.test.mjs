@@ -36,7 +36,9 @@ test('nota junto al contador: «N sin sueldo calculable fuera del filtro» con b
   assert.match(c, /sin sueldo calculable fuera del filtro/);
   assert.match(c, /data-act="incl-sin"[^`]*>Incluirlas</);
   assert.match(c, /data-act="excl-sin"/);
-  assert.match(c, /CE no publicado/);
+  // mJ1: sin la sigla «CE» junto al contador
+  assert.ok(c.includes("${plural(rs.incompletos, 'cifra', 'cifras')} sin complemento específico publicado: se compara el «desde»"), 'mJ1');
+  assert.ok(!c.includes('CE no publicado'));
   assert.match(c, /jornada parcial/);
   assert.match(cuerpo('render'), /resumenSueldo\(/);
   assert.match(APP, /case 'incl-sin'/);

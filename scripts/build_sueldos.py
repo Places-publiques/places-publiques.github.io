@@ -503,8 +503,8 @@ def texto_local(cand: dict, dir_docs: Path, pdftotext) -> str | None:
 
 # ─────────────────────────────── Caché del extractor ───────────────────────────────
 
-CAMPOS_VALORES = ("cd", "ce", "ce_puntos", "bruto", "grupo", "jornadas", "jornada", "vi_conveni", "subgrupo_vi", "codigos_lloc",
-                  "avisos", "metodo", "descartados")
+CAMPOS_VALORES = ("cd", "ce", "ce_puntos", "ce_pagas", "bruto", "brutos_jornada", "grupo", "jornadas", "jornada",
+                  "vi_conveni", "subgrupo_vi", "codigos_lloc", "avisos", "metodo", "descartados")
 
 
 def leer_cache(ruta: Path) -> dict:
@@ -986,6 +986,21 @@ def construir_sqlite(dir_csv: Path, destino: Path) -> dict:
     fd, tmp = tempfile.mkstemp(dir=destino.parent, prefix=".sueldos-", suffix=".sqlite")
     os.close(fd)
     os.unlink(tmp)
+    try:
+        conteos = _llenar_sqlite(dir_csv, tmp)
+        os.replace(tmp, destino)
+    except BaseException:
+        # mJ5: un fallo a medias no deja el temporal oculto (podría acabar en el artefacto de Pages)
+        for resto in (tmp, tmp + "-journal"):
+            try:
+                os.unlink(resto)
+            except FileNotFoundError:
+                pass
+        raise
+    return conteos
+
+
+def _llenar_sqlite(dir_csv: Path, tmp: str) -> dict:
     conteos = {}
     con = sqlite3.connect(tmp)
     try:
@@ -1017,7 +1032,6 @@ def construir_sqlite(dir_csv: Path, destino: Path) -> dict:
         con.execute("VACUUM")
     finally:
         con.close()
-    os.replace(tmp, destino)
     return conteos
 
 

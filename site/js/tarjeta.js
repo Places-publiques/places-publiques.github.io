@@ -3,7 +3,7 @@
 import { ETIQUETAS } from './filtros.js';
 import { infoPlazo, formatoFecha } from './fechas.js';
 import { formatoKm } from './geo.js';
-import { etiquetaSueldo, textoCifra, fmtEuros, conCifra } from './sueldos.js';
+import { etiquetaSueldo, textoCifra, fmtEuros, conCifra, AVISO_CE_PAGAS } from './sueldos.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -115,6 +115,7 @@ function desgloseHTML(su, tablas) {
     if ('extras' in d) fila('Pagas extra (2)', esc(fmtEuros(d.extras)));
     if ('cd' in d) fila('Complemento de destino (CD)', esc(fmtEuros(d.cd)));
     if ('ce_puntos' in d) fila('Complemento específico (CE)', `${esc(String(d.ce_puntos).replace('.', ','))} puntos (no convertido a euros)`);
+    else if (su.cePagas) fila('Complemento específico (CE)', `${esc(fmtEuros(d.ce_min).slice(0, -2))} – ${esc(fmtEuros(d.ce_max))} (12 o 14 pagas)`);
     else if (d.ce === null || su.incompleto) fila('Complemento específico (CE)', 'No publicado');
     else if ('ce' in d) fila('Complemento específico (CE)', esc(fmtEuros(d.ce)));
     if ('ce_referencia_p90' in d) {
@@ -145,6 +146,7 @@ export function sueldoHTML(su, { tablas = 'tablas 2026' } = {}) {
   if (conCifra(su)) {
     cuerpo = `<span class="sal-val">${esc(textoCifra(su))}</span><span class="sal-per">bruto anual · ${esc(tablas)}</span>`
       + (su.jornada ? `<span class="sal-jor">Jornada parcial: ${esc(su.jornada)}</span>` : '')
+      + (su.cePagas ? `<span class="sal-avi">${esc(AVISO_CE_PAGAS)}</span>` : '')
       + (su.dudosa ? '<span class="sal-dud">Extraído automáticamente, compruébalo en las bases</span>' : '');
   } else if (su.fuente) {
     cuerpo = `<a class="sal-link" href="${esc(su.fuente)}" ${EXTERNO}>Consulta las bases ${I.ext}</a>`;

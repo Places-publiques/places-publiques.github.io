@@ -61,7 +61,11 @@ python3 scripts/medir_extractor.py                   # precisión del extractor 
 ```
 
 - **Cálculo:** sueldo (12 mensualidades) + 2 pagas extra + CD × 14/12 + CE anual (en 14 pagas).
-  No incluye trienios (se publica el importe anual de cada trienio por subgrupo en `meta`),
+  Si las bases dan el CE mensual sin decir en cuántas pagas y sin un bruto que lo confirme, la cifra
+  es un rango (CE × 12 – CE × 14) con el aviso «Las bases no dicen si el complemento se cobra en 12 o
+  14 pagas» y el CE del desglose como rango (`ce_min`, `ce_max`). Dos importes de dos jornadas
+  («38.658,26 € (jornada 37,5 h) 25.772,17 € (jornada 25 h)») van cada uno con su jornada en
+  `desglose.jornadas`; el filtro y el orden usan el de la jornada más larga. No incluye trienios (se publica el importe anual de cada trienio por subgrupo en `meta`),
   productividad, pluses ni complementos personales.
 - **`tipo` de cada cifra**, de más a menos fiable (siempre con `fuente_url`):
   `bases` (las bases dan el bruto anual, o el CD y el CE), `rpt` (el código de puesto de la ficha

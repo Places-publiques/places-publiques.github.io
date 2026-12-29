@@ -186,9 +186,11 @@ class TestTipo(unittest.TestCase):
         self.assertEqual(e["fuente_url"], "https://bop.cat/x.pdf")
 
     def test_bases_con_cd_y_ce(self):
+        # CE mensual de las bases que dicen «14 pagues» (J-B1: si no lo dicen, es un rango)
         ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
         ex["cd"] = [14]
         ex["ce"] = [[309.35, "mensual", False]]
+        ex["ce_pagas"] = [14]
         e = self.calc(reg(g="AP"), ex)
         self.assertEqual(e["tipo"], "bases")
         self.assertEqual(e["min"], 19277.86)
@@ -276,9 +278,9 @@ class TestTipo(unittest.TestCase):
             self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None), v)
             self.assertIn("Varios importes: consulta las bases", e["avisos"], v)
             self.assertFalse([a for a in e["avisos"] if "jornada completa" in a], v)
-        # sin jornada parcial, CD + CE de las bases siguen dando la cifra cerrada
+        # sin jornada parcial, CD + CE de las bases (con las pagas dichas) siguen dando la cifra cerrada
         ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
-        ex.update(cd=[14], ce=[[309.35, "mensual", False]])
+        ex.update(cd=[14], ce=[[309.35, "mensual", False]], ce_pagas=[14])
         self.assertEqual(self.calc(reg(g="AP"), ex)["min"], 19277.86)
 
     def test_caso_real_netejador_baix_ebre(self):
@@ -475,11 +477,188 @@ class TestTipo(unittest.TestCase):
         ex["cd"] = [20]
         self.assertEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
 
+    def test_ce_mensual_sin_pagas_es_rango(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex.update(cd=[14], ce=[[309.35, "mensual", False]])
+        e = self.calc(reg(g="AP"), ex)
+        # 8.232,84 + 1.372,14 + 5.341,98 + 309,35 × 12 (3.712,20) | × 14 (4.330,90)
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 18659.16, 19277.86))
+
     def test_min_no_supera_max_y_fuente_http(self):
         for g in ("A1", "A2", "C1", "C2", "AP", "A"):
             e = self.calc(reg(g=g))
             self.assertLessEqual(e["min"], e["max"])
             self.assertRegex(e["fuente_url"], r"^https?://")
+
+
+AVISO_PAGAS = "Las bases no dicen si el complemento se cobra en 12 o 14 pagas"
+# Fragmento real de las bases de cido-22627390 (Ajuntament de la Secuita, Administratiu C1).
+FRAG_22627390 = ("t de la plantilla com a personal laboral fix. Retribucions: Complement de destí: nivell 22 "
+                 "Complement específic: 565,94€ / mensual Incompatibilitats: El lloc està subjecte al règim "
+                 "general d'incompatibilitats")
+REG_22627390 = {"id": "cido-22627390", "t": "1 plaça d'Administratiu", "e": "Ajuntament de la Secuita",
+                "te": "ayuntamiento", "v": "laboral", "g": "C1"}
+URL_22627390 = "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367395"
+
+
+class TestJB1PagasDelCE(unittest.TestCase):
+    """J-B1: CE «mensual» cuyas bases no dicen el número de pagas y sin bruto publicado que lo
+    confirme → rango: mínimo con CE × 12 y máximo con CE × 14 (sueldo, CD y extras no cambian)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+        cls.ref = sl.referencias_tabla(cls.t)
+
+    def calc(self, r, ex):
+        return sl.calcular_plaza(r, ex, self.t, {})
+
+    def ex_real(self, texto=FRAG_22627390):
+        ex = sl.extraer(texto, REG_22627390["t"], "C1", self.ref)
+        ex["url"] = URL_22627390
+        return ex
+
+    def test_caso_real_cido_22627390_es_rango_12_14_pagas(self):
+        ex = self.ex_real()
+        self.assertEqual((ex["cd"], ex["ce"]), ([22], [[565.94, "mensual", False]]))
+        self.assertEqual(ex["ce_pagas"], [])
+        e = self.calc(REG_22627390, ex)
+        # 10.807,56 + 1.556,84 + 8.928,22 + 565,94 × 12 (6.791,28) | × 14 (7.923,16)
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 28083.9, 29215.78))
+        self.assertNotIn("incompleto", e)
+        self.assertIn(AVISO_PAGAS, e["avisos"])
+
+    def test_el_desglose_no_presenta_el_ce_como_cifra_cerrada(self):
+        e = self.calc(REG_22627390, self.ex_real())
+        d = e["desglose"]
+        self.assertNotIn("ce", d)
+        self.assertEqual((d["ce_min"], d["ce_max"]), (6791.28, 7923.16))
+        self.assertEqual((d["sueldo"], d["extras"], d["cd"]), (10807.56, 1556.84, 8928.22))
+        self.assertIsNone(e["ce_anual"])  # ni en la CSV como cifra única
+
+    def test_si_las_bases_dicen_14_pagas_la_cifra_es_cerrada(self):
+        for texto in ("Complement específic: 565,94 € mensuals, distribuïts en 14 pagues.",
+                      "Complemento específico: 565,94 euros mensuales en catorce pagas."):
+            ex = self.ex_real("Complement de destí: nivell 22. " + texto)
+            self.assertEqual(ex["ce_pagas"], [14], texto)
+            e = self.calc(REG_22627390, ex)
+            self.assertEqual((e["min"], e["max"]), (29215.78, 29215.78), texto)
+            self.assertEqual(e["desglose"]["ce"], 7923.16)
+            self.assertNotIn(AVISO_PAGAS, e["avisos"])
+
+    def test_si_las_bases_dicen_12_pagas_se_multiplica_por_12(self):
+        ex = self.ex_real("Complement de destí: nivell 22. Complement específic: 565,94 € mensuals "
+                          "(12 pagues).")
+        self.assertEqual(ex["ce_pagas"], [12])
+        e = self.calc(REG_22627390, ex)
+        self.assertEqual((e["min"], e["max"]), (28083.9, 28083.9))
+        self.assertEqual(e["desglose"]["ce"], 6791.28)
+
+    def test_ce_anual_no_cambia(self):
+        ex = sl.extraccion_vacia(url="https://boe.es/x")
+        ex.update(cd=[21], ce=[[8359.44, "anual", False]])
+        e = self.calc(reg(g="A1", te="estado", e="Ministerio de Defensa"), ex)
+        self.assertEqual((e["min"], e["max"]), (35007.96, 35007.96))
+        self.assertNotIn(AVISO_PAGAS, e["avisos"])
+
+    def test_control_tarrega_cifra_cerrada_por_el_bruto_publicado(self):
+        # cido-20881923: el bruto de sus bases (19.277,86) confirma las 14 pagas.
+        from test_sueldos_extractor import cargar_muestra
+        caso = next(c for c in cargar_muestra() if c["id"] == "20881923")
+        ex = sl.extraer(caso["texto"], caso["titulo"], caso["grupo"], self.ref)
+        ex["url"] = "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2026/238/2026238010439.pdf"
+        r = {"id": "cido-20881923", "t": caso["titulo"], "e": "Ajuntament de Tàrrega", "te": "ayuntamiento",
+             "v": "laboral", "g": "AP"}
+        e = self.calc(r, ex)
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 19277.86, 19277.86))
+        self.assertEqual(e["desglose"]["ce"], 4330.9)
+        self.assertNotIn(AVISO_PAGAS, e["avisos"])
+
+
+# Texto real (pdftotext -layout) de las bases de cido-22722551 (CPNL, dos plazas de dos jornadas).
+TEXTO_22722551 = """S’ofereixen dues places de Tècnic/a de prevenció de riscos laborals, amb les
+dedicacions horàries següents:
+
+   •     Una plaça de 37,5 hores setmanals.
+   •     Una plaça de 25 hores setmanals.
+
+Tipus de contracte i retribucions
+   •     Contracte temporal d'interinitat per plaça vacant fins a la provisió amb caràcter
+         definitiu.
+   •     Retribució bruta anual: 38.658,26 € ( jornada 37,5 h)
+                                 25.772,17 € ( jornada 25 h)
+
+                                                                                           1
+Perfil sol·licitat
+  Titulació requerida:
+la candidatura a la plaça de 37,5 hores setmanals o a la de 25 hores setmanals.
+"""
+REG_22722551 = {"id": "cido-22722551", "t": "2 places de Tècnic de prevenció de riscos laborals",
+                "e": "Consorci per a la Normalització Lingüística (CNL)", "te": "generalitat",
+                "v": "laboral_temporal", "g": "A1"}
+URL_22722551 = ("https://www.cpnl.cat/media/upload/arxius/rh/"
+                "T%C3%A8cnic%20de%20prevenci%C3%B3%20de%20riscos%20laborals.pdf")
+
+
+class TestJB2DosImportesConSuJornada(unittest.TestCase):
+    """J-B2: «38.658,26 € (jornada 37,5 h) 25.772,17 € (jornada 25 h)»: cada importe con su
+    jornada; nunca un importe con la jornada de otro."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+        cls.ref = sl.referencias_tabla(cls.t)
+
+    def ex(self, texto=TEXTO_22722551):
+        ex = sl.extraer(texto, REG_22722551["t"], "A1", self.ref)
+        ex["url"] = URL_22722551
+        return ex
+
+    def test_el_extractor_capta_los_dos_importes_y_su_jornada(self):
+        ex = self.ex()
+        self.assertEqual(ex["bruto"], [25772.17, 38658.26])
+        self.assertTrue(ex["jornadas"])
+        self.assertEqual(ex["brutos_jornada"], [[38658.26, "37,5 h/setmana"], [25772.17, "25 h/setmana"]])
+
+    def test_se_publican_los_dos_importes_cada_uno_con_su_jornada(self):
+        e = sl.calcular_plaza(REG_22722551, self.ex(), self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 25772.17, 38658.26))
+        self.assertEqual(e["desglose"]["jornadas"], [{"jornada": "37,5 h/setmana", "bruto": 38658.26},
+                                                     {"jornada": "25 h/setmana", "bruto": 25772.17}])
+        # la cifra que usan el filtro y el orden (el máximo) es la de 37,5 h: no se marca como 25 h
+        self.assertNotIn("jornada", e["desglose"])
+        self.assertFalse([a for a in e["avisos"] if a.startswith("jornada parcial")], e["avisos"])
+
+    def test_si_las_dos_jornadas_son_parciales_la_del_maximo_va_junto_a_la_cifra(self):
+        texto = TEXTO_22722551.replace("37,5 h)", "30 h)").replace("37,5 hores", "30 hores")
+        e = sl.calcular_plaza(REG_22722551, self.ex(texto), self.t, {})
+        self.assertEqual(e["desglose"]["jornada"], "30 h/setmana")
+        self.assertEqual(e["desglose"]["jornadas"][0], {"jornada": "30 h/setmana", "bruto": 38658.26})
+
+    def test_sin_asociacion_coherente_varios_importes(self):
+        # más sueldo con menos horas: no se puede asociar sin duda → «Varios importes»
+        texto = TEXTO_22722551.replace("( jornada 37,5 h)", "( jornada 2X h)") \
+            .replace("( jornada 25 h)", "( jornada 37,5 h)").replace("( jornada 2X h)", "( jornada 25 h)")
+        ex = self.ex(texto)
+        self.assertEqual(ex["brutos_jornada"], [])
+        e = sl.calcular_plaza(REG_22722551, ex, self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None))
+        self.assertIn("Varios importes: consulta las bases", e["avisos"])
+
+    def test_otras_dos_jornadas_sin_par_importe_jornada_no_cambian(self):
+        # «… o 46.776,44 € per a una jornada de 35 hores» (cido-22545383): rango como antes
+        ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
+        ex.update(bruto=[46776.44, 50193.5], jornadas=True)
+        e = sl.calcular_plaza(reg(g="A1"), ex, self.t, {})
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("bases", 46776.44, 50193.5))
+        self.assertNotIn("jornadas", e["desglose"])
+
+    def test_la_cache_conserva_los_pares(self):
+        import build_sueldos as bs
+        ex = self.ex()
+        cand = {"id_doc": "22719977", "fecha": "2026-12-24"}
+        e = bs.entrada_cache(cand, URL_22722551, "pdf", "0" * 64, TEXTO_22722551, ex, "2026-12-29")
+        self.assertEqual(bs.extraccion_de_cache(e)["brutos_jornada"], ex["brutos_jornada"])
 
 
 if __name__ == "__main__":
