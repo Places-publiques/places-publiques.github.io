@@ -211,8 +211,40 @@ class TestTipo(unittest.TestCase):
         ex = sl.extraccion_vacia(url="https://bop.cat/o.pdf")
         ex["bruto"] = [18274.76, 21978.54]
         e = self.calc(reg(g="C2"), ex)
-        self.assertEqual(e["tipo"], "estimacion")
-        self.assertIn("varios importes en las bases", e["avisos"])
+        # Regla 4: ni bases, ni tabla, ni estimación por debajo: sin cifra y a las bases
+        self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None))
+        self.assertEqual(e["fuente_url"], "https://bop.cat/o.pdf")
+        self.assertIn("Varios importes: consulta las bases", e["avisos"])
+
+    def test_varios_importes_no_caen_a_tabla_ni_a_bases_cd_ce(self):
+        casos = [
+            {"bruto": [18274.76, 21978.54], "cd": [14], "ce": [[309.35, "mensual", False]]},  # CD+CE únicos
+            {"bruto": [18274.76, 21978.54], "cd": [14]},                                       # tabla solo CD
+            {"cd": [14, 18]},
+            {"cd": [14], "ce": [[309.35, "mensual", False], [512.0, "mensual", False]]},
+        ]
+        for valores in casos:
+            ex = sl.extraccion_vacia(url="https://bop.cat/o.pdf")
+            ex.update(valores)
+            e = self.calc(reg(g="AP"), ex)
+            self.assertEqual(e["tipo"], "sin_dato", valores)
+            self.assertIn("Varios importes: consulta las bases", e["avisos"], valores)
+
+    def test_importes_asignados_por_subgrupo_no_bastan(self):
+        # sin denominación ni código que ate el importe al puesto, el bloque del subgrupo no basta
+        ex = sl.extraccion_vacia(url="https://dogc.cat/s.pdf")
+        ex.update(cd=[22], ce=[[19564.15, "anual", False]], avisos=["importe tomado del bloque del subgrupo"])
+        e = self.calc(reg(g="A1", te="generalitat"), ex)
+        self.assertEqual(e["tipo"], "sin_dato")
+        self.assertIn("Varios importes: consulta las bases", e["avisos"])
+        ex["avisos"] = ["importe tomado del bloque del puesto"]  # por la denominación: sí
+        self.assertEqual(self.calc(reg(g="A1", te="generalitat"), ex)["tipo"], "bases")
+
+    def test_varios_ce_con_codigo_de_puesto_unico_admiten_rpt(self):
+        rpt = {"0001234": {"codigo": "0001234", "subgrupo": "A2", "nivel_cd": 20, "ce_anual_eur": 9000.0}}
+        ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")
+        ex.update(codigos_lloc=["0001234"], ce=[[300.0, "mensual", False], [400.0, "mensual", False]])
+        self.assertEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
 
     def test_dos_jornadas_dan_rango_bases(self):
         ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")

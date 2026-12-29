@@ -34,7 +34,9 @@ AVISO_ESTIMACION = "referencia: Generalitat (administración general, funcionari
 AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente: consulta las bases"
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
 AVISO_CE_SIN_PERIODICIDAD = "periodicidad del CE no consta: se trata como CE no publicado"
-FICHERO_VI_ENTES ="gencat_laborals_vi_conveni_entes.csv"
+AVISO_VARIOS = "Varios importes: consulta las bases"
+AVISO_BLOQUE_SUBGRUPO = "importe tomado del bloque del subgrupo"
+FICHERO_VI_ENTES = "gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
 CERO = Decimal(0)
 
@@ -379,8 +381,13 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
         cds = sorted({int(c) for c in ex.get("cd") or []})
         ces = _ce_unicos(ex.get("ce") or [])
         fuente_bases = ["bases:" + str(ex.get("id_doc") or reg.get("id"))]
+        dos_jornadas = len(brutos) == 2 and bool(ex.get("jornadas"))
+        # Regla 4: varios importes sin asignación inequívoca al puesto (por denominación o código).
+        # El bloque del subgrupo no ata el importe al puesto: tampoco basta.
+        varios = ((len(brutos) > 1 and not dos_jornadas) or len(cds) > 1 or len(ces) > 1
+                  or AVISO_BLOQUE_SUBGRUPO in (ex.get("avisos") or []))
         # 1) bases: bruto anual publicado (uno, o dos si son dos jornadas)
-        if len(brutos) == 1 or (len(brutos) == 2 and ex.get("jornadas")):
+        if not varios and (len(brutos) == 1 or dos_jornadas):
             if len(brutos) == 2:
                 avisos.append("dos jornadas: se muestran las dos cifras")
             base["bruto_publicado"] = brutos[-1]
@@ -401,14 +408,13 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                         avisos.append("periodicidad del CE confirmada por el bruto de las bases")
             return salida("bases", Decimal(str(brutos[0])), Decimal(str(brutos[-1])), desglose,
                           url_bases, fuente_bases + _fuentes_tabla(amb))
-        if len(brutos) > 1 or len(cds) > 1 or len(ces) > 1:
-            avisos.append("varios importes en las bases")
         # Regla 3: CE sin «mensual» ni «anual» en el texto → CE no publicado (sin cifra cerrada).
-        if len(ces) == 1 and ces[0][2]:
+        if not varios and len(ces) == 1 and ces[0][2]:
             avisos.append(AVISO_CE_SIN_PERIODICIDAD)
             ces = []
         # 1b) bases: CD + CE (el sueldo sale de la tabla del ámbito)
-        if len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
+        if not varios and len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos \
+                and 1 <= cds[0] <= 30:
             v, per, _ = ces[0]
             ce_anual = Decimal(str(v)) * (14 if per == "mensual" else 1)
             b = bruto_funcionario(t, amb, sub, cds[0], ce_anual)
@@ -432,6 +438,9 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                     url_fila = t.urls["gencat_rlt"] + "?codi=" + urllib.parse.quote(codigos[0], safe="")
                     return salida("rpt", b["bruto"], b["bruto"], b["desglose"], url_fila,
                                   ["gencat_rlt"] + fuente_bases + _fuentes_tabla("gencat_funcionaris"))
+        if varios:  # ni tabla ni estimación por debajo: sin cifra, a las bases
+            avisos.append(AVISO_VARIOS)
+            return sin_dato()
         # 3a) tabla: las bases dan solo el CD. No es un sueldo cerrado: «desde» el mínimo sin CE,
         #     sin máximo; el p90 del CE de la taula general solo va como referencia en el desglose.
         if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
