@@ -74,6 +74,20 @@ test('agrupación sin disableClusteringAtZoom ni araña en el zoom máximo', () 
   assert.match(APP, /clusterclick/);
 });
 
+test('todo target="_blank" lleva rel="noopener noreferrer"', () => {
+  const todo = HTML + APP + leer('site/js/tarjeta.js');
+  const enlaces = [...todo.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(enlaces.length > 5);
+  for (const a of enlaces) assert.match(a, /rel="noopener noreferrer"/, a);
+  assert.ok(!/target="_blank" rel="noopener">/.test(todo));
+});
+
+test('ids del DOM derivados con idDom, nunca con el id crudo', () => {
+  assert.ok(!/getElementById\(`c-\$\{id\}`\)/.test(APP));
+  assert.ok(!/id="c-\$\{esc\(r\.id\)\}"/.test(APP + leer('site/js/tarjeta.js')));
+  assert.match(APP, /getElementById\(`c-\$\{idDom\(id\)\}`\)/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

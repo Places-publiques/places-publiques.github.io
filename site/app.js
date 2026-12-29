@@ -7,7 +7,7 @@ import {
   hoyISO, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos,
 } from './js/fechas.js';
 import {
-  formatoKm, calcularDistancias, municipioMasCercano, enCataluna, redondear3, etiquetaPunto,
+  calcularDistancias, municipioMasCercano, enCataluna, redondear3, etiquetaPunto,
   convocatoriasDePunto, agruparPorPunto, LIMITES_CATALUNA,
 } from './js/geo.js';
 import { prepararMunicipios, buscarMunicipios, normalizarNombre } from './js/texto.js';
@@ -15,6 +15,9 @@ import {
   CLAVE_FILTROS, CLAVE_HOGAR, CLAVE_LEYENDA, filtrosAURL, filtrosDesdeURL, serializarGuardado,
   cargarGuardado, serializarHogar, cargarHogar,
 } from './js/estado.js';
+import {
+  esc, idDom, fmtN, plural, I, cardHTML, popupHTML,
+} from './js/tarjeta.js';
 
 const BLOQUE = 50;
 const BLOQUE_SP = 20;
@@ -22,24 +25,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esMovil = () => matchMedia('(max-width: 1023px)').matches;
 const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const urlSegura = (u) => (typeof u === 'string' && /^(https?:|mailto:)/i.test(u.trim()) ? u.trim() : null);
-const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const plural = (n, uno, varios) => `${fmtN(n)} ${n === 1 ? uno : varios}`;
 
 const almacen = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* modo privado */ } },
   del(k) { try { localStorage.removeItem(k); } catch { /* modo privado */ } },
-};
-
-const I = {
-  x: '<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  ext: '<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-  pin: '<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  casa: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg>',
-  lista: '<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
-  encuadre: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
 };
 
 // ───────────────────────── Estado ─────────────────────────
@@ -69,7 +59,7 @@ async function cargar() {
     lista.setAttribute('aria-busy', 'false');
     lista.innerHTML = `<li><div class="empty" role="alert"><h3>No hemos podido cargar las convocatorias</h3>
       <p>Comprueba la conexión e inténtalo de nuevo. También puedes consultarlas directamente en el
-      <a href="https://cido.diba.cat/" target="_blank" rel="noopener">CIDO</a>.</p>
+      <a href="https://cido.diba.cat/" target="_blank" rel="noopener noreferrer">CIDO</a>.</p>
       <button type="button" class="btn btn-primary" data-act="retry">Reintentar</button></div></li>`;
     $('#count').textContent = '';
     return;
@@ -261,84 +251,8 @@ function pintarContador(res, nFiltros) {
   $('#applyBtn').textContent = total ? `Ver ${plural(total, 'convocatoria', 'convocatorias')}` : 'Ninguna convocatoria';
 }
 
-// ───────────────────────── Tarjetas ─────────────────────────
-function plazoHTML(r) {
-  const p = infoPlazo(r, S.hoy);
-  const t = (iso) => `<time datetime="${esc(iso)}" title="${esc(formatoFecha(iso, true))}${r.hf ? ' a las ' + esc(r.hf) : ''}">${esc(formatoFecha(iso))}</time>`;
-  if (p.tipo === 'pendiente') {
-    return `<span class="c-when"><span class="tag pend">Pendiente</span><span>${esc(p.texto)}</span></span>`;
-  }
-  if (p.tipo === 'urgente') {
-    return `<span class="c-when urgent"><span class="tag">Últimos días</span><span class="nw">${esc(p.texto)}</span> <span class="nw">· ${t(p.fecha)}</span></span>`;
-  }
-  if (p.tipo === 'abierta') {
-    return `<span class="c-when"><span class="tag">Abierta</span><span class="nw">Hasta el ${t(p.fecha)}</span> <span class="nw">· ${p.dias} días</span></span>`;
-  }
-  return `<span class="c-when"><span class="tag">Abierta</span><span class="c-op"${r.op ? ' lang="ca"' : ''}>${esc(p.texto)}</span></span>`;
-}
-
-function distHTML(r) {
-  if (!S.hogar) return '';
-  if (r.pk == null) return '<span class="c-dist"><small>Sin ubicación concreta</small></span>';
-  const d = S.distancias.get(r.id);
-  return `<span class="c-dist" title="Distancia en línea recta desde tu hogar hasta la sede del ente convocante">${esc(formatoKm(d))}<small>hasta la sede del ente</small></span>`;
-}
-
-function lugarHTML(r) {
-  if (r.m) {
-    const aprox = ['toponimo_titulo', 'nombre_ente', 'centroide_municipio'].includes(r.go) ? ' <span class="muted">(ubicación aproximada)</span>' : '';
-    return `${esc(r.m)}${r.co ? ` <span class="muted">(${esc(r.co)})</span>` : ''}${aprox}`;
-  }
-  if (r.go === 'estatal_sin_ubicacion') return `Ámbito estatal${r.sm ? ` · sede en ${esc(r.sm)}` : ''}`;
-  return 'Sin ubicación concreta';
-}
-
-function hechosHTML(r) {
-  const g = r.g ? (r.g === 'A' ? 'A (A1/A2 sin precisar)' : r.g) : 'Grupo sin especificar';
-  const v = r.v ? ETIQUETAS.vinculo[r.v] ?? r.v : 'Vínculo sin especificar';
-  const a = r.ac ? ETIQUETAS.acceso[r.ac] ?? r.ac : 'Acceso sin especificar';
-  const n = r.n ? plural(r.n, 'plaza', 'plazas') : 'Nº de plazas sin fijar';
-  return `<ul class="c-facts" aria-label="Datos de la convocatoria">
-    <li class="grp" title="Grupo profesional">${esc(g)}</li><li>${esc(v)}</li><li>${esc(a)}</li>${r.b ? '<li>Bolsa de trabajo</li>' : ''}<li>${esc(n)}</li></ul>`;
-}
-
-function masDatosHTML(r) {
-  const filas = [];
-  const fila = (k, v, ca = true) => { if (v) filas.push(`<dt>${k}</dt><dd${ca ? ' lang="ca"' : ''}>${v}</dd>`); };
-  const enlace = (u, txt) => { const s = urlSegura(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(txt)}</a>` : ''; };
-  fila('Titulación', esc(r.ti));
-  fila('Requisitos', esc(r.rq));
-  if (r.es !== 'pendiente' || r.op) fila('Plazo', esc([r.ip ? `Desde el ${formatoFecha(r.ip, true)}` : '', r.fin ? `hasta el ${formatoFecha(r.fin, true)}${r.hf ? ' a las ' + r.hf : ''}` : '', r.fin ? '' : r.op].filter(Boolean).join(' ')), false);
-  fila('Convocatoria', enlace(r.uc, r.bc ? `Anuncio en ${r.bc}` : 'Anuncio de la convocatoria'), false);
-  fila('Trámite', enlace(r.ut, r.ut && r.ut.startsWith('mailto:') ? r.ut.slice(7) : 'Presentar la solicitud'), false);
-  fila('Web del ente', enlace(r.w, 'Abrir la web'), false);
-  fila('Expediente', esc(r.ex));
-  fila('Publicada', esc(r.fp ? formatoFecha(r.fp, true) : ''), false);
-  fila('Último anuncio', esc(r.fu ? formatoFecha(r.fu, true) : ''), false);
-  if (!filas.length) return '';
-  return `<details class="c-more"><summary>Más datos</summary><dl>${filas.join('')}</dl></details>`;
-}
-
-function fichaHTML(r, clase = 'btn btn-out') {
-  const u = urlSegura(r.u) || urlSegura(r.uc);
-  if (!u) return '';
-  return `<a class="${clase}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Ficha oficial de ${esc(r.t)} (se abre en otra pestaña)">Ficha oficial ${I.ext}</a>`;
-}
-
-function cardHTML(r, { peek = false } = {}) {
-  const idt = `t-${r.id}${peek ? '-pk' : ''}`;
-  const acciones = [fichaHTML(r)];
-  if (peek) acciones.push('<button type="button" class="btn btn-ghost push" data-act="unsel">Cerrar</button>');
-  else if (r.pk) acciones.push(`<button type="button" class="btn btn-ghost" data-act="locate" data-id="${esc(r.id)}">${I.pin} Ver en el mapa</button>`);
-  return `<article class="card${S.sel === r.id && !peek ? ' is-sel' : ''}" ${peek ? '' : `id="c-${esc(r.id)}" tabindex="-1"`} data-id="${esc(r.id)}" aria-labelledby="${idt}">
-    <div class="c-top">${plazoHTML(r)}${distHTML(r)}</div>
-    <h3 lang="ca" id="${idt}">${esc(r.t)}</h3>
-    <p class="c-org"><span lang="ca">${esc(r.e)}</span> · ${lugarHTML(r)}</p>
-    ${hechosHTML(r)}
-    <div class="c-actions">${acciones.join('')}</div>
-    ${peek ? '' : masDatosHTML(r)}
-  </article>`;
-}
+// ───────────────────────── Tarjetas (HTML en ./js/tarjeta.js) ─────────────────────────
+const ctxTarjeta = () => ({ hoy: S.hoy, hogar: S.hogar, distancias: S.distancias, sel: S.sel });
 
 function pintarLista() {
   const { lista, res } = S.ultimo;
@@ -354,7 +268,8 @@ function pintarLista() {
     return;
   }
   const visibles = lista.slice(0, S.limite);
-  ol.innerHTML = visibles.map((r) => `<li>${cardHTML(r)}</li>`).join('');
+  const c = ctxTarjeta();
+  ol.innerHTML = visibles.map((r) => `<li>${cardHTML(r, c)}</li>`).join('');
   mas.innerHTML = lista.length > visibles.length
     ? `<div class="more"><span>Se muestran ${fmtN(visibles.length)} de ${fmtN(lista.length)}</span><button type="button" class="btn" data-act="more">Mostrar ${Math.min(BLOQUE, lista.length - visibles.length)} más</button></div>`
     : '';
@@ -368,7 +283,7 @@ function pintarSinPunto() {
   $('#spCount').textContent = `· ${fmtN(listaSp.length)} de ${fmtN(res.totalSinPunto)}`;
   const visibles = listaSp.slice(0, S.limiteSp);
   $('#listaSp').innerHTML = visibles.length
-    ? visibles.map((r) => `<li>${cardHTML(r)}</li>`).join('')
+    ? visibles.map((r) => `<li>${cardHTML(r, ctxTarjeta())}</li>`).join('')
     : '<li class="sp-empty">Ninguna con estos filtros.</li>';
   $('#masSp').innerHTML = listaSp.length > visibles.length
     ? `<div class="more"><span>Se muestran ${fmtN(visibles.length)} de ${fmtN(listaSp.length)}</span><button type="button" class="btn" data-act="more-sp">Mostrar ${Math.min(BLOQUE_SP, listaSp.length - visibles.length)} más</button></div>`
@@ -552,13 +467,13 @@ function iniciarMapa() {
   // Vista provisional antes de añadir capas (markercluster la necesita); luego se ajusta a Cataluña.
   map.setView([41.7, 1.75], 8);
   mapa.map = map;
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>');
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>',
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>',
   }).addTo(map);
   const fecha = S.meta?.generado ? formatoFecha(hoyISO(new Date(S.meta.generado)), true) : 's. f.';
-  map.attributionControl.addAttribution(`Convocatorias: <a href="https://cido.diba.cat/" target="_blank" rel="noopener">CIDO</a> (CC BY 4.0, act. ${esc(fecha)}) · Municipios: ICGC / Dades obertes de Catalunya`);
+  map.attributionControl.addAttribution(`Convocatorias: <a href="https://cido.diba.cat/" target="_blank" rel="noopener noreferrer">CIDO</a> (CC BY 4.0, act. ${esc(fecha)}) · Municipios: ICGC / Dades obertes de Catalunya`);
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
 
   const Controles = L.Control.extend({
@@ -786,26 +701,15 @@ const buscar = (id) => S.vigentes.find((r) => r.id === id);
 function marcarSeleccion(id) {
   S.sel = id;
   $$('.card.is-sel').forEach((c) => c.classList.remove('is-sel'));
-  if (id) document.getElementById(`c-${id}`)?.classList.add('is-sel');
+  if (id) document.getElementById(`c-${idDom(id)}`)?.classList.add('is-sel');
   aplicarClasesMarcadores();
-}
-
-function popupHTML(r) {
-  const d = S.hogar && r.pk ? S.distancias.get(r.id) : null;
-  const dist = d != null ? `<p class="pop-dist"><b>${esc(formatoKm(d))}</b> en línea recta desde tu hogar hasta la sede del ente (no hasta el puesto)</p>` : '<p class="pop-dist muted">Ubicación: sede del ente convocante, no el lugar del puesto.</p>';
-  return `${plazoHTML(r)}
-    <h3 lang="ca">${esc(r.t)}</h3>
-    <p class="c-org"><span lang="ca">${esc(r.e)}</span><br>${lugarHTML(r)}</p>
-    ${dist}
-    ${hechosHTML(r)}
-    <div class="c-actions">${fichaHTML(r, 'btn btn-primary')}<button type="button" class="btn" data-act="tolist" data-id="${esc(r.id)}">${I.lista} Ver en la lista</button></div>`;
 }
 
 function abrirPopup(r) {
   if (!mapa.listo) return;
   const el = document.createElement('div');
   el.className = 'pop-body';
-  el.innerHTML = popupHTML(r);
+  el.innerHTML = popupHTML(r, ctxTarjeta());
   el.addEventListener('click', (e) => { onAct(e); e.stopPropagation(); });
   const popup = window.L.popup({ maxWidth: 310, minWidth: 260, autoPanPadding: [24, 24], className: 'pop', offset: [0, -6] });
   popup.rid = r.id;
@@ -814,7 +718,7 @@ function abrirPopup(r) {
 
 function mostrarPeek(r) {
   const peek = $('#peek');
-  peek.innerHTML = cardHTML(r, { peek: true });
+  peek.innerHTML = cardHTML(r, ctxTarjeta(), { peek: true });
   peek.hidden = false;
   if (!mapa.listo) return;
   requestAnimationFrame(() => {
@@ -863,7 +767,7 @@ function verEnLista(id) {
   if (idx >= S.limite) { S.limite = Math.ceil((idx + 1) / BLOQUE) * BLOQUE; pintarLista(); }
   if (esMovil()) setVista('lista');
   marcarSeleccion(id);
-  const card = document.getElementById(`c-${id}`);
+  const card = document.getElementById(`c-${idDom(id)}`);
   if (card) {
     card.scrollIntoView({ block: 'center', behavior: sinMovimiento() ? 'auto' : 'smooth' });
     card.focus({ preventScroll: true });

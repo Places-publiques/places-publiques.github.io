@@ -1,7 +1,9 @@
 """Tests de scripts/fetch_plazas.py (solo stdlib)."""
 
+import contextlib
 import copy
 import datetime as dt
+import io
 import json
 import os
 import random
@@ -304,6 +306,32 @@ class TestNormalizador(unittest.TestCase):
         for r in self.regs.values():
             if r["lat"] is not None:
                 self.assertTrue(fp.en_rectangulo_cataluna(r["lat"], r["lon"]), r["id"])
+
+
+class TestIdsValidados(unittest.TestCase):
+    """El id del CIDO acaba en atributos HTML de la web: solo se aceptan dígitos."""
+
+    def test_descarta_id_no_numerico_y_avisa(self):
+        resp = respuesta_muestra()
+        hostil = 'cido-1"><img src=x onerror="alert(1)">'
+        original = resp["data"][0]["id"]
+        resp["data"][0]["id"] = hostil
+        resp["data"][1]["id"] = " 12 "
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            regs = fp.normalizar_respuestas([resp], municipios_muestra(), HOY)
+        ids = {r["id"] for r in regs}
+        self.assertNotIn(f"cido-{original}", ids)
+        self.assertFalse(any("<" in i or '"' in i or " " in i for i in ids))
+        for r in regs:
+            self.assertRegex(r["id"], r"^cido-\d+$")
+        self.assertIn("id no numérico", err.getvalue())
+
+    def test_id_valido(self):
+        self.assertTrue(fp.id_valido("16716582"))
+        self.assertTrue(fp.id_valido(16716582))
+        for v in ("", None, "12a", "1 2", "١٢", "-3", "cido-1"):
+            self.assertFalse(fp.id_valido(v), v)
 
 
 class TestEsquemaCompacto(unittest.TestCase):

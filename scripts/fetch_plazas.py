@@ -442,6 +442,14 @@ def normalizar_registro(item: dict, incluidos: dict, indice: dict) -> dict | Non
     }
 
 
+_RE_ID = re.compile(r"[0-9]+", re.ASCII)
+
+
+def id_valido(item_id) -> bool:
+    """Solo dígitos ASCII: el id acaba en atributos HTML y en URL de la web."""
+    return item_id is not None and bool(_RE_ID.fullmatch(str(item_id)))
+
+
 def _clave_id(item_id) -> tuple:
     s = str(item_id)
     return (0, int(s), s) if s.isdigit() else (1, 0, s)
@@ -460,6 +468,10 @@ def normalizar_respuestas(respuestas: list[dict], municipios: list[dict],
     hoy_iso = hoy.isoformat()
     salida = []
     for clave in sorted(datos, key=_clave_id):
+        if not id_valido(clave):
+            print(f"AVISO: se descarta un registro con id no numérico: {clave[:40]!r}",
+                  file=sys.stderr)
+            continue
         reg = normalizar_registro(datos[clave], incluidos, indice)
         if reg is None:
             continue
