@@ -341,6 +341,13 @@ class TestTipo(unittest.TestCase):
         rpt["0009999"] = dict(rpt["0001234"], codigo="0009999")
         self.assertNotEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
 
+    def test_rpt_nunca_por_nombre(self):
+        rpt = {"0001234": {"codigo": "0001234", "denominacion": "Tècnic/a mitjà/ana", "subgrupo": "A2",
+                           "nivel_cd": 20, "ce_anual_eur": 9000.0}}
+        ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")
+        e = self.calc(reg(g="A2", te="generalitat", t="Tècnic/a mitjà/ana"), ex, rpt)
+        self.assertNotEqual(e["tipo"], "rpt")
+
     def test_rpt_descarta_si_el_cd_de_las_bases_no_coincide(self):
         rpt = {"0001234": {"codigo": "0001234", "subgrupo": "A2", "nivel_cd": 20, "ce_anual_eur": 9000.0}}
         ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")

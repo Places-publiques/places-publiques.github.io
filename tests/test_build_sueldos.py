@@ -231,6 +231,24 @@ class TestContrato(Base):
             codigos = [r["codigo"] for r in csv.DictReader(f)]
         self.assertEqual(codigos, ["X123", "X125"])  # X124 ambiguo: descartado
 
+    def test_tasa_del_cruce_rpt_en_meta(self):
+        plazas = PLAZAS + [
+            # código que no está en la RLT y título idéntico a la denominación de X123: no cruza
+            {"id": "cido-108", "t": "Tècnic/a mitjà/ana", "e": "Generalitat de Catalunya - Departament de Prova",
+             "te": "generalitat", "g": "A2", "v": "funcionario_interino"},
+            {"id": "cido-109", "t": "1 plaça", "e": "Generalitat de Catalunya - Departament de Prova",
+             "te": "generalitat", "g": "C1", "v": "funcionario_interino"}]
+        self.escribir_json(self.rutas.plazas, {"esquema": 1, "plazas": plazas})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": dict(DOCS, **{"cido-108": doc(108)})})
+        cache = dict(CACHE, **{"cido-108": entrada(108, codigos_lloc=["Z999"])})
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        self.assertEqual(self.ejecutar(), 0)
+        d = self.sueldos()
+        self.assertNotEqual(d["p"]["cido-108"]["tipo"], "rpt")
+        self.assertEqual(d["meta"]["cruce_rpt"], {
+            "convocatorias_generalitat": 4, "con_bases": 3, "con_codigo": 2, "cruce_unico": 1, "aceptadas": 1,
+            "metodo": "solo por código de puesto (sin coincidencia por nombre)"})
+
     def test_avisa_de_departamentos_fuera_de_la_lista_del_vi_conveni(self):
         plazas = PLAZAS + [{"id": "cido-9", "e": "Generalitat de Catalunya - Departament de Recerca i Universitats",
                             "te": "generalitat"},

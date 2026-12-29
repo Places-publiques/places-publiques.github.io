@@ -566,6 +566,7 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
     p, filas_conv, entes, bases_fuentes, filas_cache = {}, [], {}, {}, []
     conteo = {t: 0 for t in sl.TIPOS + (sl.TIPO_SIN_DATO,)}
     conteo["sin_sueldo"] = 0
+    cruce = {"convocatorias_generalitat": 0, "con_bases": 0, "con_codigo": 0, "cruce_unico": 0, "aceptadas": 0}
     for reg in sorted(plazas, key=lambda r: _clave_id(r["id"])):
         nombre = reg.get("e") or "Sin ente"
         ente_id = slug(nombre)
@@ -584,6 +585,14 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
                                                          "extractor": e.get("extractor")}),
                                 "fecha": e.get("fecha")})
         r = sl.calcular_plaza(reg, ex, tablas, rpt)
+        if te == "generalitat":  # Regla 6: tasa del cruce con la RLT (solo por código de puesto)
+            cruce["convocatorias_generalitat"] += 1
+            if ex:
+                cruce["con_bases"] += 1
+                codigos = set(ex.get("codigos_lloc") or [])
+                cruce["con_codigo"] += bool(codigos)
+                cruce["cruce_unico"] += len([c for c in codigos if c in rpt]) == 1
+            cruce["aceptadas"] += bool(r) and r["tipo"] == "rpt"
         if r is None:
             conteo["sin_sueldo"] += 1
             continue
@@ -640,6 +649,7 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
         "conteo_por_tipo": conteo, "n_convocatorias": len(plazas),
         "n_con_sueldo": len(p) - conteo[sl.TIPO_SIN_DATO], "n_sin_dato": conteo[sl.TIPO_SIN_DATO],
         "parcial": bool(parcial), "rlt": estado_rlt.split(" (")[0],
+        "cruce_rpt": dict(cruce, metodo="solo por código de puesto (sin coincidencia por nombre)"),
         "trienio_anual": trienios,
         "nota": ("Bruto anual sin trienios, productividad ni pluses. "
                  "tipo: bases (cifra de las bases), rpt (RLT del puesto), tabla (tablas oficiales), "
