@@ -117,6 +117,13 @@ test('el toast se coloca por encima de la atribución del mapa (M3)', () => {
   assert.match(cuerpo, /style\.bottom/);
 });
 
+test('móvil: pie de filtros con 16 px a ambos lados y enlace «+ N» de 24 px (M4)', () => {
+  const movil = CSS.split('@media (max-width:1023px){')[1] ?? '';
+  assert.match(movil, /\.f-foot\{[^}]*padding-inline:16px/);
+  assert.match(movil, /\.f-foot \.btn\{[^}]*min-width:0/);
+  assert.match(CSS, /\.sp-link\{[^}]*min-height:24px/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

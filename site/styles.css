@@ -187,7 +187,7 @@ svg.i-sm{width:15px;height:15px}
 .countbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
 .count{font-size:var(--t-md);color:var(--ink-2);margin:0}
 .count strong{color:var(--ink);font-size:var(--t-base)}
-.sp-link{font-size:var(--t-xs);white-space:nowrap;margin-left:4px}
+.sp-link{font-size:var(--t-xs);white-space:nowrap;margin-left:4px;display:inline-flex;align-items:center;min-height:24px;vertical-align:middle}
 .sort{display:flex;align-items:center;gap:6px;font-size:var(--t-sm);color:var(--ink-3)}
 .sort select{min-height:36px;border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--surface);padding:4px 8px;font-size:var(--t-sm);color:var(--ink)}
 .distnote{margin:-6px 0 0}
@@ -395,8 +395,10 @@ dialog::backdrop{background:rgba(10,12,14,.42)}
   .filters::before{content:"";flex:none;width:40px;height:5px;border-radius:3px;background:var(--line-strong);margin:8px auto 0}
   .filters .f-close{display:inline-grid}
   .filters .f-apply{display:inline-flex}
-  .f-foot{padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom))}
-  .f-foot .btn{flex:1}
+  .f-foot{padding-inline:16px;padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom))}
+  /* min-width:0 + texto que puede partirse: «Ver 1.671 convocatorias» no desborda por la derecha */
+  .f-foot .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:normal;line-height:1.2;text-align:center}
+  .f-foot .f-apply{flex-grow:1.6}
   .chip{min-height:40px}
   .opts{grid-template-columns:1fr}
   .dlg{inset:auto 0 0 0;width:auto;max-width:none;max-height:92dvh;border-radius:var(--r3) var(--r3) 0 0;padding-bottom:calc(var(--s5) + env(safe-area-inset-bottom))}
