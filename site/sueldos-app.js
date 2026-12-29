@@ -28,6 +28,8 @@ async function cargar() {
   $('#sFuentes').innerHTML = fuentesHTML(meta);
   $('#mCobertura').innerHTML = coberturaHTML(coberturaDesdeEntes(datos.entes));
   pintar();
+  // La tabla se pinta tras la carga y desplaza el contenido: se vuelve al ancla pedida (#metodo…).
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 function pintar({ foco = null } = {}) {

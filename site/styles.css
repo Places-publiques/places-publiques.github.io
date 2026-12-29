@@ -337,6 +337,7 @@ svg.i-sm{width:15px;height:15px}
 }
 @media (max-width:480px){
   .s-ctl{grid-template-columns:minmax(0,1fr)}
+  .doc-page .top h1 span{display:none}
 }
 
 /* ───────────── MAPA ───────────── */
