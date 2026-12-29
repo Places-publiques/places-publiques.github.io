@@ -263,7 +263,7 @@ function pintarLista() {
     const sug = sugerencias(S.vigentes, S.f, ctx());
     mas.innerHTML = `<div class="empty" role="status"><h3>Ninguna convocatoria con estos filtros</h3>
       <p>Hay ${plural(res.totalPrincipal, 'convocatoria', 'convocatorias')} con ubicación, pero ninguna cumple todos los filtros a la vez.</p>
-      ${sug.length ? `<ul>${sug.map((s) => `<li><span>Sin «${esc(s.chip.etiqueta)}» verías <b>${fmtN(s.n)}</b></span><button type="button" class="btn btn-sm" data-act="rm" data-k="${esc(s.chip.clave)}" data-v="${esc(s.chip.valor ?? '')}" aria-label="Quitar filtro ${esc(s.chip.etiqueta)}">Quitar</button></li>`).join('')}</ul>` : ''}
+      ${sug.length ? `<ul>${sug.map((s) => `<li><span>${esc(s.texto)} <b>${fmtN(s.n)}</b> ${s.n === 1 ? 'convocatoria' : 'convocatorias'}</span><button type="button" class="btn btn-sm" data-act="rm" data-k="${esc(s.chip.clave)}" data-v="${esc(s.chip.valor ?? '')}" aria-label="Quitar filtro ${esc(s.chip.etiqueta)}">Quitar</button></li>`).join('')}</ul>` : ''}
       <button type="button" class="btn btn-primary" data-act="clear">Quitar todos los filtros</button></div>`;
     return;
   }

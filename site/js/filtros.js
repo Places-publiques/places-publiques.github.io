@@ -234,10 +234,15 @@ export function contarOpciones(registros, f, ctx, clave) {
   return c;
 }
 
-/** Estado vacío: cuántas verías quitando cada filtro (máx. 3, de más a menos). */
+/**
+ * Estado vacío: cuántas verías quitando cada filtro (máx. 3, de más a menos).
+ * ``texto``: «Sin el texto «x» verías» o «Sin «Grupo A1» verías» (sin comillas anidadas).
+ */
 export function sugerencias(registros, f, ctx, max = 3) {
+  const q = (f.q ?? '').trim();
+  const texto = (chip) => (chip.clave === 'q' ? `Sin el texto «${q}» verías` : `Sin «${chip.etiqueta}» verías`);
   return chipsActivos(f, ctx)
-    .map((chip) => ({ chip, n: filtrar(registros, quitarChip(f, chip), ctx).principal.length }))
+    .map((chip) => ({ chip, texto: texto(chip), n: filtrar(registros, quitarChip(f, chip), ctx).principal.length }))
     .filter((s) => s.n > 0)
     .sort((a, b) => b.n - a.n)
     .slice(0, max);

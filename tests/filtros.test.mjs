@@ -230,5 +230,13 @@ describe('opciones y recuentos', () => {
     const s = sugerencias(VIGENTES, filtros, ctx());
     assert.ok(s.length >= 1 && s.length <= 3);
     assert.deepEqual(s.map((x) => [x.chip.etiqueta, x.n]), [['Prov. Lleida', 2], ['Grupo A1', 1]]);
+    assert.deepEqual(s.map((x) => x.texto), ['Sin «Prov. Lleida» verías', 'Sin «Grupo A1» verías']);
+  });
+
+  test('sugerencia del texto buscado sin comillas anidadas', () => {
+    const s = sugerencias(VIGENTES, f({ q: '  zzzqqq ' }), ctx());
+    assert.equal(s.length, 1);
+    assert.equal(s[0].texto, 'Sin el texto «zzzqqq» verías');
+    assert.ok(!/«[^»]*«/.test(s[0].texto));
   });
 });
