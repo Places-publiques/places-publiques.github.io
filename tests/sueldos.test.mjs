@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 
 import {
   TIPOS_SUELDO, ETIQUETA_TIPO, SIN_SUELDO, infoSueldo, adjuntarSueldos, conCifra, cifraFiltro, cumpleMinimo,
-  fmtEuros, textoCifra, etiquetaTablas, normalizarMinimo, ATAJOS_SUELDO, compararPorSueldo,
+  fmtEuros, textoCifra, etiquetaTablas, normalizarMinimo, ATAJOS_SUELDO, compararPorSueldo, etiquetaSueldo,
 } from '../site/js/sueldos.js';
 
 const HOSTIL = '"><img src=x onerror="alert(1)">';
@@ -116,9 +116,36 @@ test('fmtEuros y textoCifra: formato español, «Desde X € + CE no publicado»
   assert.equal(fmtEuros('x'), '');
   assert.equal(textoCifra(infoSueldo({ tipo: 'bases', min: 31617.96, max: 31617.96 })), '31.618 €');
   assert.equal(textoCifra(infoSueldo({ tipo: 'estimacion', min: 21345.08, max: 22893.68 })), '21.345 – 22.894 €');
-  assert.equal(textoCifra(infoSueldo({ tipo: 'tabla', min: 27287.2, max: null, incompleto: true })), 'Desde 27.287 € + CE no publicado');
+  assert.equal(textoCifra(infoSueldo({ tipo: 'tabla', min: 27287.2, max: null, incompleto: true })), 'Desde 27.287 € + complemento específico no publicado');
   assert.equal(textoCifra(infoSueldo({ tipo: 'sin_dato' })), 'Sueldo no publicado');
   assert.equal(textoCifra(null), 'Sin sueldo calculable');
+});
+
+test('m2: la cifra incompleta no lleva la sigla «CE» y la etiqueta dice que es parcial', () => {
+  const inc = infoSueldo({ tipo: 'tabla', min: 27287.2, max: null, incompleto: true });
+  assert.ok(!/\bCE\b/.test(textoCifra(inc)));
+  assert.equal(etiquetaSueldo(inc), 'Tabla oficial · cifra parcial');
+  assert.equal(etiquetaSueldo(infoSueldo({ tipo: 'tabla', min: 25619.12, max: 25619.12 })), 'Tabla oficial');
+  for (const t of ['bases', 'rpt', 'estimacion']) {
+    assert.equal(etiquetaSueldo(infoSueldo({ tipo: t, min: 30000, max: 30000 })), ETIQUETA_TIPO[t]);
+  }
+  assert.equal(etiquetaSueldo(infoSueldo({ tipo: 'sin_dato' })), 'Sueldo no publicado');
+  assert.equal(etiquetaSueldo(null), 'Sin sueldo calculable');
+});
+
+test('m1: CE en puntos, sin convertir a euros', () => {
+  const su = infoSueldo({ tipo: 'tabla', min: 25712.62, max: null, incompleto: true,
+    desglose: { sueldo: 14394.24, ce: null, ce_puntos: 483 } });
+  assert.equal(su.desglose.ce_puntos, 483);
+  assert.equal(textoCifra(su), 'Desde 25.713 € + complemento específico en puntos, no convertido');
+  assert.equal(infoSueldo({ tipo: 'tabla', min: 1, max: null, incompleto: true, desglose: { ce_puntos: '483' } }).desglose.ce_puntos, undefined);
+});
+
+test('m7: «≈» delante de las estimaciones de una sola cifra', () => {
+  assert.equal(textoCifra(infoSueldo({ tipo: 'estimacion', min: 35007.96, max: 35007.96 })), '≈35.008 €');
+  assert.equal(textoCifra(infoSueldo({ tipo: 'estimacion', min: 35007.96, max: 35008.2 })), '≈35.008 €');
+  assert.equal(textoCifra(infoSueldo({ tipo: 'estimacion', min: 21345.08, max: 22893.68 })), '21.345 – 22.894 €');
+  assert.equal(textoCifra(infoSueldo({ tipo: 'bases', min: 35007.96, max: 35007.96 })), '35.008 €');
 });
 
 test('etiquetaTablas: «tablas AAAA» de meta o «tablas 2026»; nunca texto arbitrario', () => {

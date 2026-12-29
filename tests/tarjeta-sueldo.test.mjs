@@ -45,13 +45,26 @@ test('desglose desplegable: componentes, fuente, sin trienios y enlace al métod
   assert.match(html, /href="\.\/sueldos\.html#metodo"/);
 });
 
-test('incompleto: «Desde X € + CE no publicado», CE no publicado y referencia no oficial', () => {
+test('incompleto: «Desde X € + complemento específico no publicado», etiqueta de cifra parcial y referencia no oficial', () => {
   const t = texto(cardHTML(conSu(INCOMPLETO), ctx()));
-  assert.match(t, /Tabla oficial/);
-  assert.match(t, /Desde 27\.287 € \+ CE no publicado/);
+  assert.match(t, /Tabla oficial · cifra parcial/);
+  assert.match(t, /Desde 27\.287 € \+ complemento específico no publicado/);
+  assert.ok(!/\+ CE\b/.test(t));
   assert.match(t, /Complemento específico \(CE\) No publicado/);
   assert.match(t, /no oficial/);
   assert.ok(!/Extraído automáticamente/.test(t));
+});
+
+test('m1: CE en puntos, no convertido, en la cifra y en el desglose', () => {
+  const e = { ...INCOMPLETO, desglose: { ...INCOMPLETO.desglose, ce_puntos: 483 }, avisos: ['CE en puntos, no convertido'] };
+  const t = texto(cardHTML(conSu(e), ctx()));
+  assert.match(t, /Desde 27\.287 € \+ complemento específico en puntos, no convertido/);
+  assert.match(t, /Complemento específico \(CE\) 483 puntos \(no convertido a euros\)/);
+});
+
+test('m7: estimación de una sola cifra con «≈»', () => {
+  const t = texto(cardHTML(conSu({ tipo: 'estimacion', min: 35007.96, max: 35007.96, fuente_url: F }), ctx()));
+  assert.match(t, /≈35\.008 €/);
 });
 
 test('cada tipo tiene etiqueta propia y una forma distinta (no solo color)', () => {

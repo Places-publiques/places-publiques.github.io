@@ -81,3 +81,9 @@ test('Acerca de explica el sueldo: qué incluye, qué no y las etiquetas', () =>
     assert.ok(ab.includes(s), s);
   }
 });
+
+test('m2: los textos estáticos citan la cifra parcial sin la sigla «CE»', () => {
+  assert.ok(!HTML.includes('+ CE no publicado'));
+  const ab = HTML.split('id="dlgAcerca"')[1] ?? '';
+  assert.ok(ab.includes('Desde X € + complemento específico no publicado'));
+});

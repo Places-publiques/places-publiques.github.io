@@ -90,7 +90,8 @@ test('bloque de método: qué incluye, qué no, tablas 2026 y qué significa cad
   const m = PAG.split('id="metodo"')[1] ?? '';
   for (const s of ['sueldo base', 'pagas extra', 'complemento de destino', 'complemento específico', 'trienios',
     'productividad', 'pluses', 'tablas 2026', 'Según bases', 'Registro de puestos', 'Tabla oficial',
-    'Estimación (referencia Generalitat)', 'Sueldo no publicado', 'Desde X € + CE no publicado',
+    'Estimación (referencia Generalitat)', 'Sueldo no publicado', 'Desde X € + complemento específico no publicado',
+    'cifra parcial', 'en puntos', 'personal laboral de ayuntamientos, consells y diputaciones',
     'extraído automáticamente, compruébalo en las bases', 'jornada parcial', 'Sin sueldo calculable']) {
     assert.ok(m.includes(s), s);
   }
