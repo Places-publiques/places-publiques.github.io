@@ -1,0 +1,9479 @@
+{
+"_fuente": "Caps de municipi de Catalunya georeferenciats (ICGC; codis IDESCAT/INE). Dades obertes de Catalunya, dataset wpyq-we8x. Llicència oberta d'ús d'informació – Catalunya. Darrera actualització de la font: 2024-11-27",
+"_url": "https://analisi.transparenciacatalunya.cat/resource/wpyq-we8x.json?$limit=2000",
+"_descargado": "2026-12-29",
+"_n": 947,
+"_nota": "lat/lon = punto central del cap de municipi (no centroide del término). 'nombre' = denominación oficial (Nomenclàtor).",
+"municipios": [
+{
+"codi_idescat": "250019",
+"codi_ine": "25001",
+"nombre": "Abella de la Conca",
+"nombre_indexado": "Abella de la Conca",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.161442,
+"lon": 1.092472
+},
+{
+"codi_idescat": "080018",
+"codi_ine": "08001",
+"nombre": "Abrera",
+"nombre_indexado": "Abrera",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.516171,
+"lon": 1.902602
+},
+{
+"codi_idescat": "250024",
+"codi_ine": "25002",
+"nombre": "Àger",
+"nombre_indexado": "Àger",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.999565,
+"lon": 0.763679
+},
+{
+"codi_idescat": "250030",
+"codi_ine": "25003",
+"nombre": "Agramunt",
+"nombre_indexado": "Agramunt",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.787239,
+"lon": 1.098859
+},
+{
+"codi_idescat": "080023",
+"codi_ine": "08002",
+"nombre": "Aguilar de Segarra",
+"nombre_indexado": "Aguilar de Segarra",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.739169,
+"lon": 1.631966
+},
+{
+"codi_idescat": "170010",
+"codi_ine": "17001",
+"nombre": "Agullana",
+"nombre_indexado": "Agullana",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.393805,
+"lon": 2.84667
+},
+{
+"codi_idescat": "080142",
+"codi_ine": "08014",
+"nombre": "Aiguafreda",
+"nombre_indexado": "Aiguafreda",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.767986,
+"lon": 2.250545
+},
+{
+"codi_idescat": "430017",
+"codi_ine": "43001",
+"nombre": "Aiguamúrcia",
+"nombre_indexado": "Aiguamúrcia",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.346471,
+"lon": 1.363265
+},
+{
+"codi_idescat": "170025",
+"codi_ine": "17002",
+"nombre": "Aiguaviva",
+"nombre_indexado": "Aiguaviva",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.938318,
+"lon": 2.761759
+},
+{
+"codi_idescat": "250387",
+"codi_ine": "25038",
+"nombre": "Aitona",
+"nombre_indexado": "Aitona",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.494156,
+"lon": 0.458875
+},
+{
+"codi_idescat": "250045",
+"codi_ine": "25004",
+"nombre": "els Alamús",
+"nombre_indexado": "Alamús, els",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.615889,
+"lon": 0.739536
+},
+{
+"codi_idescat": "250058",
+"codi_ine": "25005",
+"nombre": "Alàs i Cerc",
+"nombre_indexado": "Alàs i Cerc",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.351404,
+"lon": 1.508278
+},
+{
+"codi_idescat": "250061",
+"codi_ine": "25006",
+"nombre": "l'Albagés",
+"nombre_indexado": "Albagés, l'",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.449114,
+"lon": 0.739023
+},
+{
+"codi_idescat": "170031",
+"codi_ine": "17003",
+"nombre": "Albanyà",
+"nombre_indexado": "Albanyà",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.30422,
+"lon": 2.719767
+},
+{
+"codi_idescat": "250077",
+"codi_ine": "25007",
+"nombre": "Albatàrrec",
+"nombre_indexado": "Albatàrrec",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.573076,
+"lon": 0.604159
+},
+{
+"codi_idescat": "250083",
+"codi_ine": "25008",
+"nombre": "Albesa",
+"nombre_indexado": "Albesa",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.751364,
+"lon": 0.660408
+},
+{
+"codi_idescat": "250096",
+"codi_ine": "25009",
+"nombre": "l'Albi",
+"nombre_indexado": "Albi, l'",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.422896,
+"lon": 0.93658
+},
+{
+"codi_idescat": "430022",
+"codi_ine": "43002",
+"nombre": "Albinyana",
+"nombre_indexado": "Albinyana",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.245745,
+"lon": 1.486364
+},
+{
+"codi_idescat": "430038",
+"codi_ine": "43003",
+"nombre": "l'Albiol",
+"nombre_indexado": "Albiol, l'",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.252051,
+"lon": 1.089127
+},
+{
+"codi_idescat": "170046",
+"codi_ine": "17004",
+"nombre": "Albons",
+"nombre_indexado": "Albons",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.104398,
+"lon": 3.085289
+},
+{
+"codi_idescat": "430043",
+"codi_ine": "43004",
+"nombre": "Alcanar",
+"nombre_indexado": "Alcanar",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.543244,
+"lon": 0.480771
+},
+{
+"codi_idescat": "250100",
+"codi_ine": "25010",
+"nombre": "Alcanó",
+"nombre_indexado": "Alcanó",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.481245,
+"lon": 0.616777
+},
+{
+"codi_idescat": "250117",
+"codi_ine": "25011",
+"nombre": "Alcarràs",
+"nombre_indexado": "Alcarràs",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.563128,
+"lon": 0.525201
+},
+{
+"codi_idescat": "250122",
+"codi_ine": "25012",
+"nombre": "Alcoletge",
+"nombre_indexado": "Alcoletge",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.647304,
+"lon": 0.694162
+},
+{
+"codi_idescat": "430056",
+"codi_ine": "43005",
+"nombre": "Alcover",
+"nombre_indexado": "Alcover",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.262911,
+"lon": 1.168858
+},
+{
+"codi_idescat": "439044",
+"codi_ine": "43904",
+"nombre": "l'Aldea",
+"nombre_indexado": "Aldea, l'",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.747268,
+"lon": 0.622371
+},
+{
+"codi_idescat": "430069",
+"codi_ine": "43006",
+"nombre": "Aldover",
+"nombre_indexado": "Aldover",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.8799,
+"lon": 0.500058
+},
+{
+"codi_idescat": "430075",
+"codi_ine": "43007",
+"nombre": "l'Aleixar",
+"nombre_indexado": "Aleixar, l'",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.201632,
+"lon": 1.046193
+},
+{
+"codi_idescat": "080039",
+"codi_ine": "08003",
+"nombre": "Alella",
+"nombre_indexado": "Alella",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.493732,
+"lon": 2.294957
+},
+{
+"codi_idescat": "430081",
+"codi_ine": "43008",
+"nombre": "Alfara de Carles",
+"nombre_indexado": "Alfara de Carles",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.873345,
+"lon": 0.400565
+},
+{
+"codi_idescat": "250138",
+"codi_ine": "25013",
+"nombre": "Alfarràs",
+"nombre_indexado": "Alfarràs",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.829516,
+"lon": 0.57045
+},
+{
+"codi_idescat": "250143",
+"codi_ine": "25014",
+"nombre": "Alfés",
+"nombre_indexado": "Alfés",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.521618,
+"lon": 0.621001
+},
+{
+"codi_idescat": "430094",
+"codi_ine": "43009",
+"nombre": "Alforja",
+"nombre_indexado": "Alforja",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.210359,
+"lon": 0.975413
+},
+{
+"codi_idescat": "250156",
+"codi_ine": "25015",
+"nombre": "Algerri",
+"nombre_indexado": "Algerri",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.816083,
+"lon": 0.638538
+},
+{
+"codi_idescat": "250169",
+"codi_ine": "25016",
+"nombre": "Alguaire",
+"nombre_indexado": "Alguaire",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.736354,
+"lon": 0.58383
+},
+{
+"codi_idescat": "250175",
+"codi_ine": "25017",
+"nombre": "Alins",
+"nombre_indexado": "Alins",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.548795,
+"lon": 1.317473
+},
+{
+"codi_idescat": "430108",
+"codi_ine": "43010",
+"nombre": "Alió",
+"nombre_indexado": "Alió",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.294664,
+"lon": 1.306341
+},
+{
+"codi_idescat": "250194",
+"codi_ine": "25019",
+"nombre": "Almacelles",
+"nombre_indexado": "Almacelles",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.731744,
+"lon": 0.437095
+},
+{
+"codi_idescat": "250208",
+"codi_ine": "25020",
+"nombre": "Almatret",
+"nombre_indexado": "Almatret",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.305329,
+"lon": 0.424136
+},
+{
+"codi_idescat": "250215",
+"codi_ine": "25021",
+"nombre": "Almenar",
+"nombre_indexado": "Almenar",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.797844,
+"lon": 0.567895
+},
+{
+"codi_idescat": "430115",
+"codi_ine": "43011",
+"nombre": "Almoster",
+"nombre_indexado": "Almoster",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.197744,
+"lon": 1.113598
+},
+{
+"codi_idescat": "250220",
+"codi_ine": "25022",
+"nombre": "Alòs de Balaguer",
+"nombre_indexado": "Alòs de Balaguer",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.912258,
+"lon": 0.961095
+},
+{
+"codi_idescat": "170062",
+"codi_ine": "17006",
+"nombre": "Alp",
+"nombre_indexado": "Alp",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.372563,
+"lon": 1.885389
+},
+{
+"codi_idescat": "080044",
+"codi_ine": "08004",
+"nombre": "Alpens",
+"nombre_indexado": "Alpens",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.119321,
+"lon": 2.101273
+},
+{
+"codi_idescat": "250236",
+"codi_ine": "25023",
+"nombre": "Alpicat",
+"nombre_indexado": "Alpicat",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.666634,
+"lon": 0.555198
+},
+{
+"codi_idescat": "250241",
+"codi_ine": "25024",
+"nombre": "Alt Àneu",
+"nombre_indexado": "Alt Àneu",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.633162,
+"lon": 1.109955
+},
+{
+"codi_idescat": "430120",
+"codi_ine": "43012",
+"nombre": "Altafulla",
+"nombre_indexado": "Altafulla",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.14275,
+"lon": 1.37605
+},
+{
+"codi_idescat": "170078",
+"codi_ine": "17007",
+"nombre": "Amer",
+"nombre_indexado": "Amer",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 42.009245,
+"lon": 2.603019
+},
+{
+"codi_idescat": "430136",
+"codi_ine": "43013",
+"nombre": "l'Ametlla de Mar",
+"nombre_indexado": "Ametlla de Mar, l'",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.883958,
+"lon": 0.803166
+},
+{
+"codi_idescat": "080057",
+"codi_ine": "08005",
+"nombre": "l'Ametlla del Vallès",
+"nombre_indexado": "Ametlla del Vallès, l'",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.673301,
+"lon": 2.259256
+},
+{
+"codi_idescat": "439060",
+"codi_ine": "43906",
+"nombre": "l'Ampolla",
+"nombre_indexado": "Ampolla, l'",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.812251,
+"lon": 0.710141
+},
+{
+"codi_idescat": "430141",
+"codi_ine": "43014",
+"nombre": "Amposta",
+"nombre_indexado": "Amposta",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.713302,
+"lon": 0.581082
+},
+{
+"codi_idescat": "170084",
+"codi_ine": "17008",
+"nombre": "Anglès",
+"nombre_indexado": "Anglès",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.957446,
+"lon": 2.640059
+},
+{
+"codi_idescat": "250273",
+"codi_ine": "25027",
+"nombre": "Anglesola",
+"nombre_indexado": "Anglesola",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.658868,
+"lon": 1.081379
+},
+{
+"codi_idescat": "250292",
+"codi_ine": "25029",
+"nombre": "Arbeca",
+"nombre_indexado": "Arbeca",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.541652,
+"lon": 0.924154
+},
+{
+"codi_idescat": "430167",
+"codi_ine": "43016",
+"nombre": "l'Arboç",
+"nombre_indexado": "Arboç, l'",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.267638,
+"lon": 1.603522
+},
+{
+"codi_idescat": "430154",
+"codi_ine": "43015",
+"nombre": "Arbolí",
+"nombre_indexado": "Arbolí",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.242347,
+"lon": 0.948725
+},
+{
+"codi_idescat": "170097",
+"codi_ine": "17009",
+"nombre": "Arbúcies",
+"nombre_indexado": "Arbúcies",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.816081,
+"lon": 2.514168
+},
+{
+"codi_idescat": "080060",
+"codi_ine": "08006",
+"nombre": "Arenys de Mar",
+"nombre_indexado": "Arenys de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.579385,
+"lon": 2.551498
+},
+{
+"codi_idescat": "080076",
+"codi_ine": "08007",
+"nombre": "Arenys de Munt",
+"nombre_indexado": "Arenys de Munt",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.608993,
+"lon": 2.540381
+},
+{
+"codi_idescat": "170101",
+"codi_ine": "17010",
+"nombre": "Argelaguer",
+"nombre_indexado": "Argelaguer",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.213178,
+"lon": 2.641584
+},
+{
+"codi_idescat": "080082",
+"codi_ine": "08008",
+"nombre": "Argençola",
+"nombre_indexado": "Argençola",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.597833,
+"lon": 1.443555
+},
+{
+"codi_idescat": "430173",
+"codi_ine": "43017",
+"nombre": "l'Argentera",
+"nombre_indexado": "Argentera, l'",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.137501,
+"lon": 0.909283
+},
+{
+"codi_idescat": "080095",
+"codi_ine": "08009",
+"nombre": "Argentona",
+"nombre_indexado": "Argentona",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.554727,
+"lon": 2.400664
+},
+{
+"codi_idescat": "170118",
+"codi_ine": "17011",
+"nombre": "l'Armentera",
+"nombre_indexado": "Armentera, l'",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.172101,
+"lon": 3.074524
+},
+{
+"codi_idescat": "430189",
+"codi_ine": "43018",
+"nombre": "Arnes",
+"nombre_indexado": "Arnes",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 40.910005,
+"lon": 0.260883
+},
+{
+"codi_idescat": "250313",
+"codi_ine": "25031",
+"nombre": "Arres",
+"nombre_indexado": "Arres",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.754901,
+"lon": 0.711383
+},
+{
+"codi_idescat": "250328",
+"codi_ine": "25032",
+"nombre": "Arsèguel",
+"nombre_indexado": "Arsèguel",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.350194,
+"lon": 1.58263
+},
+{
+"codi_idescat": "080109",
+"codi_ine": "08010",
+"nombre": "Artés",
+"nombre_indexado": "Artés",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.798194,
+"lon": 1.953516
+},
+{
+"codi_idescat": "250334",
+"codi_ine": "25033",
+"nombre": "Artesa de Lleida",
+"nombre_indexado": "Artesa de Lleida",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.551791,
+"lon": 0.703671
+},
+{
+"codi_idescat": "250349",
+"codi_ine": "25034",
+"nombre": "Artesa de Segre",
+"nombre_indexado": "Artesa de Segre",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.895692,
+"lon": 1.045329
+},
+{
+"codi_idescat": "430192",
+"codi_ine": "43019",
+"nombre": "Ascó",
+"nombre_indexado": "Ascó",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.180631,
+"lon": 0.567443
+},
+{
+"codi_idescat": "250365",
+"codi_ine": "25036",
+"nombre": "Aspa",
+"nombre_indexado": "Aspa",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.495592,
+"lon": 0.672325
+},
+{
+"codi_idescat": "250371",
+"codi_ine": "25037",
+"nombre": "les Avellanes i Santa Linya",
+"nombre_indexado": "Avellanes i Santa Linya, les",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.907897,
+"lon": 0.764
+},
+{
+"codi_idescat": "080116",
+"codi_ine": "08011",
+"nombre": "Avià",
+"nombre_indexado": "Avià",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.077717,
+"lon": 1.825612
+},
+{
+"codi_idescat": "080121",
+"codi_ine": "08012",
+"nombre": "Avinyó",
+"nombre_indexado": "Avinyó",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.863753,
+"lon": 1.971318
+},
+{
+"codi_idescat": "170123",
+"codi_ine": "17012",
+"nombre": "Avinyonet de Puigventós",
+"nombre_indexado": "Avinyonet de Puigventós",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.249535,
+"lon": 2.914702
+},
+{
+"codi_idescat": "080137",
+"codi_ine": "08013",
+"nombre": "Avinyonet del Penedès",
+"nombre_indexado": "Avinyonet del Penedès",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.361031,
+"lon": 1.777332
+},
+{
+"codi_idescat": "080155",
+"codi_ine": "08015",
+"nombre": "Badalona",
+"nombre_indexado": "Badalona",
+"comarca": "Barcelonès",
+"provincia": "Barcelona",
+"lat": 41.452263,
+"lon": 2.245877
+},
+{
+"codi_idescat": "089045",
+"codi_ine": "08904",
+"nombre": "Badia del Vallès",
+"nombre_indexado": "Badia del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.509071,
+"lon": 2.113347
+},
+{
+"codi_idescat": "080168",
+"codi_ine": "08016",
+"nombre": "Bagà",
+"nombre_indexado": "Bagà",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.252816,
+"lon": 1.861926
+},
+{
+"codi_idescat": "250390",
+"codi_ine": "25039",
+"nombre": "Baix Pallars",
+"nombre_indexado": "Baix Pallars",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.323393,
+"lon": 1.064277
+},
+{
+"codi_idescat": "250404",
+"codi_ine": "25040",
+"nombre": "Balaguer",
+"nombre_indexado": "Balaguer",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.789738,
+"lon": 0.805297
+},
+{
+"codi_idescat": "080174",
+"codi_ine": "08017",
+"nombre": "Balenyà",
+"nombre_indexado": "Balenyà",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.81369,
+"lon": 2.235819
+},
+{
+"codi_idescat": "080180",
+"codi_ine": "08018",
+"nombre": "Balsareny",
+"nombre_indexado": "Balsareny",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.863115,
+"lon": 1.876766
+},
+{
+"codi_idescat": "430206",
+"codi_ine": "43020",
+"nombre": "Banyeres del Penedès",
+"nombre_indexado": "Banyeres del Penedès",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.279507,
+"lon": 1.580949
+},
+{
+"codi_idescat": "170157",
+"codi_ine": "17015",
+"nombre": "Banyoles",
+"nombre_indexado": "Banyoles",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.118106,
+"lon": 2.765371
+},
+{
+"codi_idescat": "250411",
+"codi_ine": "25041",
+"nombre": "Barbens",
+"nombre_indexado": "Barbens",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.679015,
+"lon": 1.018357
+},
+{
+"codi_idescat": "430213",
+"codi_ine": "43021",
+"nombre": "Barberà de la Conca",
+"nombre_indexado": "Barberà de la Conca",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.410916,
+"lon": 1.228324
+},
+{
+"codi_idescat": "082520",
+"codi_ine": "08252",
+"nombre": "Barberà del Vallès",
+"nombre_indexado": "Barberà del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.516083,
+"lon": 2.124596
+},
+{
+"codi_idescat": "080193",
+"codi_ine": "08019",
+"nombre": "Barcelona",
+"nombre_indexado": "Barcelona",
+"comarca": "Barcelonès",
+"provincia": "Barcelona",
+"lat": 41.382721,
+"lon": 2.177033
+},
+{
+"codi_idescat": "250426",
+"codi_ine": "25042",
+"nombre": "la Baronia de Rialb",
+"nombre_indexado": "Baronia de Rialb, la",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.932385,
+"lon": 1.196218
+},
+{
+"codi_idescat": "170160",
+"codi_ine": "17016",
+"nombre": "Bàscara",
+"nombre_indexado": "Bàscara",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.159736,
+"lon": 2.910445
+},
+{
+"codi_idescat": "250447",
+"codi_ine": "25044",
+"nombre": "Bassella",
+"nombre_indexado": "Bassella",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.006042,
+"lon": 1.295229
+},
+{
+"codi_idescat": "430228",
+"codi_ine": "43022",
+"nombre": "Batea",
+"nombre_indexado": "Batea",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.094462,
+"lon": 0.311414
+},
+{
+"codi_idescat": "250450",
+"codi_ine": "25045",
+"nombre": "Bausen",
+"nombre_indexado": "Bausen",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.83467,
+"lon": 0.716881
+},
+{
+"codi_idescat": "080207",
+"codi_ine": "08020",
+"nombre": "Begues",
+"nombre_indexado": "Begues",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.332673,
+"lon": 1.921745
+},
+{
+"codi_idescat": "170139",
+"codi_ine": "17013",
+"nombre": "Begur",
+"nombre_indexado": "Begur",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.954338,
+"lon": 3.207073
+},
+{
+"codi_idescat": "250463",
+"codi_ine": "25046",
+"nombre": "Belianes",
+"nombre_indexado": "Belianes",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.561728,
+"lon": 1.017511
+},
+{
+"codi_idescat": "250485",
+"codi_ine": "25048",
+"nombre": "Bell-lloc d'Urgell",
+"nombre_indexado": "Bell-lloc d'Urgell",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.629639,
+"lon": 0.779432
+},
+{
+"codi_idescat": "251706",
+"codi_ine": "25170",
+"nombre": "Bellaguarda",
+"nombre_indexado": "Bellaguarda",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.337646,
+"lon": 0.735958
+},
+{
+"codi_idescat": "170182",
+"codi_ine": "17018",
+"nombre": "Bellcaire d'Empordà",
+"nombre_indexado": "Bellcaire d'Empordà",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.08076,
+"lon": 3.094271
+},
+{
+"codi_idescat": "250479",
+"codi_ine": "25047",
+"nombre": "Bellcaire d'Urgell",
+"nombre_indexado": "Bellcaire d'Urgell",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.759371,
+"lon": 0.906225
+},
+{
+"codi_idescat": "250498",
+"codi_ine": "25049",
+"nombre": "Bellmunt d'Urgell",
+"nombre_indexado": "Bellmunt d'Urgell",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.774327,
+"lon": 0.952097
+},
+{
+"codi_idescat": "430234",
+"codi_ine": "43023",
+"nombre": "Bellmunt del Priorat",
+"nombre_indexado": "Bellmunt del Priorat",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.165253,
+"lon": 0.766749
+},
+{
+"codi_idescat": "080214",
+"codi_ine": "08021",
+"nombre": "Bellprat",
+"nombre_indexado": "Bellprat",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.517152,
+"lon": 1.433983
+},
+{
+"codi_idescat": "250501",
+"codi_ine": "25050",
+"nombre": "Bellpuig",
+"nombre_indexado": "Bellpuig",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.62598,
+"lon": 1.011154
+},
+{
+"codi_idescat": "430249",
+"codi_ine": "43024",
+"nombre": "Bellvei",
+"nombre_indexado": "Bellvei",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.241297,
+"lon": 1.576592
+},
+{
+"codi_idescat": "250518",
+"codi_ine": "25051",
+"nombre": "Bellver de Cerdanya",
+"nombre_indexado": "Bellver de Cerdanya",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.370654,
+"lon": 1.774353
+},
+{
+"codi_idescat": "250523",
+"codi_ine": "25052",
+"nombre": "Bellvís",
+"nombre_indexado": "Bellvís",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.671828,
+"lon": 0.817478
+},
+{
+"codi_idescat": "250539",
+"codi_ine": "25053",
+"nombre": "Benavent de Segrià",
+"nombre_indexado": "Benavent de Segrià",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.695926,
+"lon": 0.633032
+},
+{
+"codi_idescat": "430252",
+"codi_ine": "43025",
+"nombre": "Benifallet",
+"nombre_indexado": "Benifallet",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.973903,
+"lon": 0.517808
+},
+{
+"codi_idescat": "430265",
+"codi_ine": "43026",
+"nombre": "Benissanet",
+"nombre_indexado": "Benissanet",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.056706,
+"lon": 0.634595
+},
+{
+"codi_idescat": "080229",
+"codi_ine": "08022",
+"nombre": "Berga",
+"nombre_indexado": "Berga",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.104365,
+"lon": 1.846218
+},
+{
+"codi_idescat": "170195",
+"codi_ine": "17019",
+"nombre": "Besalú",
+"nombre_indexado": "Besalú",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.198892,
+"lon": 2.699512
+},
+{
+"codi_idescat": "170209",
+"codi_ine": "17020",
+"nombre": "Bescanó",
+"nombre_indexado": "Bescanó",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.9656,
+"lon": 2.742169
+},
+{
+"codi_idescat": "170216",
+"codi_ine": "17021",
+"nombre": "Beuda",
+"nombre_indexado": "Beuda",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.237053,
+"lon": 2.709516
+},
+{
+"codi_idescat": "080235",
+"codi_ine": "08023",
+"nombre": "Bigues i Riells del Fai",
+"nombre_indexado": "Bigues i Riells del Fai",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.677289,
+"lon": 2.221916
+},
+{
+"codi_idescat": "250557",
+"codi_ine": "25055",
+"nombre": "Biosca",
+"nombre_indexado": "Biosca",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.842278,
+"lon": 1.358749
+},
+{
+"codi_idescat": "170221",
+"codi_ine": "17022",
+"nombre": "la Bisbal d'Empordà",
+"nombre_indexado": "Bisbal d'Empordà, la",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.959697,
+"lon": 3.03855
+},
+{
+"codi_idescat": "430271",
+"codi_ine": "43027",
+"nombre": "la Bisbal de Falset",
+"nombre_indexado": "Bisbal de Falset, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.28027,
+"lon": 0.723362
+},
+{
+"codi_idescat": "430287",
+"codi_ine": "43028",
+"nombre": "la Bisbal del Penedès",
+"nombre_indexado": "Bisbal del Penedès, la",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.280897,
+"lon": 1.487856
+},
+{
+"codi_idescat": "172348",
+"codi_ine": "17234",
+"nombre": "Biure",
+"nombre_indexado": "Biure",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.337658,
+"lon": 2.894999
+},
+{
+"codi_idescat": "430290",
+"codi_ine": "43029",
+"nombre": "Blancafort",
+"nombre_indexado": "Blancafort",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.437858,
+"lon": 1.159257
+},
+{
+"codi_idescat": "170237",
+"codi_ine": "17023",
+"nombre": "Blanes",
+"nombre_indexado": "Blanes",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.675766,
+"lon": 2.792407
+},
+{
+"codi_idescat": "170293",
+"codi_ine": "17029",
+"nombre": "Boadella i les Escaules",
+"nombre_indexado": "Boadella i les Escaules",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.329914,
+"lon": 2.856271
+},
+{
+"codi_idescat": "170242",
+"codi_ine": "17024",
+"nombre": "Bolvir",
+"nombre_indexado": "Bolvir",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.41782,
+"lon": 1.879891
+},
+{
+"codi_idescat": "430304",
+"codi_ine": "43030",
+"nombre": "Bonastre",
+"nombre_indexado": "Bonastre",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.22081,
+"lon": 1.439896
+},
+{
+"codi_idescat": "250576",
+"codi_ine": "25057",
+"nombre": "Es Bòrdes",
+"nombre_indexado": "Bòrdes, Es",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.738019,
+"lon": 0.719253
+},
+{
+"codi_idescat": "170255",
+"codi_ine": "17025",
+"nombre": "Bordils",
+"nombre_indexado": "Bordils",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.040898,
+"lon": 2.913191
+},
+{
+"codi_idescat": "250582",
+"codi_ine": "25058",
+"nombre": "les Borges Blanques",
+"nombre_indexado": "Borges Blanques, les",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.521251,
+"lon": 0.867717
+},
+{
+"codi_idescat": "430311",
+"codi_ine": "43031",
+"nombre": "les Borges del Camp",
+"nombre_indexado": "Borges del Camp, les",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.172018,
+"lon": 1.019367
+},
+{
+"codi_idescat": "170268",
+"codi_ine": "17026",
+"nombre": "Borrassà",
+"nombre_indexado": "Borrassà",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.222795,
+"lon": 2.926309
+},
+{
+"codi_idescat": "080240",
+"codi_ine": "08024",
+"nombre": "Borredà",
+"nombre_indexado": "Borredà",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.135571,
+"lon": 1.99414
+},
+{
+"codi_idescat": "250595",
+"codi_ine": "25059",
+"nombre": "Bossòst",
+"nombre_indexado": "Bossòst",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.785594,
+"lon": 0.692016
+},
+{
+"codi_idescat": "430326",
+"codi_ine": "43032",
+"nombre": "Bot",
+"nombre_indexado": "Bot",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.009157,
+"lon": 0.384818
+},
+{
+"codi_idescat": "430332",
+"codi_ine": "43033",
+"nombre": "Botarell",
+"nombre_indexado": "Botarell",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.136052,
+"lon": 0.989015
+},
+{
+"codi_idescat": "250560",
+"codi_ine": "25056",
+"nombre": "Bovera",
+"nombre_indexado": "Bovera",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.326472,
+"lon": 0.638866
+},
+{
+"codi_idescat": "430347",
+"codi_ine": "43034",
+"nombre": "Bràfim",
+"nombre_indexado": "Bràfim",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.268749,
+"lon": 1.34129
+},
+{
+"codi_idescat": "170274",
+"codi_ine": "17027",
+"nombre": "Breda",
+"nombre_indexado": "Breda",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.748539,
+"lon": 2.556952
+},
+{
+"codi_idescat": "080253",
+"codi_ine": "08025",
+"nombre": "el Bruc",
+"nombre_indexado": "Bruc, el",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.57762,
+"lon": 1.784023
+},
+{
+"codi_idescat": "080266",
+"codi_ine": "08026",
+"nombre": "el Brull",
+"nombre_indexado": "Brull, el",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.816877,
+"lon": 2.305248
+},
+{
+"codi_idescat": "170280",
+"codi_ine": "17028",
+"nombre": "Brunyola i Sant Martí Sapresa",
+"nombre_indexado": "Brunyola i Sant Martí Sapresa",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.904551,
+"lon": 2.684297
+},
+{
+"codi_idescat": "430350",
+"codi_ine": "43035",
+"nombre": "Cabacés",
+"nombre_indexado": "Cabacés",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.247445,
+"lon": 0.733649
+},
+{
+"codi_idescat": "250609",
+"codi_ine": "25060",
+"nombre": "Cabanabona",
+"nombre_indexado": "Cabanabona",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.851634,
+"lon": 1.216449
+},
+{
+"codi_idescat": "170314",
+"codi_ine": "17031",
+"nombre": "Cabanelles",
+"nombre_indexado": "Cabanelles",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.230848,
+"lon": 2.819698
+},
+{
+"codi_idescat": "170307",
+"codi_ine": "17030",
+"nombre": "Cabanes",
+"nombre_indexado": "Cabanes",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.307,
+"lon": 2.978283
+},
+{
+"codi_idescat": "080272",
+"codi_ine": "08027",
+"nombre": "les Cabanyes",
+"nombre_indexado": "Cabanyes, les",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.37148,
+"lon": 1.689134
+},
+{
+"codi_idescat": "250616",
+"codi_ine": "25061",
+"nombre": "Cabó",
+"nombre_indexado": "Cabó",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.238892,
+"lon": 1.247172
+},
+{
+"codi_idescat": "430363",
+"codi_ine": "43036",
+"nombre": "Cabra del Camp",
+"nombre_indexado": "Cabra del Camp",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.395294,
+"lon": 1.276943
+},
+{
+"codi_idescat": "080288",
+"codi_ine": "08028",
+"nombre": "Cabrera d'Anoia",
+"nombre_indexado": "Cabrera d'Anoia",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.477803,
+"lon": 1.703906
+},
+{
+"codi_idescat": "080291",
+"codi_ine": "08029",
+"nombre": "Cabrera de Mar",
+"nombre_indexado": "Cabrera de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.525901,
+"lon": 2.393297
+},
+{
+"codi_idescat": "080305",
+"codi_ine": "08030",
+"nombre": "Cabrils",
+"nombre_indexado": "Cabrils",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.5256,
+"lon": 2.36845
+},
+{
+"codi_idescat": "170329",
+"codi_ine": "17032",
+"nombre": "Cadaqués",
+"nombre_indexado": "Cadaqués",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.288087,
+"lon": 3.27587
+},
+{
+"codi_idescat": "080312",
+"codi_ine": "08031",
+"nombre": "Calaf",
+"nombre_indexado": "Calaf",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.734019,
+"lon": 1.510944
+},
+{
+"codi_idescat": "430379",
+"codi_ine": "43037",
+"nombre": "Calafell",
+"nombre_indexado": "Calafell",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.201159,
+"lon": 1.568642
+},
+{
+"codi_idescat": "080348",
+"codi_ine": "08034",
+"nombre": "Calders",
+"nombre_indexado": "Calders",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.789382,
+"lon": 1.991878
+},
+{
+"codi_idescat": "080327",
+"codi_ine": "08032",
+"nombre": "Caldes d'Estrac",
+"nombre_indexado": "Caldes d'Estrac",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.572498,
+"lon": 2.527811
+},
+{
+"codi_idescat": "170335",
+"codi_ine": "17033",
+"nombre": "Caldes de Malavella",
+"nombre_indexado": "Caldes de Malavella",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.8389,
+"lon": 2.809537
+},
+{
+"codi_idescat": "080333",
+"codi_ine": "08033",
+"nombre": "Caldes de Montbui",
+"nombre_indexado": "Caldes de Montbui",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.634459,
+"lon": 2.16293
+},
+{
+"codi_idescat": "080351",
+"codi_ine": "08035",
+"nombre": "Calella",
+"nombre_indexado": "Calella",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.613379,
+"lon": 2.657224
+},
+{
+"codi_idescat": "080370",
+"codi_ine": "08037",
+"nombre": "Calldetenes",
+"nombre_indexado": "Calldetenes",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.92469,
+"lon": 2.28454
+},
+{
+"codi_idescat": "080386",
+"codi_ine": "08038",
+"nombre": "Callús",
+"nombre_indexado": "Callús",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.781278,
+"lon": 1.784135
+},
+{
+"codi_idescat": "080364",
+"codi_ine": "08036",
+"nombre": "Calonge de Segarra",
+"nombre_indexado": "Calonge de Segarra",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.764086,
+"lon": 1.481977
+},
+{
+"codi_idescat": "170340",
+"codi_ine": "17034",
+"nombre": "Calonge i Sant Antoni",
+"nombre_indexado": "Calonge i Sant Antoni",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.862665,
+"lon": 3.073652
+},
+{
+"codi_idescat": "250621",
+"codi_ine": "25062",
+"nombre": "Camarasa",
+"nombre_indexado": "Camarasa",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.875131,
+"lon": 0.877882
+},
+{
+"codi_idescat": "439039",
+"codi_ine": "43903",
+"nombre": "Camarles",
+"nombre_indexado": "Camarles",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.772141,
+"lon": 0.669673
+},
+{
+"codi_idescat": "430385",
+"codi_ine": "43038",
+"nombre": "Cambrils",
+"nombre_indexado": "Cambrils",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.074327,
+"lon": 1.051688
+},
+{
+"codi_idescat": "170353",
+"codi_ine": "17035",
+"nombre": "Camós",
+"nombre_indexado": "Camós",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.094171,
+"lon": 2.767199
+},
+{
+"codi_idescat": "170366",
+"codi_ine": "17036",
+"nombre": "Campdevànol",
+"nombre_indexado": "Campdevànol",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.224468,
+"lon": 2.167213
+},
+{
+"codi_idescat": "170372",
+"codi_ine": "17037",
+"nombre": "Campelles",
+"nombre_indexado": "Campelles",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.29423,
+"lon": 2.140128
+},
+{
+"codi_idescat": "080399",
+"codi_ine": "08039",
+"nombre": "Campins",
+"nombre_indexado": "Campins",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.724644,
+"lon": 2.463431
+},
+{
+"codi_idescat": "170388",
+"codi_ine": "17038",
+"nombre": "Campllong",
+"nombre_indexado": "Campllong",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.890756,
+"lon": 2.830076
+},
+{
+"codi_idescat": "170391",
+"codi_ine": "17039",
+"nombre": "Camprodon",
+"nombre_indexado": "Camprodon",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.311742,
+"lon": 2.365078
+},
+{
+"codi_idescat": "250637",
+"codi_ine": "25063",
+"nombre": "Canejan",
+"nombre_indexado": "Canejan",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.838178,
+"lon": 0.739804
+},
+{
+"codi_idescat": "170405",
+"codi_ine": "17040",
+"nombre": "Canet d'Adri",
+"nombre_indexado": "Canet d'Adri",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.033424,
+"lon": 2.737025
+},
+{
+"codi_idescat": "080403",
+"codi_ine": "08040",
+"nombre": "Canet de Mar",
+"nombre_indexado": "Canet de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.589325,
+"lon": 2.582697
+},
+{
+"codi_idescat": "439076",
+"codi_ine": "43907",
+"nombre": "la Canonja",
+"nombre_indexado": "Canonja, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.123414,
+"lon": 1.179099
+},
+{
+"codi_idescat": "080410",
+"codi_ine": "08041",
+"nombre": "Canovelles",
+"nombre_indexado": "Canovelles",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.621839,
+"lon": 2.277179
+},
+{
+"codi_idescat": "080425",
+"codi_ine": "08042",
+"nombre": "Cànoves i Samalús",
+"nombre_indexado": "Cànoves i Samalús",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.693773,
+"lon": 2.354483
+},
+{
+"codi_idescat": "170412",
+"codi_ine": "17041",
+"nombre": "Cantallops",
+"nombre_indexado": "Cantallops",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.422008,
+"lon": 2.925319
+},
+{
+"codi_idescat": "080431",
+"codi_ine": "08043",
+"nombre": "Canyelles",
+"nombre_indexado": "Canyelles",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.286159,
+"lon": 1.722171
+},
+{
+"codi_idescat": "430398",
+"codi_ine": "43039",
+"nombre": "Capafonts",
+"nombre_indexado": "Capafonts",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.294972,
+"lon": 1.027527
+},
+{
+"codi_idescat": "430402",
+"codi_ine": "43040",
+"nombre": "Capçanes",
+"nombre_indexado": "Capçanes",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.09986,
+"lon": 0.781537
+},
+{
+"codi_idescat": "080446",
+"codi_ine": "08044",
+"nombre": "Capellades",
+"nombre_indexado": "Capellades",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.531162,
+"lon": 1.686052
+},
+{
+"codi_idescat": "170427",
+"codi_ine": "17042",
+"nombre": "Capmany",
+"nombre_indexado": "Capmany",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.372493,
+"lon": 2.921023
+},
+{
+"codi_idescat": "080459",
+"codi_ine": "08045",
+"nombre": "Capolat",
+"nombre_indexado": "Capolat",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.077972,
+"lon": 1.753092
+},
+{
+"codi_idescat": "080462",
+"codi_ine": "08046",
+"nombre": "Cardedeu",
+"nombre_indexado": "Cardedeu",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.638528,
+"lon": 2.355953
+},
+{
+"codi_idescat": "080478",
+"codi_ine": "08047",
+"nombre": "Cardona",
+"nombre_indexado": "Cardona",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.913297,
+"lon": 1.681131
+},
+{
+"codi_idescat": "080484",
+"codi_ine": "08048",
+"nombre": "Carme",
+"nombre_indexado": "Carme",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.532178,
+"lon": 1.620115
+},
+{
+"codi_idescat": "430419",
+"codi_ine": "43041",
+"nombre": "Caseres",
+"nombre_indexado": "Caseres",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.038539,
+"lon": 0.250766
+},
+{
+"codi_idescat": "170448",
+"codi_ine": "17044",
+"nombre": "Cassà de la Selva",
+"nombre_indexado": "Cassà de la Selva",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.887382,
+"lon": 2.874239
+},
+{
+"codi_idescat": "080497",
+"codi_ine": "08049",
+"nombre": "Casserres",
+"nombre_indexado": "Casserres",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.013712,
+"lon": 1.841712
+},
+{
+"codi_idescat": "170486",
+"codi_ine": "17048",
+"nombre": "Castell d'Aro, Platja d'Aro i s'Agaró",
+"nombre_indexado": "Castell d'Aro, Platja d'Aro i s'Agaró",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.817468,
+"lon": 3.068418
+},
+{
+"codi_idescat": "080575",
+"codi_ine": "08057",
+"nombre": "Castell de l'Areny",
+"nombre_indexado": "Castell de l'Areny",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.173187,
+"lon": 1.945379
+},
+{
+"codi_idescat": "259046",
+"codi_ine": "25904",
+"nombre": "Castell de Mur",
+"nombre_indexado": "Castell de Mur",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.091888,
+"lon": 0.877257
+},
+{
+"codi_idescat": "250642",
+"codi_ine": "25064",
+"nombre": "Castellar de la Ribera",
+"nombre_indexado": "Castellar de la Ribera",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.022693,
+"lon": 1.415999
+},
+{
+"codi_idescat": "080522",
+"codi_ine": "08052",
+"nombre": "Castellar de n'Hug",
+"nombre_indexado": "Castellar de n'Hug",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.282879,
+"lon": 2.017189
+},
+{
+"codi_idescat": "080500",
+"codi_ine": "08050",
+"nombre": "Castellar del Riu",
+"nombre_indexado": "Castellar del Riu",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.117081,
+"lon": 1.804794
+},
+{
+"codi_idescat": "080517",
+"codi_ine": "08051",
+"nombre": "Castellar del Vallès",
+"nombre_indexado": "Castellar del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.617268,
+"lon": 2.08723
+},
+{
+"codi_idescat": "080538",
+"codi_ine": "08053",
+"nombre": "Castellbell i el Vilar",
+"nombre_indexado": "Castellbell i el Vilar",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.629992,
+"lon": 1.863881
+},
+{
+"codi_idescat": "080543",
+"codi_ine": "08054",
+"nombre": "Castellbisbal",
+"nombre_indexado": "Castellbisbal",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.474905,
+"lon": 1.980556
+},
+{
+"codi_idescat": "080556",
+"codi_ine": "08055",
+"nombre": "Castellcir",
+"nombre_indexado": "Castellcir",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.760439,
+"lon": 2.149716
+},
+{
+"codi_idescat": "250674",
+"codi_ine": "25067",
+"nombre": "Castelldans",
+"nombre_indexado": "Castelldans",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.497744,
+"lon": 0.765324
+},
+{
+"codi_idescat": "080569",
+"codi_ine": "08056",
+"nombre": "Castelldefels",
+"nombre_indexado": "Castelldefels",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.280472,
+"lon": 1.97701
+},
+{
+"codi_idescat": "080581",
+"codi_ine": "08058",
+"nombre": "Castellet i la Gornal",
+"nombre_indexado": "Castellet i la Gornal",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.254293,
+"lon": 1.590921
+},
+{
+"codi_idescat": "170464",
+"codi_ine": "17046",
+"nombre": "Castellfollit de la Roca",
+"nombre_indexado": "Castellfollit de la Roca",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.219268,
+"lon": 2.550076
+},
+{
+"codi_idescat": "080608",
+"codi_ine": "08060",
+"nombre": "Castellfollit de Riubregós",
+"nombre_indexado": "Castellfollit de Riubregós",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.776174,
+"lon": 1.438228
+},
+{
+"codi_idescat": "080594",
+"codi_ine": "08059",
+"nombre": "Castellfollit del Boix",
+"nombre_indexado": "Castellfollit del Boix",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.666758,
+"lon": 1.683675
+},
+{
+"codi_idescat": "080615",
+"codi_ine": "08061",
+"nombre": "Castellgalí",
+"nombre_indexado": "Castellgalí",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.676422,
+"lon": 1.83972
+},
+{
+"codi_idescat": "080620",
+"codi_ine": "08062",
+"nombre": "Castellnou de Bages",
+"nombre_indexado": "Castellnou de Bages",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.834282,
+"lon": 1.837371
+},
+{
+"codi_idescat": "250680",
+"codi_ine": "25068",
+"nombre": "Castellnou de Seana",
+"nombre_indexado": "Castellnou de Seana",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.648318,
+"lon": 0.970907
+},
+{
+"codi_idescat": "170470",
+"codi_ine": "17047",
+"nombre": "Castelló d'Empúries",
+"nombre_indexado": "Castelló d'Empúries",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.258324,
+"lon": 3.074434
+},
+{
+"codi_idescat": "250693",
+"codi_ine": "25069",
+"nombre": "Castelló de Farfanya",
+"nombre_indexado": "Castelló de Farfanya",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.82037,
+"lon": 0.72755
+},
+{
+"codi_idescat": "080636",
+"codi_ine": "08063",
+"nombre": "Castellolí",
+"nombre_indexado": "Castellolí",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.598356,
+"lon": 1.700684
+},
+{
+"codi_idescat": "250707",
+"codi_ine": "25070",
+"nombre": "Castellserà",
+"nombre_indexado": "Castellserà",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.7469,
+"lon": 0.986959
+},
+{
+"codi_idescat": "080641",
+"codi_ine": "08064",
+"nombre": "Castellterçol",
+"nombre_indexado": "Castellterçol",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.751483,
+"lon": 2.120535
+},
+{
+"codi_idescat": "430424",
+"codi_ine": "43042",
+"nombre": "Castellvell del Camp",
+"nombre_indexado": "Castellvell del Camp",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.181177,
+"lon": 1.096269
+},
+{
+"codi_idescat": "080654",
+"codi_ine": "08065",
+"nombre": "Castellví de la Marca",
+"nombre_indexado": "Castellví de la Marca",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.326792,
+"lon": 1.619222
+},
+{
+"codi_idescat": "080667",
+"codi_ine": "08066",
+"nombre": "Castellví de Rosanes",
+"nombre_indexado": "Castellví de Rosanes",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.448785,
+"lon": 1.900291
+},
+{
+"codi_idescat": "430430",
+"codi_ine": "43043",
+"nombre": "el Catllar",
+"nombre_indexado": "Catllar, el",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.175381,
+"lon": 1.326251
+},
+{
+"codi_idescat": "250714",
+"codi_ine": "25071",
+"nombre": "Cava",
+"nombre_indexado": "Cava",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.325362,
+"lon": 1.584346
+},
+{
+"codi_idescat": "171899",
+"codi_ine": "17189",
+"nombre": "la Cellera de Ter",
+"nombre_indexado": "Cellera de Ter, la",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.968304,
+"lon": 2.620737
+},
+{
+"codi_idescat": "170499",
+"codi_ine": "17049",
+"nombre": "Celrà",
+"nombre_indexado": "Celrà",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.024691,
+"lon": 2.878947
+},
+{
+"codi_idescat": "080673",
+"codi_ine": "08067",
+"nombre": "Centelles",
+"nombre_indexado": "Centelles",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.797509,
+"lon": 2.219071
+},
+{
+"codi_idescat": "082687",
+"codi_ine": "08268",
+"nombre": "Cercs",
+"nombre_indexado": "Cercs",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.145985,
+"lon": 1.860749
+},
+{
+"codi_idescat": "082665",
+"codi_ine": "08266",
+"nombre": "Cerdanyola del Vallès",
+"nombre_indexado": "Cerdanyola del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.491307,
+"lon": 2.140572
+},
+{
+"codi_idescat": "080689",
+"codi_ine": "08068",
+"nombre": "Cervelló",
+"nombre_indexado": "Cervelló",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.396107,
+"lon": 1.959104
+},
+{
+"codi_idescat": "250729",
+"codi_ine": "25072",
+"nombre": "Cervera",
+"nombre_indexado": "Cervera",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.665742,
+"lon": 1.27102
+},
+{
+"codi_idescat": "250735",
+"codi_ine": "25073",
+"nombre": "Cervià de les Garrigues",
+"nombre_indexado": "Cervià de les Garrigues",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.424953,
+"lon": 0.858969
+},
+{
+"codi_idescat": "170502",
+"codi_ine": "17050",
+"nombre": "Cervià de Ter",
+"nombre_indexado": "Cervià de Ter",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.067712,
+"lon": 2.90965
+},
+{
+"codi_idescat": "170519",
+"codi_ine": "17051",
+"nombre": "Cistella",
+"nombre_indexado": "Cistella",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.268681,
+"lon": 2.847275
+},
+{
+"codi_idescat": "250740",
+"codi_ine": "25074",
+"nombre": "Ciutadilla",
+"nombre_indexado": "Ciutadilla",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.561636,
+"lon": 1.139285
+},
+{
+"codi_idescat": "250753",
+"codi_ine": "25075",
+"nombre": "Clariana de Cardener",
+"nombre_indexado": "Clariana de Cardener",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.933846,
+"lon": 1.625028
+},
+{
+"codi_idescat": "250766",
+"codi_ine": "25076",
+"nombre": "el Cogul",
+"nombre_indexado": "Cogul, el",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.46702,
+"lon": 0.689455
+},
+{
+"codi_idescat": "170545",
+"codi_ine": "17054",
+"nombre": "Colera",
+"nombre_indexado": "Colera",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.403849,
+"lon": 3.150766
+},
+{
+"codi_idescat": "250772",
+"codi_ine": "25077",
+"nombre": "Coll de Nargó",
+"nombre_indexado": "Coll de Nargó",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.17471,
+"lon": 1.31577
+},
+{
+"codi_idescat": "080692",
+"codi_ine": "08069",
+"nombre": "Collbató",
+"nombre_indexado": "Collbató",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.570287,
+"lon": 1.828168
+},
+{
+"codi_idescat": "430458",
+"codi_ine": "43045",
+"nombre": "Colldejou",
+"nombre_indexado": "Colldejou",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.099504,
+"lon": 0.887521
+},
+{
+"codi_idescat": "080706",
+"codi_ine": "08070",
+"nombre": "Collsuspina",
+"nombre_indexado": "Collsuspina",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.825605,
+"lon": 2.175213
+},
+{
+"codi_idescat": "170558",
+"codi_ine": "17055",
+"nombre": "Colomers",
+"nombre_indexado": "Colomers",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.084172,
+"lon": 2.987595
+},
+{
+"codi_idescat": "251636",
+"codi_ine": "25163",
+"nombre": "la Coma i la Pedra",
+"nombre_indexado": "Coma i la Pedra, la",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.176048,
+"lon": 1.589749
+},
+{
+"codi_idescat": "251615",
+"codi_ine": "25161",
+"nombre": "Conca de Dalt",
+"nombre_indexado": "Conca de Dalt",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.244759,
+"lon": 0.971517
+},
+{
+"codi_idescat": "430461",
+"codi_ine": "43046",
+"nombre": "Conesa",
+"nombre_indexado": "Conesa",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.518583,
+"lon": 1.291207
+},
+{
+"codi_idescat": "430477",
+"codi_ine": "43047",
+"nombre": "Constantí",
+"nombre_indexado": "Constantí",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.153854,
+"lon": 1.212592
+},
+{
+"codi_idescat": "080713",
+"codi_ine": "08071",
+"nombre": "Copons",
+"nombre_indexado": "Copons",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.637111,
+"lon": 1.518708
+},
+{
+"codi_idescat": "430483",
+"codi_ine": "43048",
+"nombre": "Corbera d'Ebre",
+"nombre_indexado": "Corbera d'Ebre",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.07766,
+"lon": 0.477948
+},
+{
+"codi_idescat": "080728",
+"codi_ine": "08072",
+"nombre": "Corbera de Llobregat",
+"nombre_indexado": "Corbera de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.417799,
+"lon": 1.923042
+},
+{
+"codi_idescat": "250788",
+"codi_ine": "25078",
+"nombre": "Corbins",
+"nombre_indexado": "Corbins",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.690622,
+"lon": 0.69299
+},
+{
+"codi_idescat": "170577",
+"codi_ine": "17057",
+"nombre": "Corçà",
+"nombre_indexado": "Corçà",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.989412,
+"lon": 3.017835
+},
+{
+"codi_idescat": "080734",
+"codi_ine": "08073",
+"nombre": "Cornellà de Llobregat",
+"nombre_indexado": "Cornellà de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.355747,
+"lon": 2.070535
+},
+{
+"codi_idescat": "170561",
+"codi_ine": "17056",
+"nombre": "Cornellà del Terri",
+"nombre_indexado": "Cornellà del Terri",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.090026,
+"lon": 2.816021
+},
+{
+"codi_idescat": "430496",
+"codi_ine": "43049",
+"nombre": "Cornudella de Montsant",
+"nombre_indexado": "Cornudella de Montsant",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.265646,
+"lon": 0.905807
+},
+{
+"codi_idescat": "430509",
+"codi_ine": "43050",
+"nombre": "Creixell",
+"nombre_indexado": "Creixell",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.167743,
+"lon": 1.440693
+},
+{
+"codi_idescat": "170583",
+"codi_ine": "17058",
+"nombre": "Crespià",
+"nombre_indexado": "Crespià",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.187122,
+"lon": 2.79848
+},
+{
+"codi_idescat": "179011",
+"codi_ine": "17901",
+"nombre": "Cruïlles, Monells i Sant Sadurní de l'Heura",
+"nombre_indexado": "Cruïlles, Monells i Sant Sadurní de l'Heura",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.956528,
+"lon": 2.990801
+},
+{
+"codi_idescat": "080749",
+"codi_ine": "08074",
+"nombre": "Cubelles",
+"nombre_indexado": "Cubelles",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.208313,
+"lon": 1.672373
+},
+{
+"codi_idescat": "250791",
+"codi_ine": "25079",
+"nombre": "Cubells",
+"nombre_indexado": "Cubells",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.851591,
+"lon": 0.958899
+},
+{
+"codi_idescat": "430516",
+"codi_ine": "43051",
+"nombre": "Cunit",
+"nombre_indexado": "Cunit",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.198446,
+"lon": 1.634466
+},
+{
+"codi_idescat": "170600",
+"codi_ine": "17060",
+"nombre": "Darnius",
+"nombre_indexado": "Darnius",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.368553,
+"lon": 2.831958
+},
+{
+"codi_idescat": "170617",
+"codi_ine": "17061",
+"nombre": "Das",
+"nombre_indexado": "Das",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.361092,
+"lon": 1.870125
+},
+{
+"codi_idescat": "439018",
+"codi_ine": "43901",
+"nombre": "Deltebre",
+"nombre_indexado": "Deltebre",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.718222,
+"lon": 0.735259
+},
+{
+"codi_idescat": "080752",
+"codi_ine": "08075",
+"nombre": "Dosrius",
+"nombre_indexado": "Dosrius",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.594342,
+"lon": 2.406756
+},
+{
+"codi_idescat": "430537",
+"codi_ine": "43053",
+"nombre": "Duesaigües",
+"nombre_indexado": "Duesaigües",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.146113,
+"lon": 0.9308
+},
+{
+"codi_idescat": "170622",
+"codi_ine": "17062",
+"nombre": "l'Escala",
+"nombre_indexado": "Escala, l'",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.12479,
+"lon": 3.132502
+},
+{
+"codi_idescat": "080765",
+"codi_ine": "08076",
+"nombre": "Esparreguera",
+"nombre_indexado": "Esparreguera",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.539014,
+"lon": 1.870412
+},
+{
+"codi_idescat": "170638",
+"codi_ine": "17063",
+"nombre": "Espinelves",
+"nombre_indexado": "Espinelves",
+"comarca": "Osona",
+"provincia": "Girona",
+"lat": 41.868981,
+"lon": 2.417266
+},
+{
+"codi_idescat": "250812",
+"codi_ine": "25081",
+"nombre": "l'Espluga Calba",
+"nombre_indexado": "Espluga Calba, l'",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.495013,
+"lon": 1.003651
+},
+{
+"codi_idescat": "430542",
+"codi_ine": "43054",
+"nombre": "l'Espluga de Francolí",
+"nombre_indexado": "Espluga de Francolí, l'",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.396639,
+"lon": 1.104443
+},
+{
+"codi_idescat": "080771",
+"codi_ine": "08077",
+"nombre": "Esplugues de Llobregat",
+"nombre_indexado": "Esplugues de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.377522,
+"lon": 2.088005
+},
+{
+"codi_idescat": "170643",
+"codi_ine": "17064",
+"nombre": "Espolla",
+"nombre_indexado": "Espolla",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.391085,
+"lon": 3.000866
+},
+{
+"codi_idescat": "170656",
+"codi_ine": "17065",
+"nombre": "Esponellà",
+"nombre_indexado": "Esponellà",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.178934,
+"lon": 2.795073
+},
+{
+"codi_idescat": "250827",
+"codi_ine": "25082",
+"nombre": "Espot",
+"nombre_indexado": "Espot",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.57582,
+"lon": 1.088961
+},
+{
+"codi_idescat": "080787",
+"codi_ine": "08078",
+"nombre": "l'Espunyola",
+"nombre_indexado": "Espunyola, l'",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.053016,
+"lon": 1.770222
+},
+{
+"codi_idescat": "082541",
+"codi_ine": "08254",
+"nombre": "l'Esquirol",
+"nombre_indexado": "Esquirol, l'",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.034828,
+"lon": 2.370095
+},
+{
+"codi_idescat": "250886",
+"codi_ine": "25088",
+"nombre": "Estamariu",
+"nombre_indexado": "Estamariu",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.373064,
+"lon": 1.522677
+},
+{
+"codi_idescat": "080790",
+"codi_ine": "08079",
+"nombre": "l'Estany",
+"nombre_indexado": "Estany, l'",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.868979,
+"lon": 2.112308
+},
+{
+"codi_idescat": "250851",
+"codi_ine": "25085",
+"nombre": "Estaràs",
+"nombre_indexado": "Estaràs",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.691586,
+"lon": 1.378254
+},
+{
+"codi_idescat": "250864",
+"codi_ine": "25086",
+"nombre": "Esterri d'Àneu",
+"nombre_indexado": "Esterri d'Àneu",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.628642,
+"lon": 1.122276
+},
+{
+"codi_idescat": "250870",
+"codi_ine": "25087",
+"nombre": "Esterri de Cardós",
+"nombre_indexado": "Esterri de Cardós",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.592668,
+"lon": 1.26172
+},
+{
+"codi_idescat": "430555",
+"codi_ine": "43055",
+"nombre": "Falset",
+"nombre_indexado": "Falset",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.14598,
+"lon": 0.820118
+},
+{
+"codi_idescat": "170059",
+"codi_ine": "17005",
+"nombre": "el Far d'Empordà",
+"nombre_indexado": "Far d'Empordà, el",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.25168,
+"lon": 2.996235
+},
+{
+"codi_idescat": "250899",
+"codi_ine": "25089",
+"nombre": "Farrera",
+"nombre_indexado": "Farrera",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.503711,
+"lon": 1.273562
+},
+{
+"codi_idescat": "430568",
+"codi_ine": "43056",
+"nombre": "la Fatarella",
+"nombre_indexado": "Fatarella, la",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.162369,
+"lon": 0.47325
+},
+{
+"codi_idescat": "430574",
+"codi_ine": "43057",
+"nombre": "la Febró",
+"nombre_indexado": "Febró, la",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.277288,
+"lon": 1.003976
+},
+{
+"codi_idescat": "081347",
+"codi_ine": "08134",
+"nombre": "Figaró-Montmany",
+"nombre_indexado": "Figaró-Montmany",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.721838,
+"lon": 2.273187
+},
+{
+"codi_idescat": "080804",
+"codi_ine": "08080",
+"nombre": "Fígols",
+"nombre_indexado": "Fígols",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.180897,
+"lon": 1.836142
+},
+{
+"codi_idescat": "259084",
+"codi_ine": "25908",
+"nombre": "Fígols i Alinyà",
+"nombre_indexado": "Fígols i Alinyà",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.202862,
+"lon": 1.339563
+},
+{
+"codi_idescat": "430580",
+"codi_ine": "43058",
+"nombre": "la Figuera",
+"nombre_indexado": "Figuera, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.216173,
+"lon": 0.731469
+},
+{
+"codi_idescat": "170669",
+"codi_ine": "17066",
+"nombre": "Figueres",
+"nombre_indexado": "Figueres",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.267253,
+"lon": 2.960797
+},
+{
+"codi_idescat": "430593",
+"codi_ine": "43059",
+"nombre": "Figuerola del Camp",
+"nombre_indexado": "Figuerola del Camp",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.371441,
+"lon": 1.264965
+},
+{
+"codi_idescat": "170675",
+"codi_ine": "17067",
+"nombre": "Flaçà",
+"nombre_indexado": "Flaçà",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.047074,
+"lon": 2.957735
+},
+{
+"codi_idescat": "430607",
+"codi_ine": "43060",
+"nombre": "Flix",
+"nombre_indexado": "Flix",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.231902,
+"lon": 0.55017
+},
+{
+"codi_idescat": "250925",
+"codi_ine": "25092",
+"nombre": "la Floresta",
+"nombre_indexado": "Floresta, la",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.510385,
+"lon": 0.919589
+},
+{
+"codi_idescat": "080826",
+"codi_ine": "08082",
+"nombre": "Fogars de la Selva",
+"nombre_indexado": "Fogars de la Selva",
+"comarca": "Selva",
+"provincia": "Barcelona",
+"lat": 41.735011,
+"lon": 2.671644
+},
+{
+"codi_idescat": "080811",
+"codi_ine": "08081",
+"nombre": "Fogars de Montclús",
+"nombre_indexado": "Fogars de Montclús",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.72792,
+"lon": 2.443173
+},
+{
+"codi_idescat": "170681",
+"codi_ine": "17068",
+"nombre": "Foixà",
+"nombre_indexado": "Foixà",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.039661,
+"lon": 2.996546
+},
+{
+"codi_idescat": "080832",
+"codi_ine": "08083",
+"nombre": "Folgueroles",
+"nombre_indexado": "Folgueroles",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.938686,
+"lon": 2.318939
+},
+{
+"codi_idescat": "250931",
+"codi_ine": "25093",
+"nombre": "Fondarella",
+"nombre_indexado": "Fondarella",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.634683,
+"lon": 0.874474
+},
+{
+"codi_idescat": "080847",
+"codi_ine": "08084",
+"nombre": "Fonollosa",
+"nombre_indexado": "Fonollosa",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.763393,
+"lon": 1.668692
+},
+{
+"codi_idescat": "080850",
+"codi_ine": "08085",
+"nombre": "Font-rubí",
+"nombre_indexado": "Font-rubí",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.414214,
+"lon": 1.651765
+},
+{
+"codi_idescat": "170694",
+"codi_ine": "17069",
+"nombre": "Fontanals de Cerdanya",
+"nombre_indexado": "Fontanals de Cerdanya",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.384929,
+"lon": 1.899374
+},
+{
+"codi_idescat": "170708",
+"codi_ine": "17070",
+"nombre": "Fontanilles",
+"nombre_indexado": "Fontanilles",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.009948,
+"lon": 3.107097
+},
+{
+"codi_idescat": "170715",
+"codi_ine": "17071",
+"nombre": "Fontcoberta",
+"nombre_indexado": "Fontcoberta",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.142955,
+"lon": 2.789083
+},
+{
+"codi_idescat": "250946",
+"codi_ine": "25094",
+"nombre": "Foradada",
+"nombre_indexado": "Foradada",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.876775,
+"lon": 1.012446
+},
+{
+"codi_idescat": "179026",
+"codi_ine": "17902",
+"nombre": "Forallac",
+"nombre_indexado": "Forallac",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.960101,
+"lon": 3.054249
+},
+{
+"codi_idescat": "430614",
+"codi_ine": "43061",
+"nombre": "Forès",
+"nombre_indexado": "Forès",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.494461,
+"lon": 1.238109
+},
+{
+"codi_idescat": "170736",
+"codi_ine": "17073",
+"nombre": "Fornells de la Selva",
+"nombre_indexado": "Fornells de la Selva",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.93092,
+"lon": 2.812238
+},
+{
+"codi_idescat": "170741",
+"codi_ine": "17074",
+"nombre": "Fortià",
+"nombre_indexado": "Fortià",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.242008,
+"lon": 3.040705
+},
+{
+"codi_idescat": "080863",
+"codi_ine": "08086",
+"nombre": "les Franqueses del Vallès",
+"nombre_indexado": "Franqueses del Vallès, les",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.636278,
+"lon": 2.297473
+},
+{
+"codi_idescat": "430629",
+"codi_ine": "43062",
+"nombre": "Freginals",
+"nombre_indexado": "Freginals",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.671727,
+"lon": 0.520036
+},
+{
+"codi_idescat": "250962",
+"codi_ine": "25096",
+"nombre": "la Fuliola",
+"nombre_indexado": "Fuliola, la",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.713011,
+"lon": 1.018525
+},
+{
+"codi_idescat": "250978",
+"codi_ine": "25097",
+"nombre": "Fulleda",
+"nombre_indexado": "Fulleda",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.463615,
+"lon": 1.024332
+},
+{
+"codi_idescat": "080902",
+"codi_ine": "08090",
+"nombre": "Gaià",
+"nombre_indexado": "Gaià",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.916493,
+"lon": 1.925645
+},
+{
+"codi_idescat": "430635",
+"codi_ine": "43063",
+"nombre": "la Galera",
+"nombre_indexado": "Galera, la",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.681639,
+"lon": 0.463374
+},
+{
+"codi_idescat": "080879",
+"codi_ine": "08087",
+"nombre": "Gallifa",
+"nombre_indexado": "Gallifa",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.693235,
+"lon": 2.115453
+},
+{
+"codi_idescat": "430640",
+"codi_ine": "43064",
+"nombre": "Gandesa",
+"nombre_indexado": "Gandesa",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.052136,
+"lon": 0.439214
+},
+{
+"codi_idescat": "430653",
+"codi_ine": "43065",
+"nombre": "Garcia",
+"nombre_indexado": "Garcia",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.136986,
+"lon": 0.650125
+},
+{
+"codi_idescat": "430666",
+"codi_ine": "43066",
+"nombre": "els Garidells",
+"nombre_indexado": "Garidells, els",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.207366,
+"lon": 1.246729
+},
+{
+"codi_idescat": "080885",
+"codi_ine": "08088",
+"nombre": "la Garriga",
+"nombre_indexado": "Garriga, la",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.685175,
+"lon": 2.285701
+},
+{
+"codi_idescat": "170754",
+"codi_ine": "17075",
+"nombre": "Garrigàs",
+"nombre_indexado": "Garrigàs",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.193424,
+"lon": 2.954079
+},
+{
+"codi_idescat": "170767",
+"codi_ine": "17076",
+"nombre": "Garrigoles",
+"nombre_indexado": "Garrigoles",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.104074,
+"lon": 3.020772
+},
+{
+"codi_idescat": "170773",
+"codi_ine": "17077",
+"nombre": "Garriguella",
+"nombre_indexado": "Garriguella",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.34228,
+"lon": 3.064274
+},
+{
+"codi_idescat": "080898",
+"codi_ine": "08089",
+"nombre": "Gavà",
+"nombre_indexado": "Gavà",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.303158,
+"lon": 2.003336
+},
+{
+"codi_idescat": "250984",
+"codi_ine": "25098",
+"nombre": "Gavet de la Conca",
+"nombre_indexado": "Gavet de la Conca",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.123367,
+"lon": 0.92041
+},
+{
+"codi_idescat": "080919",
+"codi_ine": "08091",
+"nombre": "Gelida",
+"nombre_indexado": "Gelida",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.440769,
+"lon": 1.863724
+},
+{
+"codi_idescat": "170789",
+"codi_ine": "17078",
+"nombre": "Ger",
+"nombre_indexado": "Ger",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.410766,
+"lon": 1.844214
+},
+{
+"codi_idescat": "259123",
+"codi_ine": "25912",
+"nombre": "Gimenells i el Pla de la Font",
+"nombre_indexado": "Gimenells i el Pla de la Font",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.652321,
+"lon": 0.38954
+},
+{
+"codi_idescat": "430672",
+"codi_ine": "43067",
+"nombre": "Ginestar",
+"nombre_indexado": "Ginestar",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.041843,
+"lon": 0.634356
+},
+{
+"codi_idescat": "170792",
+"codi_ine": "17079",
+"nombre": "Girona",
+"nombre_indexado": "Girona",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.983191,
+"lon": 2.824666
+},
+{
+"codi_idescat": "080924",
+"codi_ine": "08092",
+"nombre": "Gironella",
+"nombre_indexado": "Gironella",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.033556,
+"lon": 1.88283
+},
+{
+"codi_idescat": "080930",
+"codi_ine": "08093",
+"nombre": "Gisclareny",
+"nombre_indexado": "Gisclareny",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.249921,
+"lon": 1.786713
+},
+{
+"codi_idescat": "430688",
+"codi_ine": "43068",
+"nombre": "Godall",
+"nombre_indexado": "Godall",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.65507,
+"lon": 0.469734
+},
+{
+"codi_idescat": "250997",
+"codi_ine": "25099",
+"nombre": "Golmés",
+"nombre_indexado": "Golmés",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.632536,
+"lon": 0.932518
+},
+{
+"codi_idescat": "170806",
+"codi_ine": "17080",
+"nombre": "Gombrèn",
+"nombre_indexado": "Gombrèn",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.248327,
+"lon": 2.090997
+},
+{
+"codi_idescat": "251001",
+"codi_ine": "25100",
+"nombre": "Gósol",
+"nombre_indexado": "Gósol",
+"comarca": "Berguedà",
+"provincia": "Lleida",
+"lat": 42.236957,
+"lon": 1.660203
+},
+{
+"codi_idescat": "080945",
+"codi_ine": "08094",
+"nombre": "la Granada",
+"nombre_indexado": "Granada, la",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.37842,
+"lon": 1.718924
+},
+{
+"codi_idescat": "251018",
+"codi_ine": "25101",
+"nombre": "la Granadella",
+"nombre_indexado": "Granadella, la",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.35552,
+"lon": 0.664842
+},
+{
+"codi_idescat": "080958",
+"codi_ine": "08095",
+"nombre": "Granera",
+"nombre_indexado": "Granera",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.725441,
+"lon": 2.056667
+},
+{
+"codi_idescat": "251023",
+"codi_ine": "25102",
+"nombre": "la Granja d'Escarp",
+"nombre_indexado": "Granja d'Escarp, la",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.418439,
+"lon": 0.352225
+},
+{
+"codi_idescat": "080961",
+"codi_ine": "08096",
+"nombre": "Granollers",
+"nombre_indexado": "Granollers",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.607956,
+"lon": 2.28755
+},
+{
+"codi_idescat": "251039",
+"codi_ine": "25103",
+"nombre": "Granyanella",
+"nombre_indexado": "Granyanella",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.665734,
+"lon": 1.228048
+},
+{
+"codi_idescat": "251057",
+"codi_ine": "25105",
+"nombre": "Granyena de les Garrigues",
+"nombre_indexado": "Granyena de les Garrigues",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.432844,
+"lon": 0.649207
+},
+{
+"codi_idescat": "251044",
+"codi_ine": "25104",
+"nombre": "Granyena de Segarra",
+"nombre_indexado": "Granyena de Segarra",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.623511,
+"lon": 1.246857
+},
+{
+"codi_idescat": "430691",
+"codi_ine": "43069",
+"nombre": "Gratallops",
+"nombre_indexado": "Gratallops",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.193333,
+"lon": 0.776798
+},
+{
+"codi_idescat": "080977",
+"codi_ine": "08097",
+"nombre": "Gualba",
+"nombre_indexado": "Gualba",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.731552,
+"lon": 2.50189
+},
+{
+"codi_idescat": "170813",
+"codi_ine": "17081",
+"nombre": "Gualta",
+"nombre_indexado": "Gualta",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.028501,
+"lon": 3.103552
+},
+{
+"codi_idescat": "080996",
+"codi_ine": "08099",
+"nombre": "Guardiola de Berguedà",
+"nombre_indexado": "Guardiola de Berguedà",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.233477,
+"lon": 1.87918
+},
+{
+"codi_idescat": "430705",
+"codi_ine": "43070",
+"nombre": "els Guiamets",
+"nombre_indexado": "Guiamets, els",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.101987,
+"lon": 0.752004
+},
+{
+"codi_idescat": "170828",
+"codi_ine": "17082",
+"nombre": "Guils de Cerdanya",
+"nombre_indexado": "Guils de Cerdanya",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.448538,
+"lon": 1.879406
+},
+{
+"codi_idescat": "251095",
+"codi_ine": "25109",
+"nombre": "Guimerà",
+"nombre_indexado": "Guimerà",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.564301,
+"lon": 1.185197
+},
+{
+"codi_idescat": "259031",
+"codi_ine": "25903",
+"nombre": "la Guingueta d'Àneu",
+"nombre_indexado": "Guingueta d'Àneu, la",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.594945,
+"lon": 1.131331
+},
+{
+"codi_idescat": "251109",
+"codi_ine": "25110",
+"nombre": "Guissona",
+"nombre_indexado": "Guissona",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.785191,
+"lon": 1.288706
+},
+{
+"codi_idescat": "251116",
+"codi_ine": "25111",
+"nombre": "Guixers",
+"nombre_indexado": "Guixers",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.13257,
+"lon": 1.666658
+},
+{
+"codi_idescat": "081000",
+"codi_ine": "08100",
+"nombre": "Gurb",
+"nombre_indexado": "Gurb",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.940049,
+"lon": 2.244401
+},
+{
+"codi_idescat": "430712",
+"codi_ine": "43071",
+"nombre": "Horta de Sant Joan",
+"nombre_indexado": "Horta de Sant Joan",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 40.953905,
+"lon": 0.3168
+},
+{
+"codi_idescat": "081017",
+"codi_ine": "08101",
+"nombre": "l'Hospitalet de Llobregat",
+"nombre_indexado": "Hospitalet de Llobregat, l'",
+"comarca": "Barcelonès",
+"provincia": "Barcelona",
+"lat": 41.359698,
+"lon": 2.099725
+},
+{
+"codi_idescat": "081629",
+"codi_ine": "08162",
+"nombre": "els Hostalets de Pierola",
+"nombre_indexado": "Hostalets de Pierola, els",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.534759,
+"lon": 1.769372
+},
+{
+"codi_idescat": "170834",
+"codi_ine": "17083",
+"nombre": "Hostalric",
+"nombre_indexado": "Hostalric",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.745993,
+"lon": 2.636837
+},
+{
+"codi_idescat": "081022",
+"codi_ine": "08102",
+"nombre": "Igualada",
+"nombre_indexado": "Igualada",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.578681,
+"lon": 1.617229
+},
+{
+"codi_idescat": "251155",
+"codi_ine": "25115",
+"nombre": "Isona i Conca Dellà",
+"nombre_indexado": "Isona i Conca Dellà",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.116926,
+"lon": 1.043619
+},
+{
+"codi_idescat": "170849",
+"codi_ine": "17084",
+"nombre": "Isòvol",
+"nombre_indexado": "Isòvol",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.397593,
+"lon": 1.837361
+},
+{
+"codi_idescat": "251137",
+"codi_ine": "25113",
+"nombre": "Ivars d'Urgell",
+"nombre_indexado": "Ivars d'Urgell",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.682913,
+"lon": 0.985676
+},
+{
+"codi_idescat": "251121",
+"codi_ine": "25112",
+"nombre": "Ivars de Noguera",
+"nombre_indexado": "Ivars de Noguera",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.850179,
+"lon": 0.58588
+},
+{
+"codi_idescat": "251142",
+"codi_ine": "25114",
+"nombre": "Ivorra",
+"nombre_indexado": "Ivorra",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.772024,
+"lon": 1.395657
+},
+{
+"codi_idescat": "170852",
+"codi_ine": "17085",
+"nombre": "Jafre",
+"nombre_indexado": "Jafre",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.071976,
+"lon": 3.010617
+},
+{
+"codi_idescat": "170865",
+"codi_ine": "17086",
+"nombre": "la Jonquera",
+"nombre_indexado": "Jonquera, la",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.417416,
+"lon": 2.874256
+},
+{
+"codi_idescat": "081038",
+"codi_ine": "08103",
+"nombre": "Jorba",
+"nombre_indexado": "Jorba",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.601899,
+"lon": 1.547439
+},
+{
+"codi_idescat": "259101",
+"codi_ine": "25910",
+"nombre": "Josa i Tuixén",
+"nombre_indexado": "Josa i Tuixén",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.23083,
+"lon": 1.565836
+},
+{
+"codi_idescat": "170871",
+"codi_ine": "17087",
+"nombre": "Juià",
+"nombre_indexado": "Juià",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.017117,
+"lon": 2.906799
+},
+{
+"codi_idescat": "251180",
+"codi_ine": "25118",
+"nombre": "Juncosa",
+"nombre_indexado": "Juncosa",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.371562,
+"lon": 0.77537
+},
+{
+"codi_idescat": "251193",
+"codi_ine": "25119",
+"nombre": "Juneda",
+"nombre_indexado": "Juneda",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.549447,
+"lon": 0.825094
+},
+{
+"codi_idescat": "251214",
+"codi_ine": "25121",
+"nombre": "Les",
+"nombre_indexado": "Les",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.810089,
+"lon": 0.710457
+},
+{
+"codi_idescat": "251229",
+"codi_ine": "25122",
+"nombre": "Linyola",
+"nombre_indexado": "Linyola",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.710719,
+"lon": 0.904673
+},
+{
+"codi_idescat": "081043",
+"codi_ine": "08104",
+"nombre": "la Llacuna",
+"nombre_indexado": "Llacuna, la",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.472571,
+"lon": 1.533789
+},
+{
+"codi_idescat": "170887",
+"codi_ine": "17088",
+"nombre": "Lladó",
+"nombre_indexado": "Lladó",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.247606,
+"lon": 2.813803
+},
+{
+"codi_idescat": "251235",
+"codi_ine": "25123",
+"nombre": "Lladorre",
+"nombre_indexado": "Lladorre",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.621103,
+"lon": 1.249503
+},
+{
+"codi_idescat": "251240",
+"codi_ine": "25124",
+"nombre": "Lladurs",
+"nombre_indexado": "Lladurs",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.044667,
+"lon": 1.508251
+},
+{
+"codi_idescat": "081056",
+"codi_ine": "08105",
+"nombre": "la Llagosta",
+"nombre_indexado": "Llagosta, la",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.512917,
+"lon": 2.192967
+},
+{
+"codi_idescat": "170890",
+"codi_ine": "17089",
+"nombre": "Llagostera",
+"nombre_indexado": "Llagostera",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.828913,
+"lon": 2.892017
+},
+{
+"codi_idescat": "170904",
+"codi_ine": "17090",
+"nombre": "Llambilles",
+"nombre_indexado": "Llambilles",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.921103,
+"lon": 2.859511
+},
+{
+"codi_idescat": "170911",
+"codi_ine": "17091",
+"nombre": "Llanars",
+"nombre_indexado": "Llanars",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.320443,
+"lon": 2.343989
+},
+{
+"codi_idescat": "170926",
+"codi_ine": "17092",
+"nombre": "Llançà",
+"nombre_indexado": "Llançà",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.369766,
+"lon": 3.161676
+},
+{
+"codi_idescat": "251253",
+"codi_ine": "25125",
+"nombre": "Llardecans",
+"nombre_indexado": "Llardecans",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.374033,
+"lon": 0.550052
+},
+{
+"codi_idescat": "251266",
+"codi_ine": "25126",
+"nombre": "Llavorsí",
+"nombre_indexado": "Llavorsí",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.495682,
+"lon": 1.211167
+},
+{
+"codi_idescat": "251207",
+"codi_ine": "25120",
+"nombre": "Lleida",
+"nombre_indexado": "Lleida",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.614814,
+"lon": 0.626649
+},
+{
+"codi_idescat": "170932",
+"codi_ine": "17093",
+"nombre": "Llers",
+"nombre_indexado": "Llers",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.295409,
+"lon": 2.912353
+},
+{
+"codi_idescat": "251272",
+"codi_ine": "25127",
+"nombre": "Lles de Cerdanya",
+"nombre_indexado": "Lles de Cerdanya",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.390337,
+"lon": 1.687552
+},
+{
+"codi_idescat": "081075",
+"codi_ine": "08107",
+"nombre": "Lliçà d'Amunt",
+"nombre_indexado": "Lliçà d'Amunt",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.611092,
+"lon": 2.23801
+},
+{
+"codi_idescat": "081081",
+"codi_ine": "08108",
+"nombre": "Lliçà de Vall",
+"nombre_indexado": "Lliçà de Vall",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.585998,
+"lon": 2.239556
+},
+{
+"codi_idescat": "251288",
+"codi_ine": "25128",
+"nombre": "Llimiana",
+"nombre_indexado": "Llimiana",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.074966,
+"lon": 0.916154
+},
+{
+"codi_idescat": "081069",
+"codi_ine": "08106",
+"nombre": "Llinars del Vallès",
+"nombre_indexado": "Llinars del Vallès",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.638986,
+"lon": 2.404457
+},
+{
+"codi_idescat": "170947",
+"codi_ine": "17094",
+"nombre": "Llívia",
+"nombre_indexado": "Llívia",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.464475,
+"lon": 1.980855
+},
+{
+"codi_idescat": "430727",
+"codi_ine": "43072",
+"nombre": "el Lloar",
+"nombre_indexado": "Lloar, el",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.185932,
+"lon": 0.75091
+},
+{
+"codi_idescat": "251291",
+"codi_ine": "25129",
+"nombre": "Llobera",
+"nombre_indexado": "Llobera",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.922243,
+"lon": 1.463082
+},
+{
+"codi_idescat": "430733",
+"codi_ine": "43073",
+"nombre": "Llorac",
+"nombre_indexado": "Llorac",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.556561,
+"lon": 1.307518
+},
+{
+"codi_idescat": "430748",
+"codi_ine": "43074",
+"nombre": "Llorenç del Penedès",
+"nombre_indexado": "Llorenç del Penedès",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.282918,
+"lon": 1.553135
+},
+{
+"codi_idescat": "170950",
+"codi_ine": "17095",
+"nombre": "Lloret de Mar",
+"nombre_indexado": "Lloret de Mar",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.699466,
+"lon": 2.847167
+},
+{
+"codi_idescat": "170963",
+"codi_ine": "17096",
+"nombre": "les Llosses",
+"nombre_indexado": "Llosses, les",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.150546,
+"lon": 2.116808
+},
+{
+"codi_idescat": "081094",
+"codi_ine": "08109",
+"nombre": "Lluçà",
+"nombre_indexado": "Lluçà",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.068304,
+"lon": 2.072504
+},
+{
+"codi_idescat": "171024",
+"codi_ine": "17102",
+"nombre": "Maçanet de Cabrenys",
+"nombre_indexado": "Maçanet de Cabrenys",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.385936,
+"lon": 2.748068
+},
+{
+"codi_idescat": "171030",
+"codi_ine": "17103",
+"nombre": "Maçanet de la Selva",
+"nombre_indexado": "Maçanet de la Selva",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.777449,
+"lon": 2.730836
+},
+{
+"codi_idescat": "170979",
+"codi_ine": "17097",
+"nombre": "Madremanya",
+"nombre_indexado": "Madremanya",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.990074,
+"lon": 2.95724
+},
+{
+"codi_idescat": "170985",
+"codi_ine": "17098",
+"nombre": "Maià de Montcal",
+"nombre_indexado": "Maià de Montcal",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.222323,
+"lon": 2.742129
+},
+{
+"codi_idescat": "251333",
+"codi_ine": "25133",
+"nombre": "Maials",
+"nombre_indexado": "Maials",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.364814,
+"lon": 0.504374
+},
+{
+"codi_idescat": "251305",
+"codi_ine": "25130",
+"nombre": "Maldà",
+"nombre_indexado": "Maldà",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.55094,
+"lon": 1.040077
+},
+{
+"codi_idescat": "081108",
+"codi_ine": "08110",
+"nombre": "Malgrat de Mar",
+"nombre_indexado": "Malgrat de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.646162,
+"lon": 2.741868
+},
+{
+"codi_idescat": "081115",
+"codi_ine": "08111",
+"nombre": "Malla",
+"nombre_indexado": "Malla",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.887066,
+"lon": 2.234648
+},
+{
+"codi_idescat": "081120",
+"codi_ine": "08112",
+"nombre": "Manlleu",
+"nombre_indexado": "Manlleu",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.001035,
+"lon": 2.283959
+},
+{
+"codi_idescat": "081136",
+"codi_ine": "08113",
+"nombre": "Manresa",
+"nombre_indexado": "Manresa",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.723264,
+"lon": 1.826997
+},
+{
+"codi_idescat": "430764",
+"codi_ine": "43076",
+"nombre": "Marçà",
+"nombre_indexado": "Marçà",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.126096,
+"lon": 0.800249
+},
+{
+"codi_idescat": "430751",
+"codi_ine": "43075",
+"nombre": "Margalef",
+"nombre_indexado": "Margalef",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.284419,
+"lon": 0.753992
+},
+{
+"codi_idescat": "082423",
+"codi_ine": "08242",
+"nombre": "Marganell",
+"nombre_indexado": "Marganell",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.640967,
+"lon": 1.789319
+},
+{
+"codi_idescat": "081141",
+"codi_ine": "08114",
+"nombre": "Martorell",
+"nombre_indexado": "Martorell",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.47442,
+"lon": 1.930625
+},
+{
+"codi_idescat": "081154",
+"codi_ine": "08115",
+"nombre": "Martorelles",
+"nombre_indexado": "Martorelles",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.525525,
+"lon": 2.243263
+},
+{
+"codi_idescat": "430770",
+"codi_ine": "43077",
+"nombre": "Mas de Barberans",
+"nombre_indexado": "Mas de Barberans",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.734689,
+"lon": 0.373914
+},
+{
+"codi_idescat": "171002",
+"codi_ine": "17100",
+"nombre": "Masarac",
+"nombre_indexado": "Masarac",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.350722,
+"lon": 2.972776
+},
+{
+"codi_idescat": "430786",
+"codi_ine": "43078",
+"nombre": "Masdenverge",
+"nombre_indexado": "Masdenverge",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.715805,
+"lon": 0.531035
+},
+{
+"codi_idescat": "081167",
+"codi_ine": "08116",
+"nombre": "les Masies de Roda",
+"nombre_indexado": "Masies de Roda, les",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.98979,
+"lon": 2.3176
+},
+{
+"codi_idescat": "081173",
+"codi_ine": "08117",
+"nombre": "les Masies de Voltregà",
+"nombre_indexado": "Masies de Voltregà, les",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.012759,
+"lon": 2.250337
+},
+{
+"codi_idescat": "430799",
+"codi_ine": "43079",
+"nombre": "Masllorenç",
+"nombre_indexado": "Masllorenç",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.269276,
+"lon": 1.414428
+},
+{
+"codi_idescat": "081189",
+"codi_ine": "08118",
+"nombre": "el Masnou",
+"nombre_indexado": "Masnou, el",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.479227,
+"lon": 2.316344
+},
+{
+"codi_idescat": "430803",
+"codi_ine": "43080",
+"nombre": "la Masó",
+"nombre_indexado": "Masó, la",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.234886,
+"lon": 1.222803
+},
+{
+"codi_idescat": "430810",
+"codi_ine": "43081",
+"nombre": "Maspujols",
+"nombre_indexado": "Maspujols",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.181793,
+"lon": 1.045809
+},
+{
+"codi_idescat": "081192",
+"codi_ine": "08119",
+"nombre": "Masquefa",
+"nombre_indexado": "Masquefa",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.502196,
+"lon": 1.811023
+},
+{
+"codi_idescat": "430825",
+"codi_ine": "43082",
+"nombre": "el Masroig",
+"nombre_indexado": "Masroig, el",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.126544,
+"lon": 0.731473
+},
+{
+"codi_idescat": "251312",
+"codi_ine": "25131",
+"nombre": "Massalcoreig",
+"nombre_indexado": "Massalcoreig",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.459165,
+"lon": 0.359063
+},
+{
+"codi_idescat": "171019",
+"codi_ine": "17101",
+"nombre": "Massanes",
+"nombre_indexado": "Massanes",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.765902,
+"lon": 2.651779
+},
+{
+"codi_idescat": "251327",
+"codi_ine": "25132",
+"nombre": "Massoteres",
+"nombre_indexado": "Massoteres",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.797486,
+"lon": 1.310738
+},
+{
+"codi_idescat": "081206",
+"codi_ine": "08120",
+"nombre": "Matadepera",
+"nombre_indexado": "Matadepera",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.596819,
+"lon": 2.026406
+},
+{
+"codi_idescat": "081213",
+"codi_ine": "08121",
+"nombre": "Mataró",
+"nombre_indexado": "Mataró",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.540826,
+"lon": 2.446259
+},
+{
+"codi_idescat": "081228",
+"codi_ine": "08122",
+"nombre": "Mediona",
+"nombre_indexado": "Mediona",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.47748,
+"lon": 1.611264
+},
+{
+"codi_idescat": "251348",
+"codi_ine": "25134",
+"nombre": "Menàrguens",
+"nombre_indexado": "Menàrguens",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.729598,
+"lon": 0.743556
+},
+{
+"codi_idescat": "170998",
+"codi_ine": "17099",
+"nombre": "Meranges",
+"nombre_indexado": "Meranges",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.446185,
+"lon": 1.786869
+},
+{
+"codi_idescat": "171058",
+"codi_ine": "17105",
+"nombre": "Mieres",
+"nombre_indexado": "Mieres",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.123056,
+"lon": 2.638125
+},
+{
+"codi_idescat": "430831",
+"codi_ine": "43083",
+"nombre": "el Milà",
+"nombre_indexado": "Milà, el",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.247907,
+"lon": 1.20663
+},
+{
+"codi_idescat": "251351",
+"codi_ine": "25135",
+"nombre": "Miralcamp",
+"nombre_indexado": "Miralcamp",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.605282,
+"lon": 0.878954
+},
+{
+"codi_idescat": "430846",
+"codi_ine": "43084",
+"nombre": "Miravet",
+"nombre_indexado": "Miravet",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.03792,
+"lon": 0.597571
+},
+{
+"codi_idescat": "081385",
+"codi_ine": "08138",
+"nombre": "Moià",
+"nombre_indexado": "Moià",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.813056,
+"lon": 2.097144
+},
+{
+"codi_idescat": "430859",
+"codi_ine": "43085",
+"nombre": "el Molar",
+"nombre_indexado": "Molar, el",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.16493,
+"lon": 0.705852
+},
+{
+"codi_idescat": "081234",
+"codi_ine": "08123",
+"nombre": "Molins de Rei",
+"nombre_indexado": "Molins de Rei",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.413902,
+"lon": 2.015894
+},
+{
+"codi_idescat": "251370",
+"codi_ine": "25137",
+"nombre": "Mollerussa",
+"nombre_indexado": "Mollerussa",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.629835,
+"lon": 0.893697
+},
+{
+"codi_idescat": "171061",
+"codi_ine": "17106",
+"nombre": "Mollet de Peralada",
+"nombre_indexado": "Mollet de Peralada",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.35981,
+"lon": 2.999774
+},
+{
+"codi_idescat": "081249",
+"codi_ine": "08124",
+"nombre": "Mollet del Vallès",
+"nombre_indexado": "Mollet del Vallès",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.536329,
+"lon": 2.211046
+},
+{
+"codi_idescat": "171077",
+"codi_ine": "17107",
+"nombre": "Molló",
+"nombre_indexado": "Molló",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.346775,
+"lon": 2.404611
+},
+{
+"codi_idescat": "251364",
+"codi_ine": "25136",
+"nombre": "la Molsosa",
+"nombre_indexado": "Molsosa, la",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.785706,
+"lon": 1.544244
+},
+{
+"codi_idescat": "081287",
+"codi_ine": "08128",
+"nombre": "Monistrol de Calders",
+"nombre_indexado": "Monistrol de Calders",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.759848,
+"lon": 2.01387
+},
+{
+"codi_idescat": "081271",
+"codi_ine": "08127",
+"nombre": "Monistrol de Montserrat",
+"nombre_indexado": "Monistrol de Montserrat",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.609623,
+"lon": 1.842495
+},
+{
+"codi_idescat": "430918",
+"codi_ine": "43091",
+"nombre": "Mont-ral",
+"nombre_indexado": "Mont-ral",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.286833,
+"lon": 1.096937
+},
+{
+"codi_idescat": "171100",
+"codi_ine": "17110",
+"nombre": "Mont-ras",
+"nombre_indexado": "Mont-ras",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.909154,
+"lon": 3.14323
+},
+{
+"codi_idescat": "430923",
+"codi_ine": "43092",
+"nombre": "Mont-roig del Camp",
+"nombre_indexado": "Mont-roig del Camp",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.088251,
+"lon": 0.95777
+},
+{
+"codi_idescat": "171096",
+"codi_ine": "17109",
+"nombre": "Montagut i Oix",
+"nombre_indexado": "Montagut i Oix",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.231338,
+"lon": 2.596321
+},
+{
+"codi_idescat": "430862",
+"codi_ine": "43086",
+"nombre": "Montblanc",
+"nombre_indexado": "Montblanc",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.376562,
+"lon": 1.161499
+},
+{
+"codi_idescat": "430884",
+"codi_ine": "43088",
+"nombre": "Montbrió del Camp",
+"nombre_indexado": "Montbrió del Camp",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.120724,
+"lon": 1.003519
+},
+{
+"codi_idescat": "081252",
+"codi_ine": "08125",
+"nombre": "Montcada i Reixac",
+"nombre_indexado": "Montcada i Reixac",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.486605,
+"lon": 2.187992
+},
+{
+"codi_idescat": "081304",
+"codi_ine": "08130",
+"nombre": "Montclar",
+"nombre_indexado": "Montclar",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.018182,
+"lon": 1.76544
+},
+{
+"codi_idescat": "251399",
+"codi_ine": "25139",
+"nombre": "Montellà i Martinet",
+"nombre_indexado": "Montellà i Martinet",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.35997,
+"lon": 1.695029
+},
+{
+"codi_idescat": "081311",
+"codi_ine": "08131",
+"nombre": "Montesquiu",
+"nombre_indexado": "Montesquiu",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.109992,
+"lon": 2.209748
+},
+{
+"codi_idescat": "251403",
+"codi_ine": "25140",
+"nombre": "Montferrer i Castellbò",
+"nombre_indexado": "Montferrer i Castellbò",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.341705,
+"lon": 1.428255
+},
+{
+"codi_idescat": "430897",
+"codi_ine": "43089",
+"nombre": "Montferri",
+"nombre_indexado": "Montferri",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.265659,
+"lon": 1.36578
+},
+{
+"codi_idescat": "251386",
+"codi_ine": "25138",
+"nombre": "Montgai",
+"nombre_indexado": "Montgai",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.79986,
+"lon": 0.961008
+},
+{
+"codi_idescat": "081265",
+"codi_ine": "08126",
+"nombre": "Montgat",
+"nombre_indexado": "Montgat",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.466604,
+"lon": 2.279058
+},
+{
+"codi_idescat": "081326",
+"codi_ine": "08132",
+"nombre": "Montmajor",
+"nombre_indexado": "Montmajor",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.017647,
+"lon": 1.73514
+},
+{
+"codi_idescat": "081332",
+"codi_ine": "08133",
+"nombre": "Montmaneu",
+"nombre_indexado": "Montmaneu",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.625665,
+"lon": 1.414612
+},
+{
+"codi_idescat": "430901",
+"codi_ine": "43090",
+"nombre": "el Montmell",
+"nombre_indexado": "Montmell, el",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.314821,
+"lon": 1.452485
+},
+{
+"codi_idescat": "081350",
+"codi_ine": "08135",
+"nombre": "Montmeló",
+"nombre_indexado": "Montmeló",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.551577,
+"lon": 2.248069
+},
+{
+"codi_idescat": "251425",
+"codi_ine": "25142",
+"nombre": "Montoliu de Lleida",
+"nombre_indexado": "Montoliu de Lleida",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.560567,
+"lon": 0.588903
+},
+{
+"codi_idescat": "251410",
+"codi_ine": "25141",
+"nombre": "Montoliu de Segarra",
+"nombre_indexado": "Montoliu de Segarra",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.590098,
+"lon": 1.270112
+},
+{
+"codi_idescat": "251431",
+"codi_ine": "25143",
+"nombre": "Montornès de Segarra",
+"nombre_indexado": "Montornès de Segarra",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.600745,
+"lon": 1.229568
+},
+{
+"codi_idescat": "081363",
+"codi_ine": "08136",
+"nombre": "Montornès del Vallès",
+"nombre_indexado": "Montornès del Vallès",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.544901,
+"lon": 2.266213
+},
+{
+"codi_idescat": "081379",
+"codi_ine": "08137",
+"nombre": "Montseny",
+"nombre_indexado": "Montseny",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.759158,
+"lon": 2.39491
+},
+{
+"codi_idescat": "430939",
+"codi_ine": "43093",
+"nombre": "Móra d'Ebre",
+"nombre_indexado": "Móra d'Ebre",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.092511,
+"lon": 0.641124
+},
+{
+"codi_idescat": "430944",
+"codi_ine": "43094",
+"nombre": "Móra la Nova",
+"nombre_indexado": "Móra la Nova",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.099944,
+"lon": 0.650853
+},
+{
+"codi_idescat": "430957",
+"codi_ine": "43095",
+"nombre": "el Morell",
+"nombre_indexado": "Morell, el",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.192192,
+"lon": 1.208876
+},
+{
+"codi_idescat": "430960",
+"codi_ine": "43096",
+"nombre": "la Morera de Montsant",
+"nombre_indexado": "Morera de Montsant, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.264958,
+"lon": 0.841819
+},
+{
+"codi_idescat": "081290",
+"codi_ine": "08129",
+"nombre": "Muntanyola",
+"nombre_indexado": "Muntanyola",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.878288,
+"lon": 2.177829
+},
+{
+"codi_idescat": "081398",
+"codi_ine": "08139",
+"nombre": "Mura",
+"nombre_indexado": "Mura",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.699573,
+"lon": 1.976205
+},
+{
+"codi_idescat": "251459",
+"codi_ine": "25145",
+"nombre": "Nalec",
+"nombre_indexado": "Nalec",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.560181,
+"lon": 1.115168
+},
+{
+"codi_idescat": "250254",
+"codi_ine": "25025",
+"nombre": "Naut Aran",
+"nombre_indexado": "Naut Aran",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.706712,
+"lon": 0.90117
+},
+{
+"codi_idescat": "081402",
+"codi_ine": "08140",
+"nombre": "Navarcles",
+"nombre_indexado": "Navarcles",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.751618,
+"lon": 1.903757
+},
+{
+"codi_idescat": "081419",
+"codi_ine": "08141",
+"nombre": "Navàs",
+"nombre_indexado": "Navàs",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.899947,
+"lon": 1.878918
+},
+{
+"codi_idescat": "171117",
+"codi_ine": "17111",
+"nombre": "Navata",
+"nombre_indexado": "Navata",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.223773,
+"lon": 2.860683
+},
+{
+"codi_idescat": "251462",
+"codi_ine": "25146",
+"nombre": "Navès",
+"nombre_indexado": "Navès",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.990797,
+"lon": 1.640112
+},
+{
+"codi_idescat": "081424",
+"codi_ine": "08142",
+"nombre": "la Nou de Berguedà",
+"nombre_indexado": "Nou de Berguedà, la",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.165761,
+"lon": 1.884874
+},
+{
+"codi_idescat": "430976",
+"codi_ine": "43097",
+"nombre": "la Nou de Gaià",
+"nombre_indexado": "Nou de Gaià, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.182986,
+"lon": 1.37376
+},
+{
+"codi_idescat": "430982",
+"codi_ine": "43098",
+"nombre": "Nulles",
+"nombre_indexado": "Nulles",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.249312,
+"lon": 1.2952
+},
+{
+"codi_idescat": "251484",
+"codi_ine": "25148",
+"nombre": "Odèn",
+"nombre_indexado": "Odèn",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.133295,
+"lon": 1.387288
+},
+{
+"codi_idescat": "081430",
+"codi_ine": "08143",
+"nombre": "Òdena",
+"nombre_indexado": "Òdena",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.60635,
+"lon": 1.642397
+},
+{
+"codi_idescat": "171122",
+"codi_ine": "17112",
+"nombre": "Ogassa",
+"nombre_indexado": "Ogassa",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.26595,
+"lon": 2.276852
+},
+{
+"codi_idescat": "081458",
+"codi_ine": "08145",
+"nombre": "Olèrdola",
+"nombre_indexado": "Olèrdola",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.320164,
+"lon": 1.722926
+},
+{
+"codi_idescat": "081461",
+"codi_ine": "08146",
+"nombre": "Olesa de Bonesvalls",
+"nombre_indexado": "Olesa de Bonesvalls",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.351795,
+"lon": 1.850525
+},
+{
+"codi_idescat": "081477",
+"codi_ine": "08147",
+"nombre": "Olesa de Montserrat",
+"nombre_indexado": "Olesa de Montserrat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.545593,
+"lon": 1.893095
+},
+{
+"codi_idescat": "251497",
+"codi_ine": "25149",
+"nombre": "Oliana",
+"nombre_indexado": "Oliana",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.064901,
+"lon": 1.3147
+},
+{
+"codi_idescat": "251500",
+"codi_ine": "25150",
+"nombre": "Oliola",
+"nombre_indexado": "Oliola",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.875658,
+"lon": 1.173709
+},
+{
+"codi_idescat": "251517",
+"codi_ine": "25151",
+"nombre": "Olius",
+"nombre_indexado": "Olius",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.977528,
+"lon": 1.555209
+},
+{
+"codi_idescat": "081483",
+"codi_ine": "08148",
+"nombre": "Olivella",
+"nombre_indexado": "Olivella",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.310399,
+"lon": 1.81099
+},
+{
+"codi_idescat": "081496",
+"codi_ine": "08149",
+"nombre": "Olost",
+"nombre_indexado": "Olost",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 41.986027,
+"lon": 2.095915
+},
+{
+"codi_idescat": "171143",
+"codi_ine": "17114",
+"nombre": "Olot",
+"nombre_indexado": "Olot",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.182577,
+"lon": 2.489741
+},
+{
+"codi_idescat": "251522",
+"codi_ine": "25152",
+"nombre": "les Oluges",
+"nombre_indexado": "Oluges, les",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.697221,
+"lon": 1.318928
+},
+{
+"codi_idescat": "081445",
+"codi_ine": "08144",
+"nombre": "Olvan",
+"nombre_indexado": "Olvan",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.057078,
+"lon": 1.90498
+},
+{
+"codi_idescat": "251538",
+"codi_ine": "25153",
+"nombre": "els Omellons",
+"nombre_indexado": "Omellons, els",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.50148,
+"lon": 0.959479
+},
+{
+"codi_idescat": "251543",
+"codi_ine": "25154",
+"nombre": "els Omells de na Gaia",
+"nombre_indexado": "Omells de na Gaia, els",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.499871,
+"lon": 1.074888
+},
+{
+"codi_idescat": "171156",
+"codi_ine": "17115",
+"nombre": "Ordis",
+"nombre_indexado": "Ordis",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.218617,
+"lon": 2.90674
+},
+{
+"codi_idescat": "251556",
+"codi_ine": "25155",
+"nombre": "Organyà",
+"nombre_indexado": "Organyà",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.211096,
+"lon": 1.328553
+},
+{
+"codi_idescat": "081509",
+"codi_ine": "08150",
+"nombre": "Orís",
+"nombre_indexado": "Orís",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.058103,
+"lon": 2.239268
+},
+{
+"codi_idescat": "081516",
+"codi_ine": "08151",
+"nombre": "Oristà",
+"nombre_indexado": "Oristà",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 41.932248,
+"lon": 2.060737
+},
+{
+"codi_idescat": "081521",
+"codi_ine": "08152",
+"nombre": "Orpí",
+"nombre_indexado": "Orpí",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.528655,
+"lon": 1.606865
+},
+{
+"codi_idescat": "081537",
+"codi_ine": "08153",
+"nombre": "Òrrius",
+"nombre_indexado": "Òrrius",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.555105,
+"lon": 2.354759
+},
+{
+"codi_idescat": "251569",
+"codi_ine": "25156",
+"nombre": "Os de Balaguer",
+"nombre_indexado": "Os de Balaguer",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.87132,
+"lon": 0.718616
+},
+{
+"codi_idescat": "171169",
+"codi_ine": "17116",
+"nombre": "Osor",
+"nombre_indexado": "Osor",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.94547,
+"lon": 2.557488
+},
+{
+"codi_idescat": "251575",
+"codi_ine": "25157",
+"nombre": "Ossó de Sió",
+"nombre_indexado": "Ossó de Sió",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.75488,
+"lon": 1.159434
+},
+{
+"codi_idescat": "081542",
+"codi_ine": "08154",
+"nombre": "Pacs del Penedès",
+"nombre_indexado": "Pacs del Penedès",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.362004,
+"lon": 1.669486
+},
+{
+"codi_idescat": "081555",
+"codi_ine": "08155",
+"nombre": "Palafolls",
+"nombre_indexado": "Palafolls",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.666963,
+"lon": 2.749379
+},
+{
+"codi_idescat": "171175",
+"codi_ine": "17117",
+"nombre": "Palafrugell",
+"nombre_indexado": "Palafrugell",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.91484,
+"lon": 3.164039
+},
+{
+"codi_idescat": "171181",
+"codi_ine": "17118",
+"nombre": "Palamós",
+"nombre_indexado": "Palamós",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.846788,
+"lon": 3.129378
+},
+{
+"codi_idescat": "251581",
+"codi_ine": "25158",
+"nombre": "el Palau d'Anglesola",
+"nombre_indexado": "Palau d'Anglesola, el",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.651723,
+"lon": 0.880179
+},
+{
+"codi_idescat": "171194",
+"codi_ine": "17119",
+"nombre": "Palau de Santa Eulàlia",
+"nombre_indexado": "Palau de Santa Eulàlia",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.173311,
+"lon": 2.964614
+},
+{
+"codi_idescat": "171215",
+"codi_ine": "17121",
+"nombre": "Palau-sator",
+"nombre_indexado": "Palau-sator",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.989367,
+"lon": 3.110516
+},
+{
+"codi_idescat": "171208",
+"codi_ine": "17120",
+"nombre": "Palau-saverdera",
+"nombre_indexado": "Palau-saverdera",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.308042,
+"lon": 3.150017
+},
+{
+"codi_idescat": "081568",
+"codi_ine": "08156",
+"nombre": "Palau-solità i Plegamans",
+"nombre_indexado": "Palau-solità i Plegamans",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.587378,
+"lon": 2.17857
+},
+{
+"codi_idescat": "431009",
+"codi_ine": "43100",
+"nombre": "els Pallaresos",
+"nombre_indexado": "Pallaresos, els",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.17517,
+"lon": 1.269528
+},
+{
+"codi_idescat": "081574",
+"codi_ine": "08157",
+"nombre": "Pallejà",
+"nombre_indexado": "Pallejà",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.421431,
+"lon": 1.996615
+},
+{
+"codi_idescat": "430995",
+"codi_ine": "43099",
+"nombre": "la Palma d'Ebre",
+"nombre_indexado": "Palma d'Ebre, la",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.282872,
+"lon": 0.666168
+},
+{
+"codi_idescat": "089058",
+"codi_ine": "08905",
+"nombre": "la Palma de Cervelló",
+"nombre_indexado": "Palma de Cervelló, la",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.411896,
+"lon": 1.970124
+},
+{
+"codi_idescat": "171236",
+"codi_ine": "17123",
+"nombre": "Palol de Revardit",
+"nombre_indexado": "Palol de Revardit",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.069884,
+"lon": 2.796199
+},
+{
+"codi_idescat": "171241",
+"codi_ine": "17124",
+"nombre": "Pals",
+"nombre_indexado": "Pals",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.970993,
+"lon": 3.144941
+},
+{
+"codi_idescat": "081580",
+"codi_ine": "08158",
+"nombre": "el Papiol",
+"nombre_indexado": "Papiol, el",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.438999,
+"lon": 2.01062
+},
+{
+"codi_idescat": "171254",
+"codi_ine": "17125",
+"nombre": "Pardines",
+"nombre_indexado": "Pardines",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.31222,
+"lon": 2.213526
+},
+{
+"codi_idescat": "081593",
+"codi_ine": "08159",
+"nombre": "Parets del Vallès",
+"nombre_indexado": "Parets del Vallès",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.573058,
+"lon": 2.234375
+},
+{
+"codi_idescat": "171267",
+"codi_ine": "17126",
+"nombre": "Parlavà",
+"nombre_indexado": "Parlavà",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.022145,
+"lon": 3.029928
+},
+{
+"codi_idescat": "431016",
+"codi_ine": "43101",
+"nombre": "Passanant i Belltall",
+"nombre_indexado": "Passanant i Belltall",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.531716,
+"lon": 1.196982
+},
+{
+"codi_idescat": "171289",
+"codi_ine": "17128",
+"nombre": "Pau",
+"nombre_indexado": "Pau",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.315816,
+"lon": 3.116169
+},
+{
+"codi_idescat": "431021",
+"codi_ine": "43102",
+"nombre": "Paüls",
+"nombre_indexado": "Paüls",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.92244,
+"lon": 0.400362
+},
+{
+"codi_idescat": "171292",
+"codi_ine": "17129",
+"nombre": "Pedret i Marzà",
+"nombre_indexado": "Pedret i Marzà",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.310801,
+"lon": 3.067522
+},
+{
+"codi_idescat": "251641",
+"codi_ine": "25164",
+"nombre": "Penelles",
+"nombre_indexado": "Penelles",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.757602,
+"lon": 0.965576
+},
+{
+"codi_idescat": "171306",
+"codi_ine": "17130",
+"nombre": "la Pera",
+"nombre_indexado": "Pera, la",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.020413,
+"lon": 2.973315
+},
+{
+"codi_idescat": "081607",
+"codi_ine": "08160",
+"nombre": "Perafita",
+"nombre_indexado": "Perafita",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.042262,
+"lon": 2.106796
+},
+{
+"codi_idescat": "431037",
+"codi_ine": "43103",
+"nombre": "Perafort",
+"nombre_indexado": "Perafort",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.191073,
+"lon": 1.25532
+},
+{
+"codi_idescat": "171328",
+"codi_ine": "17132",
+"nombre": "Peralada",
+"nombre_indexado": "Peralada",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.308241,
+"lon": 3.008139
+},
+{
+"codi_idescat": "251654",
+"codi_ine": "25165",
+"nombre": "Peramola",
+"nombre_indexado": "Peramola",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.057173,
+"lon": 1.267801
+},
+{
+"codi_idescat": "431042",
+"codi_ine": "43104",
+"nombre": "el Perelló",
+"nombre_indexado": "Perelló, el",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.87548,
+"lon": 0.712376
+},
+{
+"codi_idescat": "081614",
+"codi_ine": "08161",
+"nombre": "Piera",
+"nombre_indexado": "Piera",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.517654,
+"lon": 1.742556
+},
+{
+"codi_idescat": "431055",
+"codi_ine": "43105",
+"nombre": "les Piles de Gaià",
+"nombre_indexado": "Piles de Gaià, les",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.503865,
+"lon": 1.34195
+},
+{
+"codi_idescat": "081635",
+"codi_ine": "08163",
+"nombre": "Pineda de Mar",
+"nombre_indexado": "Pineda de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.627442,
+"lon": 2.689338
+},
+{
+"codi_idescat": "431068",
+"codi_ine": "43106",
+"nombre": "el Pinell de Brai",
+"nombre_indexado": "Pinell de Brai, el",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.015469,
+"lon": 0.514395
+},
+{
+"codi_idescat": "251667",
+"codi_ine": "25166",
+"nombre": "Pinell de Solsonès",
+"nombre_indexado": "Pinell de Solsonès",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.950276,
+"lon": 1.418709
+},
+{
+"codi_idescat": "251673",
+"codi_ine": "25167",
+"nombre": "Pinós",
+"nombre_indexado": "Pinós",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.837957,
+"lon": 1.539932
+},
+{
+"codi_idescat": "431074",
+"codi_ine": "43107",
+"nombre": "Pira",
+"nombre_indexado": "Pira",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.423951,
+"lon": 1.201947
+},
+{
+"codi_idescat": "431080",
+"codi_ine": "43108",
+"nombre": "el Pla de Santa Maria",
+"nombre_indexado": "Pla de Santa Maria, el",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.365625,
+"lon": 1.288853
+},
+{
+"codi_idescat": "081640",
+"codi_ine": "08164",
+"nombre": "el Pla del Penedès",
+"nombre_indexado": "Pla del Penedès, el",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.41751,
+"lon": 1.712947
+},
+{
+"codi_idescat": "171334",
+"codi_ine": "17133",
+"nombre": "les Planes d'Hostoles",
+"nombre_indexado": "Planes d'Hostoles, les",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.055535,
+"lon": 2.537176
+},
+{
+"codi_idescat": "171349",
+"codi_ine": "17134",
+"nombre": "Planoles",
+"nombre_indexado": "Planoles",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.316283,
+"lon": 2.103769
+},
+{
+"codi_idescat": "259118",
+"codi_ine": "25911",
+"nombre": "els Plans de Sió",
+"nombre_indexado": "Plans de Sió, els",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.762059,
+"lon": 1.197178
+},
+{
+"codi_idescat": "251689",
+"codi_ine": "25168",
+"nombre": "el Poal",
+"nombre_indexado": "Poal, el",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.678169,
+"lon": 0.856747
+},
+{
+"codi_idescat": "251692",
+"codi_ine": "25169",
+"nombre": "la Pobla de Cérvoles",
+"nombre_indexado": "Pobla de Cérvoles, la",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.367709,
+"lon": 0.915523
+},
+{
+"codi_idescat": "081653",
+"codi_ine": "08165",
+"nombre": "la Pobla de Claramunt",
+"nombre_indexado": "Pobla de Claramunt, la",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.554205,
+"lon": 1.674781
+},
+{
+"codi_idescat": "081666",
+"codi_ine": "08166",
+"nombre": "la Pobla de Lillet",
+"nombre_indexado": "Pobla de Lillet, la",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.244149,
+"lon": 1.974162
+},
+{
+"codi_idescat": "431093",
+"codi_ine": "43109",
+"nombre": "la Pobla de Mafumet",
+"nombre_indexado": "Pobla de Mafumet, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.187578,
+"lon": 1.209706
+},
+{
+"codi_idescat": "431107",
+"codi_ine": "43110",
+"nombre": "la Pobla de Massaluca",
+"nombre_indexado": "Pobla de Massaluca, la",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.180258,
+"lon": 0.353762
+},
+{
+"codi_idescat": "431114",
+"codi_ine": "43111",
+"nombre": "la Pobla de Montornès",
+"nombre_indexado": "Pobla de Montornès, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.176764,
+"lon": 1.414837
+},
+{
+"codi_idescat": "251713",
+"codi_ine": "25171",
+"nombre": "la Pobla de Segur",
+"nombre_indexado": "Pobla de Segur, la",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.249829,
+"lon": 0.968855
+},
+{
+"codi_idescat": "431129",
+"codi_ine": "43112",
+"nombre": "Poboleda",
+"nombre_indexado": "Poboleda",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.23341,
+"lon": 0.844885
+},
+{
+"codi_idescat": "081672",
+"codi_ine": "08167",
+"nombre": "Polinyà",
+"nombre_indexado": "Polinyà",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.557633,
+"lon": 2.156559
+},
+{
+"codi_idescat": "431135",
+"codi_ine": "43113",
+"nombre": "el Pont d'Armentera",
+"nombre_indexado": "Pont d'Armentera, el",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.383674,
+"lon": 1.362805
+},
+{
+"codi_idescat": "250306",
+"codi_ine": "25030",
+"nombre": "el Pont de Bar",
+"nombre_indexado": "Pont de Bar, el",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.372336,
+"lon": 1.60517
+},
+{
+"codi_idescat": "171352",
+"codi_ine": "17135",
+"nombre": "Pont de Molins",
+"nombre_indexado": "Pont de Molins",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.314591,
+"lon": 2.925691
+},
+{
+"codi_idescat": "251734",
+"codi_ine": "25173",
+"nombre": "el Pont de Suert",
+"nombre_indexado": "Pont de Suert, el",
+"comarca": "Alta Ribagorça",
+"provincia": "Lleida",
+"lat": 42.407655,
+"lon": 0.740243
+},
+{
+"codi_idescat": "081825",
+"codi_ine": "08182",
+"nombre": "el Pont de Vilomara i Rocafort",
+"nombre_indexado": "Pont de Vilomara i Rocafort, el",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.699968,
+"lon": 1.870648
+},
+{
+"codi_idescat": "431418",
+"codi_ine": "43141",
+"nombre": "Pontils",
+"nombre_indexado": "Pontils",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.477266,
+"lon": 1.387809
+},
+{
+"codi_idescat": "081688",
+"codi_ine": "08168",
+"nombre": "Pontons",
+"nombre_indexado": "Pontons",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.415632,
+"lon": 1.516827
+},
+{
+"codi_idescat": "171365",
+"codi_ine": "17136",
+"nombre": "Pontós",
+"nombre_indexado": "Pontós",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.186656,
+"lon": 2.916567
+},
+{
+"codi_idescat": "251728",
+"codi_ine": "25172",
+"nombre": "Ponts",
+"nombre_indexado": "Ponts",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.915679,
+"lon": 1.186197
+},
+{
+"codi_idescat": "171371",
+"codi_ine": "17137",
+"nombre": "Porqueres",
+"nombre_indexado": "Porqueres",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.107232,
+"lon": 2.783509
+},
+{
+"codi_idescat": "431140",
+"codi_ine": "43114",
+"nombre": "Porrera",
+"nombre_indexado": "Porrera",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.188959,
+"lon": 0.856047
+},
+{
+"codi_idescat": "171404",
+"codi_ine": "17140",
+"nombre": "el Port de la Selva",
+"nombre_indexado": "Port de la Selva, el",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.338431,
+"lon": 3.204722
+},
+{
+"codi_idescat": "171387",
+"codi_ine": "17138",
+"nombre": "Portbou",
+"nombre_indexado": "Portbou",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.425863,
+"lon": 3.158606
+},
+{
+"codi_idescat": "251749",
+"codi_ine": "25174",
+"nombre": "la Portella",
+"nombre_indexado": "Portella, la",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.739889,
+"lon": 0.639321
+},
+{
+"codi_idescat": "431153",
+"codi_ine": "43115",
+"nombre": "Pradell de la Teixeta",
+"nombre_indexado": "Pradell de la Teixeta",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.156962,
+"lon": 0.875893
+},
+{
+"codi_idescat": "431166",
+"codi_ine": "43116",
+"nombre": "Prades",
+"nombre_indexado": "Prades",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.309622,
+"lon": 0.987925
+},
+{
+"codi_idescat": "431172",
+"codi_ine": "43117",
+"nombre": "Prat de Comte",
+"nombre_indexado": "Prat de Comte",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 40.983775,
+"lon": 0.405235
+},
+{
+"codi_idescat": "081691",
+"codi_ine": "08169",
+"nombre": "el Prat de Llobregat",
+"nombre_indexado": "Prat de Llobregat, el",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.330513,
+"lon": 2.093103
+},
+{
+"codi_idescat": "431188",
+"codi_ine": "43118",
+"nombre": "Pratdip",
+"nombre_indexado": "Pratdip",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.050819,
+"lon": 0.870945
+},
+{
+"codi_idescat": "081712",
+"codi_ine": "08171",
+"nombre": "Prats de Lluçanès",
+"nombre_indexado": "Prats de Lluçanès",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.008975,
+"lon": 2.029558
+},
+{
+"codi_idescat": "081705",
+"codi_ine": "08170",
+"nombre": "els Prats de Rei",
+"nombre_indexado": "Prats de Rei, els",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.705429,
+"lon": 1.541727
+},
+{
+"codi_idescat": "251752",
+"codi_ine": "25175",
+"nombre": "Prats i Sansor",
+"nombre_indexado": "Prats i Sansor",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.364982,
+"lon": 1.836921
+},
+{
+"codi_idescat": "251765",
+"codi_ine": "25176",
+"nombre": "Preixana",
+"nombre_indexado": "Preixana",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.607781,
+"lon": 1.037645
+},
+{
+"codi_idescat": "251771",
+"codi_ine": "25177",
+"nombre": "Preixens",
+"nombre_indexado": "Preixens",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.794052,
+"lon": 1.050648
+},
+{
+"codi_idescat": "082303",
+"codi_ine": "08230",
+"nombre": "Premià de Dalt",
+"nombre_indexado": "Premià de Dalt",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.507274,
+"lon": 2.341978
+},
+{
+"codi_idescat": "081727",
+"codi_ine": "08172",
+"nombre": "Premià de Mar",
+"nombre_indexado": "Premià de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.492392,
+"lon": 2.358107
+},
+{
+"codi_idescat": "171390",
+"codi_ine": "17139",
+"nombre": "les Preses",
+"nombre_indexado": "Preses, les",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.141183,
+"lon": 2.461175
+},
+{
+"codi_idescat": "251790",
+"codi_ine": "25179",
+"nombre": "Prullans",
+"nombre_indexado": "Prullans",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.378873,
+"lon": 1.736749
+},
+{
+"codi_idescat": "081751",
+"codi_ine": "08175",
+"nombre": "Puig-reig",
+"nombre_indexado": "Puig-reig",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 41.974739,
+"lon": 1.878838
+},
+{
+"codi_idescat": "171411",
+"codi_ine": "17141",
+"nombre": "Puigcerdà",
+"nombre_indexado": "Puigcerdà",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.431239,
+"lon": 1.927165
+},
+{
+"codi_idescat": "081748",
+"codi_ine": "08174",
+"nombre": "Puigdàlber",
+"nombre_indexado": "Puigdàlber",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.404407,
+"lon": 1.700908
+},
+{
+"codi_idescat": "251804",
+"codi_ine": "25180",
+"nombre": "Puiggròs",
+"nombre_indexado": "Puiggròs",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.550534,
+"lon": 0.889996
+},
+{
+"codi_idescat": "431191",
+"codi_ine": "43119",
+"nombre": "Puigpelat",
+"nombre_indexado": "Puigpelat",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.279887,
+"lon": 1.296915
+},
+{
+"codi_idescat": "251811",
+"codi_ine": "25181",
+"nombre": "Puigverd d'Agramunt",
+"nombre_indexado": "Puigverd d'Agramunt",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.777278,
+"lon": 1.122035
+},
+{
+"codi_idescat": "251826",
+"codi_ine": "25182",
+"nombre": "Puigverd de Lleida",
+"nombre_indexado": "Puigverd de Lleida",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.543303,
+"lon": 0.73303
+},
+{
+"codi_idescat": "081764",
+"codi_ine": "08176",
+"nombre": "Pujalt",
+"nombre_indexado": "Pujalt",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.717144,
+"lon": 1.420825
+},
+{
+"codi_idescat": "081770",
+"codi_ine": "08177",
+"nombre": "la Quar",
+"nombre_indexado": "Quar, la",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.081016,
+"lon": 1.96165
+},
+{
+"codi_idescat": "171426",
+"codi_ine": "17142",
+"nombre": "Quart",
+"nombre_indexado": "Quart",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.939793,
+"lon": 2.839872
+},
+{
+"codi_idescat": "170433",
+"codi_ine": "17043",
+"nombre": "Queralbs",
+"nombre_indexado": "Queralbs",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.348583,
+"lon": 2.162746
+},
+{
+"codi_idescat": "431205",
+"codi_ine": "43120",
+"nombre": "Querol",
+"nombre_indexado": "Querol",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.422933,
+"lon": 1.397025
+},
+{
+"codi_idescat": "171432",
+"codi_ine": "17143",
+"nombre": "Rabós",
+"nombre_indexado": "Rabós",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.379064,
+"lon": 3.028525
+},
+{
+"codi_idescat": "081786",
+"codi_ine": "08178",
+"nombre": "Rajadell",
+"nombre_indexado": "Rajadell",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.728041,
+"lon": 1.706016
+},
+{
+"codi_idescat": "431362",
+"codi_ine": "43136",
+"nombre": "la Ràpita",
+"nombre_indexado": "Ràpita, la",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.620052,
+"lon": 0.592817
+},
+{
+"codi_idescat": "431212",
+"codi_ine": "43121",
+"nombre": "Rasquera",
+"nombre_indexado": "Rasquera",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.001478,
+"lon": 0.597487
+},
+{
+"codi_idescat": "171447",
+"codi_ine": "17144",
+"nombre": "Regencós",
+"nombre_indexado": "Regencós",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.952446,
+"lon": 3.16989
+},
+{
+"codi_idescat": "081799",
+"codi_ine": "08179",
+"nombre": "Rellinars",
+"nombre_indexado": "Rellinars",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.637353,
+"lon": 1.910811
+},
+{
+"codi_idescat": "431227",
+"codi_ine": "43122",
+"nombre": "Renau",
+"nombre_indexado": "Renau",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.224758,
+"lon": 1.311193
+},
+{
+"codi_idescat": "431233",
+"codi_ine": "43123",
+"nombre": "Reus",
+"nombre_indexado": "Reus",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.155105,
+"lon": 1.108763
+},
+{
+"codi_idescat": "251832",
+"codi_ine": "25183",
+"nombre": "Rialp",
+"nombre_indexado": "Rialp",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.444132,
+"lon": 1.134766
+},
+{
+"codi_idescat": "431248",
+"codi_ine": "43124",
+"nombre": "la Riba",
+"nombre_indexado": "Riba, la",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.318251,
+"lon": 1.178032
+},
+{
+"codi_idescat": "431251",
+"codi_ine": "43125",
+"nombre": "Riba-roja d'Ebre",
+"nombre_indexado": "Riba-roja d'Ebre",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.250705,
+"lon": 0.487613
+},
+{
+"codi_idescat": "259059",
+"codi_ine": "25905",
+"nombre": "Ribera d'Ondara",
+"nombre_indexado": "Ribera d'Ondara",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.625585,
+"lon": 1.340968
+},
+{
+"codi_idescat": "251850",
+"codi_ine": "25185",
+"nombre": "Ribera d'Urgellet",
+"nombre_indexado": "Ribera d'Urgellet",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.312356,
+"lon": 1.383366
+},
+{
+"codi_idescat": "171450",
+"codi_ine": "17145",
+"nombre": "Ribes de Freser",
+"nombre_indexado": "Ribes de Freser",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.306166,
+"lon": 2.167638
+},
+{
+"codi_idescat": "171463",
+"codi_ine": "17146",
+"nombre": "Riells i Viabrea",
+"nombre_indexado": "Riells i Viabrea",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.725202,
+"lon": 2.558162
+},
+{
+"codi_idescat": "431264",
+"codi_ine": "43126",
+"nombre": "la Riera de Gaià",
+"nombre_indexado": "Riera de Gaià, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.164856,
+"lon": 1.361682
+},
+{
+"codi_idescat": "251863",
+"codi_ine": "25186",
+"nombre": "Riner",
+"nombre_indexado": "Riner",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.914499,
+"lon": 1.524971
+},
+{
+"codi_idescat": "171479",
+"codi_ine": "17147",
+"nombre": "Ripoll",
+"nombre_indexado": "Ripoll",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.200867,
+"lon": 2.190587
+},
+{
+"codi_idescat": "081803",
+"codi_ine": "08180",
+"nombre": "Ripollet",
+"nombre_indexado": "Ripollet",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.497105,
+"lon": 2.155082
+},
+{
+"codi_idescat": "259139",
+"codi_ine": "25913",
+"nombre": "Riu de Cerdanya",
+"nombre_indexado": "Riu de Cerdanya",
+"comarca": "Cerdanya",
+"provincia": "Lleida",
+"lat": 42.345221,
+"lon": 1.826031
+},
+{
+"codi_idescat": "171485",
+"codi_ine": "17148",
+"nombre": "Riudarenes",
+"nombre_indexado": "Riudarenes",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.822587,
+"lon": 2.717045
+},
+{
+"codi_idescat": "171498",
+"codi_ine": "17149",
+"nombre": "Riudaura",
+"nombre_indexado": "Riudaura",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.188572,
+"lon": 2.406803
+},
+{
+"codi_idescat": "431270",
+"codi_ine": "43127",
+"nombre": "Riudecanyes",
+"nombre_indexado": "Riudecanyes",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.130167,
+"lon": 0.960676
+},
+{
+"codi_idescat": "431286",
+"codi_ine": "43128",
+"nombre": "Riudecols",
+"nombre_indexado": "Riudecols",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.168515,
+"lon": 0.976047
+},
+{
+"codi_idescat": "171501",
+"codi_ine": "17150",
+"nombre": "Riudellots de la Selva",
+"nombre_indexado": "Riudellots de la Selva",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.892818,
+"lon": 2.803296
+},
+{
+"codi_idescat": "431299",
+"codi_ine": "43129",
+"nombre": "Riudoms",
+"nombre_indexado": "Riudoms",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.138892,
+"lon": 1.051519
+},
+{
+"codi_idescat": "171518",
+"codi_ine": "17151",
+"nombre": "Riumors",
+"nombre_indexado": "Riumors",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.2273,
+"lon": 3.042124
+},
+{
+"codi_idescat": "081810",
+"codi_ine": "08181",
+"nombre": "la Roca del Vallès",
+"nombre_indexado": "Roca del Vallès, la",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.587437,
+"lon": 2.325707
+},
+{
+"codi_idescat": "431303",
+"codi_ine": "43130",
+"nombre": "Rocafort de Queralt",
+"nombre_indexado": "Rocafort de Queralt",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.478031,
+"lon": 1.281495
+},
+{
+"codi_idescat": "431310",
+"codi_ine": "43131",
+"nombre": "Roda de Berà",
+"nombre_indexado": "Roda de Berà",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.185979,
+"lon": 1.4544
+},
+{
+"codi_idescat": "081831",
+"codi_ine": "08183",
+"nombre": "Roda de Ter",
+"nombre_indexado": "Roda de Ter",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.981009,
+"lon": 2.309407
+},
+{
+"codi_idescat": "431325",
+"codi_ine": "43132",
+"nombre": "Rodonyà",
+"nombre_indexado": "Rodonyà",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.279829,
+"lon": 1.399062
+},
+{
+"codi_idescat": "431331",
+"codi_ine": "43133",
+"nombre": "Roquetes",
+"nombre_indexado": "Roquetes",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.820393,
+"lon": 0.502987
+},
+{
+"codi_idescat": "171523",
+"codi_ine": "17152",
+"nombre": "Roses",
+"nombre_indexado": "Roses",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.262191,
+"lon": 3.177887
+},
+{
+"codi_idescat": "251898",
+"codi_ine": "25189",
+"nombre": "Rosselló",
+"nombre_indexado": "Rosselló",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.693288,
+"lon": 0.595234
+},
+{
+"codi_idescat": "431346",
+"codi_ine": "43134",
+"nombre": "el Rourell",
+"nombre_indexado": "Rourell, el",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.224012,
+"lon": 1.218295
+},
+{
+"codi_idescat": "081846",
+"codi_ine": "08184",
+"nombre": "Rubí",
+"nombre_indexado": "Rubí",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.492308,
+"lon": 2.031154
+},
+{
+"codi_idescat": "081859",
+"codi_ine": "08185",
+"nombre": "Rubió",
+"nombre_indexado": "Rubió",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.644454,
+"lon": 1.569969
+},
+{
+"codi_idescat": "171539",
+"codi_ine": "17153",
+"nombre": "Rupià",
+"nombre_indexado": "Rupià",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.020417,
+"lon": 3.010859
+},
+{
+"codi_idescat": "089019",
+"codi_ine": "08901",
+"nombre": "Rupit i Pruit",
+"nombre_indexado": "Rupit i Pruit",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.02356,
+"lon": 2.464781
+},
+{
+"codi_idescat": "081878",
+"codi_ine": "08187",
+"nombre": "Sabadell",
+"nombre_indexado": "Sabadell",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.54622,
+"lon": 2.108276
+},
+{
+"codi_idescat": "081884",
+"codi_ine": "08188",
+"nombre": "Sagàs",
+"nombre_indexado": "Sagàs",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.051927,
+"lon": 1.963009
+},
+{
+"codi_idescat": "251902",
+"codi_ine": "25190",
+"nombre": "Salàs de Pallars",
+"nombre_indexado": "Salàs de Pallars",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.21276,
+"lon": 0.93148
+},
+{
+"codi_idescat": "081901",
+"codi_ine": "08190",
+"nombre": "Saldes",
+"nombre_indexado": "Saldes",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.228659,
+"lon": 1.735385
+},
+{
+"codi_idescat": "171544",
+"codi_ine": "17154",
+"nombre": "Sales de Llierca",
+"nombre_indexado": "Sales de Llierca",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.235622,
+"lon": 2.649819
+},
+{
+"codi_idescat": "081918",
+"codi_ine": "08191",
+"nombre": "Sallent",
+"nombre_indexado": "Sallent",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.824352,
+"lon": 1.896504
+},
+{
+"codi_idescat": "431359",
+"codi_ine": "43135",
+"nombre": "Salomó",
+"nombre_indexado": "Salomó",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.229425,
+"lon": 1.374589
+},
+{
+"codi_idescat": "439057",
+"codi_ine": "43905",
+"nombre": "Salou",
+"nombre_indexado": "Salou",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.081472,
+"lon": 1.134227
+},
+{
+"codi_idescat": "171557",
+"codi_ine": "17155",
+"nombre": "Salt",
+"nombre_indexado": "Salt",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.974483,
+"lon": 2.793078
+},
+{
+"codi_idescat": "251919",
+"codi_ine": "25191",
+"nombre": "Sanaüja",
+"nombre_indexado": "Sanaüja",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.876296,
+"lon": 1.310802
+},
+{
+"codi_idescat": "081944",
+"codi_ine": "08194",
+"nombre": "Sant Adrià de Besòs",
+"nombre_indexado": "Sant Adrià de Besòs",
+"comarca": "Barcelonès",
+"provincia": "Barcelona",
+"lat": 41.430585,
+"lon": 2.218174
+},
+{
+"codi_idescat": "081957",
+"codi_ine": "08195",
+"nombre": "Sant Agustí de Lluçanès",
+"nombre_indexado": "Sant Agustí de Lluçanès",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.085004,
+"lon": 2.127389
+},
+{
+"codi_idescat": "081960",
+"codi_ine": "08196",
+"nombre": "Sant Andreu de la Barca",
+"nombre_indexado": "Sant Andreu de la Barca",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.446816,
+"lon": 1.975557
+},
+{
+"codi_idescat": "081976",
+"codi_ine": "08197",
+"nombre": "Sant Andreu de Llavaneres",
+"nombre_indexado": "Sant Andreu de Llavaneres",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.574421,
+"lon": 2.483268
+},
+{
+"codi_idescat": "171576",
+"codi_ine": "17157",
+"nombre": "Sant Andreu Salou",
+"nombre_indexado": "Sant Andreu Salou",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.873535,
+"lon": 2.825403
+},
+{
+"codi_idescat": "171833",
+"codi_ine": "17183",
+"nombre": "Sant Aniol de Finestres",
+"nombre_indexado": "Sant Aniol de Finestres",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.063501,
+"lon": 2.614794
+},
+{
+"codi_idescat": "081982",
+"codi_ine": "08198",
+"nombre": "Sant Antoni de Vilamajor",
+"nombre_indexado": "Sant Antoni de Vilamajor",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.673531,
+"lon": 2.401225
+},
+{
+"codi_idescat": "081995",
+"codi_ine": "08199",
+"nombre": "Sant Bartomeu del Grau",
+"nombre_indexado": "Sant Bartomeu del Grau",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.981046,
+"lon": 2.174858
+},
+{
+"codi_idescat": "082009",
+"codi_ine": "08200",
+"nombre": "Sant Boi de Llobregat",
+"nombre_indexado": "Sant Boi de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.346778,
+"lon": 2.045211
+},
+{
+"codi_idescat": "082016",
+"codi_ine": "08201",
+"nombre": "Sant Boi de Lluçanès",
+"nombre_indexado": "Sant Boi de Lluçanès",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.057126,
+"lon": 2.151867
+},
+{
+"codi_idescat": "082037",
+"codi_ine": "08203",
+"nombre": "Sant Cebrià de Vallalta",
+"nombre_indexado": "Sant Cebrià de Vallalta",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.619754,
+"lon": 2.59966
+},
+{
+"codi_idescat": "082021",
+"codi_ine": "08202",
+"nombre": "Sant Celoni",
+"nombre_indexado": "Sant Celoni",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.689975,
+"lon": 2.49201
+},
+{
+"codi_idescat": "082042",
+"codi_ine": "08204",
+"nombre": "Sant Climent de Llobregat",
+"nombre_indexado": "Sant Climent de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.337675,
+"lon": 1.996036
+},
+{
+"codi_idescat": "171582",
+"codi_ine": "17158",
+"nombre": "Sant Climent Sescebes",
+"nombre_indexado": "Sant Climent Sescebes",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.368782,
+"lon": 2.980503
+},
+{
+"codi_idescat": "082055",
+"codi_ine": "08205",
+"nombre": "Sant Cugat del Vallès",
+"nombre_indexado": "Sant Cugat del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.470805,
+"lon": 2.08493
+},
+{
+"codi_idescat": "082068",
+"codi_ine": "08206",
+"nombre": "Sant Cugat Sesgarrigues",
+"nombre_indexado": "Sant Cugat Sesgarrigues",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.364372,
+"lon": 1.75283
+},
+{
+"codi_idescat": "251961",
+"codi_ine": "25196",
+"nombre": "Sant Esteve de la Sarga",
+"nombre_indexado": "Sant Esteve de la Sarga",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.079635,
+"lon": 0.76369
+},
+{
+"codi_idescat": "082074",
+"codi_ine": "08207",
+"nombre": "Sant Esteve de Palautordera",
+"nombre_indexado": "Sant Esteve de Palautordera",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.702551,
+"lon": 2.436821
+},
+{
+"codi_idescat": "082080",
+"codi_ine": "08208",
+"nombre": "Sant Esteve Sesrovires",
+"nombre_indexado": "Sant Esteve Sesrovires",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.493444,
+"lon": 1.873842
+},
+{
+"codi_idescat": "171595",
+"codi_ine": "17159",
+"nombre": "Sant Feliu de Buixalleu",
+"nombre_indexado": "Sant Feliu de Buixalleu",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.73539,
+"lon": 2.607589
+},
+{
+"codi_idescat": "082107",
+"codi_ine": "08210",
+"nombre": "Sant Feliu de Codines",
+"nombre_indexado": "Sant Feliu de Codines",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.688845,
+"lon": 2.16408
+},
+{
+"codi_idescat": "171609",
+"codi_ine": "17160",
+"nombre": "Sant Feliu de Guíxols",
+"nombre_indexado": "Sant Feliu de Guíxols",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.780386,
+"lon": 3.028607
+},
+{
+"codi_idescat": "082114",
+"codi_ine": "08211",
+"nombre": "Sant Feliu de Llobregat",
+"nombre_indexado": "Sant Feliu de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.3809,
+"lon": 2.045552
+},
+{
+"codi_idescat": "171616",
+"codi_ine": "17161",
+"nombre": "Sant Feliu de Pallerols",
+"nombre_indexado": "Sant Feliu de Pallerols",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.075579,
+"lon": 2.507024
+},
+{
+"codi_idescat": "082129",
+"codi_ine": "08212",
+"nombre": "Sant Feliu Sasserra",
+"nombre_indexado": "Sant Feliu Sasserra",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.944378,
+"lon": 2.022429
+},
+{
+"codi_idescat": "171621",
+"codi_ine": "17162",
+"nombre": "Sant Ferriol",
+"nombre_indexado": "Sant Ferriol",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.197815,
+"lon": 2.668523
+},
+{
+"codi_idescat": "082093",
+"codi_ine": "08209",
+"nombre": "Sant Fost de Campsentelles",
+"nombre_indexado": "Sant Fost de Campsentelles",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.518798,
+"lon": 2.232603
+},
+{
+"codi_idescat": "082135",
+"codi_ine": "08213",
+"nombre": "Sant Fruitós de Bages",
+"nombre_indexado": "Sant Fruitós de Bages",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.750831,
+"lon": 1.873697
+},
+{
+"codi_idescat": "171637",
+"codi_ine": "17163",
+"nombre": "Sant Gregori",
+"nombre_indexado": "Sant Gregori",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.9907,
+"lon": 2.760172
+},
+{
+"codi_idescat": "251924",
+"codi_ine": "25192",
+"nombre": "Sant Guim de Freixenet",
+"nombre_indexado": "Sant Guim de Freixenet",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.655668,
+"lon": 1.418591
+},
+{
+"codi_idescat": "251977",
+"codi_ine": "25197",
+"nombre": "Sant Guim de la Plana",
+"nombre_indexado": "Sant Guim de la Plana",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.762941,
+"lon": 1.324077
+},
+{
+"codi_idescat": "171642",
+"codi_ine": "17164",
+"nombre": "Sant Hilari Sacalm",
+"nombre_indexado": "Sant Hilari Sacalm",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.879178,
+"lon": 2.508764
+},
+{
+"codi_idescat": "082153",
+"codi_ine": "08215",
+"nombre": "Sant Hipòlit de Voltregà",
+"nombre_indexado": "Sant Hipòlit de Voltregà",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.015333,
+"lon": 2.236422
+},
+{
+"codi_idescat": "081939",
+"codi_ine": "08193",
+"nombre": "Sant Iscle de Vallalta",
+"nombre_indexado": "Sant Iscle de Vallalta",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.624424,
+"lon": 2.568723
+},
+{
+"codi_idescat": "439023",
+"codi_ine": "43902",
+"nombre": "Sant Jaume d'Enveja",
+"nombre_indexado": "Sant Jaume d'Enveja",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.707051,
+"lon": 0.71947
+},
+{
+"codi_idescat": "082166",
+"codi_ine": "08216",
+"nombre": "Sant Jaume de Frontanyà",
+"nombre_indexado": "Sant Jaume de Frontanyà",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.187287,
+"lon": 2.02379
+},
+{
+"codi_idescat": "171655",
+"codi_ine": "17165",
+"nombre": "Sant Jaume de Llierca",
+"nombre_indexado": "Sant Jaume de Llierca",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.212863,
+"lon": 2.608585
+},
+{
+"codi_idescat": "431378",
+"codi_ine": "43137",
+"nombre": "Sant Jaume dels Domenys",
+"nombre_indexado": "Sant Jaume dels Domenys",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.299281,
+"lon": 1.558929
+},
+{
+"codi_idescat": "171674",
+"codi_ine": "17167",
+"nombre": "Sant Joan de les Abadesses",
+"nombre_indexado": "Sant Joan de les Abadesses",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.232779,
+"lon": 2.284822
+},
+{
+"codi_idescat": "171680",
+"codi_ine": "17168",
+"nombre": "Sant Joan de Mollet",
+"nombre_indexado": "Sant Joan de Mollet",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.04567,
+"lon": 2.942719
+},
+{
+"codi_idescat": "082188",
+"codi_ine": "08218",
+"nombre": "Sant Joan de Vilatorrada",
+"nombre_indexado": "Sant Joan de Vilatorrada",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.745485,
+"lon": 1.804859
+},
+{
+"codi_idescat": "082172",
+"codi_ine": "08217",
+"nombre": "Sant Joan Despí",
+"nombre_indexado": "Sant Joan Despí",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.367027,
+"lon": 2.05604
+},
+{
+"codi_idescat": "171851",
+"codi_ine": "17185",
+"nombre": "Sant Joan les Fonts",
+"nombre_indexado": "Sant Joan les Fonts",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.212645,
+"lon": 2.51178
+},
+{
+"codi_idescat": "171668",
+"codi_ine": "17166",
+"nombre": "Sant Jordi Desvalls",
+"nombre_indexado": "Sant Jordi Desvalls",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.072064,
+"lon": 2.953833
+},
+{
+"codi_idescat": "089030",
+"codi_ine": "08903",
+"nombre": "Sant Julià de Cerdanyola",
+"nombre_indexado": "Sant Julià de Cerdanyola",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.223669,
+"lon": 1.892847
+},
+{
+"codi_idescat": "171693",
+"codi_ine": "17169",
+"nombre": "Sant Julià de Ramis",
+"nombre_indexado": "Sant Julià de Ramis",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.034541,
+"lon": 2.839586
+},
+{
+"codi_idescat": "082205",
+"codi_ine": "08220",
+"nombre": "Sant Julià de Vilatorta",
+"nombre_indexado": "Sant Julià de Vilatorta",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.921926,
+"lon": 2.325099
+},
+{
+"codi_idescat": "179032",
+"codi_ine": "17903",
+"nombre": "Sant Julià del Llor i Bonmatí",
+"nombre_indexado": "Sant Julià del Llor i Bonmatí",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.97041,
+"lon": 2.66411
+},
+{
+"codi_idescat": "082212",
+"codi_ine": "08221",
+"nombre": "Sant Just Desvern",
+"nombre_indexado": "Sant Just Desvern",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.385986,
+"lon": 2.075766
+},
+{
+"codi_idescat": "082227",
+"codi_ine": "08222",
+"nombre": "Sant Llorenç d'Hortons",
+"nombre_indexado": "Sant Llorenç d'Hortons",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.467115,
+"lon": 1.824509
+},
+{
+"codi_idescat": "171714",
+"codi_ine": "17171",
+"nombre": "Sant Llorenç de la Muga",
+"nombre_indexado": "Sant Llorenç de la Muga",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.319986,
+"lon": 2.789555
+},
+{
+"codi_idescat": "251930",
+"codi_ine": "25193",
+"nombre": "Sant Llorenç de Morunys",
+"nombre_indexado": "Sant Llorenç de Morunys",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 42.137035,
+"lon": 1.591893
+},
+{
+"codi_idescat": "082233",
+"codi_ine": "08223",
+"nombre": "Sant Llorenç Savall",
+"nombre_indexado": "Sant Llorenç Savall",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.678725,
+"lon": 2.05831
+},
+{
+"codi_idescat": "082251",
+"codi_ine": "08225",
+"nombre": "Sant Martí d'Albars",
+"nombre_indexado": "Sant Martí d'Albars",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.028267,
+"lon": 2.073873
+},
+{
+"codi_idescat": "082248",
+"codi_ine": "08224",
+"nombre": "Sant Martí de Centelles",
+"nombre_indexado": "Sant Martí de Centelles",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.765624,
+"lon": 2.204583
+},
+{
+"codi_idescat": "171729",
+"codi_ine": "17172",
+"nombre": "Sant Martí de Llémena",
+"nombre_indexado": "Sant Martí de Llémena",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.036396,
+"lon": 2.647533
+},
+{
+"codi_idescat": "259025",
+"codi_ine": "25902",
+"nombre": "Sant Martí de Riucorb",
+"nombre_indexado": "Sant Martí de Riucorb",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.559144,
+"lon": 1.054532
+},
+{
+"codi_idescat": "082264",
+"codi_ine": "08226",
+"nombre": "Sant Martí de Tous",
+"nombre_indexado": "Sant Martí de Tous",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.559869,
+"lon": 1.524537
+},
+{
+"codi_idescat": "082270",
+"codi_ine": "08227",
+"nombre": "Sant Martí Sarroca",
+"nombre_indexado": "Sant Martí Sarroca",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.38477,
+"lon": 1.611535
+},
+{
+"codi_idescat": "082286",
+"codi_ine": "08228",
+"nombre": "Sant Martí Sesgueioles",
+"nombre_indexado": "Sant Martí Sesgueioles",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.702306,
+"lon": 1.488299
+},
+{
+"codi_idescat": "171735",
+"codi_ine": "17173",
+"nombre": "Sant Martí Vell",
+"nombre_indexado": "Sant Martí Vell",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.019778,
+"lon": 2.931088
+},
+{
+"codi_idescat": "082299",
+"codi_ine": "08229",
+"nombre": "Sant Mateu de Bages",
+"nombre_indexado": "Sant Mateu de Bages",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.796653,
+"lon": 1.732732
+},
+{
+"codi_idescat": "171740",
+"codi_ine": "17174",
+"nombre": "Sant Miquel de Campmajor",
+"nombre_indexado": "Sant Miquel de Campmajor",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.126012,
+"lon": 2.684459
+},
+{
+"codi_idescat": "171753",
+"codi_ine": "17175",
+"nombre": "Sant Miquel de Fluvià",
+"nombre_indexado": "Sant Miquel de Fluvià",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.171968,
+"lon": 2.991704
+},
+{
+"codi_idescat": "171766",
+"codi_ine": "17176",
+"nombre": "Sant Mori",
+"nombre_indexado": "Sant Mori",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.153776,
+"lon": 2.990767
+},
+{
+"codi_idescat": "171772",
+"codi_ine": "17177",
+"nombre": "Sant Pau de Segúries",
+"nombre_indexado": "Sant Pau de Segúries",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.260861,
+"lon": 2.364922
+},
+{
+"codi_idescat": "082310",
+"codi_ine": "08231",
+"nombre": "Sant Pere de Ribes",
+"nombre_indexado": "Sant Pere de Ribes",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.262268,
+"lon": 1.772091
+},
+{
+"codi_idescat": "082325",
+"codi_ine": "08232",
+"nombre": "Sant Pere de Riudebitlles",
+"nombre_indexado": "Sant Pere de Riudebitlles",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.454024,
+"lon": 1.702994
+},
+{
+"codi_idescat": "082331",
+"codi_ine": "08233",
+"nombre": "Sant Pere de Torelló",
+"nombre_indexado": "Sant Pere de Torelló",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.075015,
+"lon": 2.296791
+},
+{
+"codi_idescat": "082346",
+"codi_ine": "08234",
+"nombre": "Sant Pere de Vilamajor",
+"nombre_indexado": "Sant Pere de Vilamajor",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.684148,
+"lon": 2.388374
+},
+{
+"codi_idescat": "171788",
+"codi_ine": "17178",
+"nombre": "Sant Pere Pescador",
+"nombre_indexado": "Sant Pere Pescador",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.188157,
+"lon": 3.08196
+},
+{
+"codi_idescat": "081897",
+"codi_ine": "08189",
+"nombre": "Sant Pere Sallavinera",
+"nombre_indexado": "Sant Pere Sallavinera",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.736691,
+"lon": 1.575372
+},
+{
+"codi_idescat": "082359",
+"codi_ine": "08235",
+"nombre": "Sant Pol de Mar",
+"nombre_indexado": "Sant Pol de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.60021,
+"lon": 2.621423
+},
+{
+"codi_idescat": "082362",
+"codi_ine": "08236",
+"nombre": "Sant Quintí de Mediona",
+"nombre_indexado": "Sant Quintí de Mediona",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.462181,
+"lon": 1.662972
+},
+{
+"codi_idescat": "082378",
+"codi_ine": "08237",
+"nombre": "Sant Quirze de Besora",
+"nombre_indexado": "Sant Quirze de Besora",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.100159,
+"lon": 2.222831
+},
+{
+"codi_idescat": "082384",
+"codi_ine": "08238",
+"nombre": "Sant Quirze del Vallès",
+"nombre_indexado": "Sant Quirze del Vallès",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.533104,
+"lon": 2.080789
+},
+{
+"codi_idescat": "082397",
+"codi_ine": "08239",
+"nombre": "Sant Quirze Safaja",
+"nombre_indexado": "Sant Quirze Safaja",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.727989,
+"lon": 2.155008
+},
+{
+"codi_idescat": "251945",
+"codi_ine": "25194",
+"nombre": "Sant Ramon",
+"nombre_indexado": "Sant Ramon",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.724533,
+"lon": 1.357903
+},
+{
+"codi_idescat": "082401",
+"codi_ine": "08240",
+"nombre": "Sant Sadurní d'Anoia",
+"nombre_indexado": "Sant Sadurní d'Anoia",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.424097,
+"lon": 1.786539
+},
+{
+"codi_idescat": "082418",
+"codi_ine": "08241",
+"nombre": "Sant Sadurní d'Osormort",
+"nombre_indexado": "Sant Sadurní d'Osormort",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.901918,
+"lon": 2.381486
+},
+{
+"codi_idescat": "080983",
+"codi_ine": "08098",
+"nombre": "Sant Salvador de Guardiola",
+"nombre_indexado": "Sant Salvador de Guardiola",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.679447,
+"lon": 1.766947
+},
+{
+"codi_idescat": "082628",
+"codi_ine": "08262",
+"nombre": "Sant Vicenç de Castellet",
+"nombre_indexado": "Sant Vicenç de Castellet",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.665518,
+"lon": 1.863883
+},
+{
+"codi_idescat": "082649",
+"codi_ine": "08264",
+"nombre": "Sant Vicenç de Montalt",
+"nombre_indexado": "Sant Vicenç de Montalt",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.578334,
+"lon": 2.509331
+},
+{
+"codi_idescat": "082652",
+"codi_ine": "08265",
+"nombre": "Sant Vicenç de Torelló",
+"nombre_indexado": "Sant Vicenç de Torelló",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.061435,
+"lon": 2.273774
+},
+{
+"codi_idescat": "082634",
+"codi_ine": "08263",
+"nombre": "Sant Vicenç dels Horts",
+"nombre_indexado": "Sant Vicenç dels Horts",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.393392,
+"lon": 2.009983
+},
+{
+"codi_idescat": "431384",
+"codi_ine": "43138",
+"nombre": "Santa Bàrbara",
+"nombre_indexado": "Santa Bàrbara",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.71452,
+"lon": 0.492413
+},
+{
+"codi_idescat": "082439",
+"codi_ine": "08243",
+"nombre": "Santa Cecília de Voltregà",
+"nombre_indexado": "Santa Cecília de Voltregà",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.993142,
+"lon": 2.222287
+},
+{
+"codi_idescat": "082444",
+"codi_ine": "08244",
+"nombre": "Santa Coloma de Cervelló",
+"nombre_indexado": "Santa Coloma de Cervelló",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.367404,
+"lon": 2.015794
+},
+{
+"codi_idescat": "171805",
+"codi_ine": "17180",
+"nombre": "Santa Coloma de Farners",
+"nombre_indexado": "Santa Coloma de Farners",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.864077,
+"lon": 2.662652
+},
+{
+"codi_idescat": "082457",
+"codi_ine": "08245",
+"nombre": "Santa Coloma de Gramenet",
+"nombre_indexado": "Santa Coloma de Gramenet",
+"comarca": "Barcelonès",
+"provincia": "Barcelona",
+"lat": 41.451786,
+"lon": 2.208136
+},
+{
+"codi_idescat": "431397",
+"codi_ine": "43139",
+"nombre": "Santa Coloma de Queralt",
+"nombre_indexado": "Santa Coloma de Queralt",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.532422,
+"lon": 1.383889
+},
+{
+"codi_idescat": "171812",
+"codi_ine": "17181",
+"nombre": "Santa Cristina d'Aro",
+"nombre_indexado": "Santa Cristina d'Aro",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.812686,
+"lon": 2.996348
+},
+{
+"codi_idescat": "082460",
+"codi_ine": "08246",
+"nombre": "Santa Eugènia de Berga",
+"nombre_indexado": "Santa Eugènia de Berga",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.900188,
+"lon": 2.283162
+},
+{
+"codi_idescat": "082476",
+"codi_ine": "08247",
+"nombre": "Santa Eulàlia de Riuprimer",
+"nombre_indexado": "Santa Eulàlia de Riuprimer",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.911011,
+"lon": 2.18812
+},
+{
+"codi_idescat": "082482",
+"codi_ine": "08248",
+"nombre": "Santa Eulàlia de Ronçana",
+"nombre_indexado": "Santa Eulàlia de Ronçana",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.652489,
+"lon": 2.22954
+},
+{
+"codi_idescat": "082495",
+"codi_ine": "08249",
+"nombre": "Santa Fe del Penedès",
+"nombre_indexado": "Santa Fe del Penedès",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.384545,
+"lon": 1.720947
+},
+{
+"codi_idescat": "171827",
+"codi_ine": "17182",
+"nombre": "Santa Llogaia d'Àlguema",
+"nombre_indexado": "Santa Llogaia d'Àlguema",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.233329,
+"lon": 2.95202
+},
+{
+"codi_idescat": "082508",
+"codi_ine": "08250",
+"nombre": "Santa Margarida de Montbui",
+"nombre_indexado": "Santa Margarida de Montbui",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.575157,
+"lon": 1.607754
+},
+{
+"codi_idescat": "082515",
+"codi_ine": "08251",
+"nombre": "Santa Margarida i els Monjos",
+"nombre_indexado": "Santa Margarida i els Monjos",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.322391,
+"lon": 1.663444
+},
+{
+"codi_idescat": "082589",
+"codi_ine": "08258",
+"nombre": "Santa Maria d'Oló",
+"nombre_indexado": "Santa Maria d'Oló",
+"comarca": "Moianès",
+"provincia": "Barcelona",
+"lat": 41.87382,
+"lon": 2.035605
+},
+{
+"codi_idescat": "082536",
+"codi_ine": "08253",
+"nombre": "Santa Maria de Besora",
+"nombre_indexado": "Santa Maria de Besora",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.126812,
+"lon": 2.257911
+},
+{
+"codi_idescat": "082567",
+"codi_ine": "08256",
+"nombre": "Santa Maria de Martorelles",
+"nombre_indexado": "Santa Maria de Martorelles",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.519617,
+"lon": 2.25326
+},
+{
+"codi_idescat": "082554",
+"codi_ine": "08255",
+"nombre": "Santa Maria de Merlès",
+"nombre_indexado": "Santa Maria de Merlès",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.001016,
+"lon": 1.978038
+},
+{
+"codi_idescat": "082573",
+"codi_ine": "08257",
+"nombre": "Santa Maria de Miralles",
+"nombre_indexado": "Santa Maria de Miralles",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.518079,
+"lon": 1.52499
+},
+{
+"codi_idescat": "082592",
+"codi_ine": "08259",
+"nombre": "Santa Maria de Palautordera",
+"nombre_indexado": "Santa Maria de Palautordera",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.693238,
+"lon": 2.445888
+},
+{
+"codi_idescat": "431401",
+"codi_ine": "43140",
+"nombre": "Santa Oliva",
+"nombre_indexado": "Santa Oliva",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.253118,
+"lon": 1.5507
+},
+{
+"codi_idescat": "171848",
+"codi_ine": "17184",
+"nombre": "Santa Pau",
+"nombre_indexado": "Santa Pau",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.144269,
+"lon": 2.571364
+},
+{
+"codi_idescat": "082606",
+"codi_ine": "08260",
+"nombre": "Santa Perpètua de Mogoda",
+"nombre_indexado": "Santa Perpètua de Mogoda",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.534919,
+"lon": 2.18317
+},
+{
+"codi_idescat": "082613",
+"codi_ine": "08261",
+"nombre": "Santa Susanna",
+"nombre_indexado": "Santa Susanna",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.635421,
+"lon": 2.70755
+},
+{
+"codi_idescat": "081923",
+"codi_ine": "08192",
+"nombre": "Santpedor",
+"nombre_indexado": "Santpedor",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.78307,
+"lon": 1.839202
+},
+{
+"codi_idescat": "431423",
+"codi_ine": "43142",
+"nombre": "Sarral",
+"nombre_indexado": "Sarral",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.444603,
+"lon": 1.248579
+},
+{
+"codi_idescat": "171864",
+"codi_ine": "17186",
+"nombre": "Sarrià de Ter",
+"nombre_indexado": "Sarrià de Ter",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.018476,
+"lon": 2.825438
+},
+{
+"codi_idescat": "252017",
+"codi_ine": "25201",
+"nombre": "Sarroca de Bellera",
+"nombre_indexado": "Sarroca de Bellera",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.35972,
+"lon": 0.881273
+},
+{
+"codi_idescat": "252000",
+"codi_ine": "25200",
+"nombre": "Sarroca de Lleida",
+"nombre_indexado": "Sarroca de Lleida",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.458434,
+"lon": 0.562054
+},
+{
+"codi_idescat": "171870",
+"codi_ine": "17187",
+"nombre": "Saus, Camallera i Llampaies",
+"nombre_indexado": "Saus, Camallera i Llampaies",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.123133,
+"lon": 2.963759
+},
+{
+"codi_idescat": "431439",
+"codi_ine": "43143",
+"nombre": "Savallà del Comtat",
+"nombre_indexado": "Savallà del Comtat",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.543117,
+"lon": 1.298932
+},
+{
+"codi_idescat": "431444",
+"codi_ine": "43144",
+"nombre": "la Secuita",
+"nombre_indexado": "Secuita, la",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.204646,
+"lon": 1.279594
+},
+{
+"codi_idescat": "171886",
+"codi_ine": "17188",
+"nombre": "la Selva de Mar",
+"nombre_indexado": "Selva de Mar, la",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.324488,
+"lon": 3.186473
+},
+{
+"codi_idescat": "431457",
+"codi_ine": "43145",
+"nombre": "la Selva del Camp",
+"nombre_indexado": "Selva del Camp, la",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.215349,
+"lon": 1.137083
+},
+{
+"codi_idescat": "431460",
+"codi_ine": "43146",
+"nombre": "Senan",
+"nombre_indexado": "Senan",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.469951,
+"lon": 1.088426
+},
+{
+"codi_idescat": "430445",
+"codi_ine": "43044",
+"nombre": "la Sénia",
+"nombre_indexado": "Sénia, la",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.633081,
+"lon": 0.286093
+},
+{
+"codi_idescat": "252022",
+"codi_ine": "25202",
+"nombre": "Senterada",
+"nombre_indexado": "Senterada",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.324939,
+"lon": 0.937451
+},
+{
+"codi_idescat": "250352",
+"codi_ine": "25035",
+"nombre": "la Sentiu de Sió",
+"nombre_indexado": "Sentiu de Sió, la",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.804805,
+"lon": 0.878457
+},
+{
+"codi_idescat": "082671",
+"codi_ine": "08267",
+"nombre": "Sentmenat",
+"nombre_indexado": "Sentmenat",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.608665,
+"lon": 2.135428
+},
+{
+"codi_idescat": "171903",
+"codi_ine": "17190",
+"nombre": "Serinyà",
+"nombre_indexado": "Serinyà",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.169063,
+"lon": 2.744393
+},
+{
+"codi_idescat": "252043",
+"codi_ine": "25204",
+"nombre": "Seròs",
+"nombre_indexado": "Seròs",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.463292,
+"lon": 0.409552
+},
+{
+"codi_idescat": "171910",
+"codi_ine": "17191",
+"nombre": "Serra de Daró",
+"nombre_indexado": "Serra de Daró",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.028334,
+"lon": 3.072067
+},
+{
+"codi_idescat": "171925",
+"codi_ine": "17192",
+"nombre": "Setcases",
+"nombre_indexado": "Setcases",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.375371,
+"lon": 2.30118
+},
+{
+"codi_idescat": "252038",
+"codi_ine": "25203",
+"nombre": "la Seu d'Urgell",
+"nombre_indexado": "Seu d'Urgell, la",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.358163,
+"lon": 1.462013
+},
+{
+"codi_idescat": "082690",
+"codi_ine": "08269",
+"nombre": "Seva",
+"nombre_indexado": "Seva",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.838854,
+"lon": 2.279824
+},
+{
+"codi_idescat": "252056",
+"codi_ine": "25205",
+"nombre": "Sidamon",
+"nombre_indexado": "Sidamon",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.62929,
+"lon": 0.832005
+},
+{
+"codi_idescat": "171931",
+"codi_ine": "17193",
+"nombre": "Sils",
+"nombre_indexado": "Sils",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.81083,
+"lon": 2.742934
+},
+{
+"codi_idescat": "082704",
+"codi_ine": "08270",
+"nombre": "Sitges",
+"nombre_indexado": "Sitges",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.234907,
+"lon": 1.811618
+},
+{
+"codi_idescat": "170524",
+"codi_ine": "17052",
+"nombre": "Siurana",
+"nombre_indexado": "Siurana",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.209474,
+"lon": 2.99411
+},
+{
+"codi_idescat": "082711",
+"codi_ine": "08271",
+"nombre": "Sobremunt",
+"nombre_indexado": "Sobremunt",
+"comarca": "Lluçanès",
+"provincia": "Barcelona",
+"lat": 42.036039,
+"lon": 2.166952
+},
+{
+"codi_idescat": "252069",
+"codi_ine": "25206",
+"nombre": "el Soleràs",
+"nombre_indexado": "Soleràs, el",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.413035,
+"lon": 0.681659
+},
+{
+"codi_idescat": "431476",
+"codi_ine": "43147",
+"nombre": "Solivella",
+"nombre_indexado": "Solivella",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.456004,
+"lon": 1.177611
+},
+{
+"codi_idescat": "252075",
+"codi_ine": "25207",
+"nombre": "Solsona",
+"nombre_indexado": "Solsona",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.994348,
+"lon": 1.518178
+},
+{
+"codi_idescat": "082726",
+"codi_ine": "08272",
+"nombre": "Sora",
+"nombre_indexado": "Sora",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.112524,
+"lon": 2.160576
+},
+{
+"codi_idescat": "252081",
+"codi_ine": "25208",
+"nombre": "Soriguera",
+"nombre_indexado": "Soriguera",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.379677,
+"lon": 1.161413
+},
+{
+"codi_idescat": "252094",
+"codi_ine": "25209",
+"nombre": "Sort",
+"nombre_indexado": "Sort",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.411135,
+"lon": 1.129822
+},
+{
+"codi_idescat": "252108",
+"codi_ine": "25210",
+"nombre": "Soses",
+"nombre_indexado": "Soses",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.533146,
+"lon": 0.487489
+},
+{
+"codi_idescat": "082732",
+"codi_ine": "08273",
+"nombre": "Subirats",
+"nombre_indexado": "Subirats",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.383509,
+"lon": 1.796184
+},
+{
+"codi_idescat": "252115",
+"codi_ine": "25211",
+"nombre": "Sudanell",
+"nombre_indexado": "Sudanell",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.557613,
+"lon": 0.567232
+},
+{
+"codi_idescat": "252120",
+"codi_ine": "25212",
+"nombre": "Sunyer",
+"nombre_indexado": "Sunyer",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.523258,
+"lon": 0.593018
+},
+{
+"codi_idescat": "082747",
+"codi_ine": "08274",
+"nombre": "Súria",
+"nombre_indexado": "Súria",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.831241,
+"lon": 1.754309
+},
+{
+"codi_idescat": "171946",
+"codi_ine": "17194",
+"nombre": "Susqueda",
+"nombre_indexado": "Susqueda",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 42.014545,
+"lon": 2.546978
+},
+{
+"codi_idescat": "082763",
+"codi_ine": "08276",
+"nombre": "Tagamanent",
+"nombre_indexado": "Tagamanent",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.737632,
+"lon": 2.267121
+},
+{
+"codi_idescat": "082779",
+"codi_ine": "08277",
+"nombre": "Talamanca",
+"nombre_indexado": "Talamanca",
+"comarca": "Bages",
+"provincia": "Barcelona",
+"lat": 41.738157,
+"lon": 1.97725
+},
+{
+"codi_idescat": "252154",
+"codi_ine": "25215",
+"nombre": "Talarn",
+"nombre_indexado": "Talarn",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.185549,
+"lon": 0.900185
+},
+{
+"codi_idescat": "252167",
+"codi_ine": "25216",
+"nombre": "Talavera",
+"nombre_indexado": "Talavera",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.582054,
+"lon": 1.338204
+},
+{
+"codi_idescat": "171959",
+"codi_ine": "17195",
+"nombre": "la Tallada d'Empordà",
+"nombre_indexado": "Tallada d'Empordà, la",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.080607,
+"lon": 3.055232
+},
+{
+"codi_idescat": "082785",
+"codi_ine": "08278",
+"nombre": "Taradell",
+"nombre_indexado": "Taradell",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.874139,
+"lon": 2.28757
+},
+{
+"codi_idescat": "431482",
+"codi_ine": "43148",
+"nombre": "Tarragona",
+"nombre_indexado": "Tarragona",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.116928,
+"lon": 1.25533
+},
+{
+"codi_idescat": "252173",
+"codi_ine": "25217",
+"nombre": "Tàrrega",
+"nombre_indexado": "Tàrrega",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.646404,
+"lon": 1.139369
+},
+{
+"codi_idescat": "252189",
+"codi_ine": "25218",
+"nombre": "Tarrés",
+"nombre_indexado": "Tarrés",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.42257,
+"lon": 1.019648
+},
+{
+"codi_idescat": "252192",
+"codi_ine": "25219",
+"nombre": "Tarroja de Segarra",
+"nombre_indexado": "Tarroja de Segarra",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.730448,
+"lon": 1.274248
+},
+{
+"codi_idescat": "082750",
+"codi_ine": "08275",
+"nombre": "Tavèrnoles",
+"nombre_indexado": "Tavèrnoles",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.952072,
+"lon": 2.326493
+},
+{
+"codi_idescat": "082802",
+"codi_ine": "08280",
+"nombre": "Tavertet",
+"nombre_indexado": "Tavertet",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.99573,
+"lon": 2.419269
+},
+{
+"codi_idescat": "082819",
+"codi_ine": "08281",
+"nombre": "Teià",
+"nombre_indexado": "Teià",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.499634,
+"lon": 2.319523
+},
+{
+"codi_idescat": "252206",
+"codi_ine": "25220",
+"nombre": "Térmens",
+"nombre_indexado": "Térmens",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.717465,
+"lon": 0.760563
+},
+{
+"codi_idescat": "171962",
+"codi_ine": "17196",
+"nombre": "Terrades",
+"nombre_indexado": "Terrades",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.310393,
+"lon": 2.839785
+},
+{
+"codi_idescat": "082798",
+"codi_ine": "08279",
+"nombre": "Terrassa",
+"nombre_indexado": "Terrassa",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.563415,
+"lon": 2.010333
+},
+{
+"codi_idescat": "082824",
+"codi_ine": "08282",
+"nombre": "Tiana",
+"nombre_indexado": "Tiana",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.48189,
+"lon": 2.268903
+},
+{
+"codi_idescat": "252213",
+"codi_ine": "25221",
+"nombre": "Tírvia",
+"nombre_indexado": "Tírvia",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.515091,
+"lon": 1.242971
+},
+{
+"codi_idescat": "252228",
+"codi_ine": "25222",
+"nombre": "Tiurana",
+"nombre_indexado": "Tiurana",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.975825,
+"lon": 1.255582
+},
+{
+"codi_idescat": "431495",
+"codi_ine": "43149",
+"nombre": "Tivenys",
+"nombre_indexado": "Tivenys",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.907334,
+"lon": 0.512449
+},
+{
+"codi_idescat": "431508",
+"codi_ine": "43150",
+"nombre": "Tivissa",
+"nombre_indexado": "Tivissa",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.043307,
+"lon": 0.73199
+},
+{
+"codi_idescat": "082830",
+"codi_ine": "08283",
+"nombre": "Tona",
+"nombre_indexado": "Tona",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.850312,
+"lon": 2.228561
+},
+{
+"codi_idescat": "252234",
+"codi_ine": "25223",
+"nombre": "Torà",
+"nombre_indexado": "Torà",
+"comarca": "Solsonès",
+"provincia": "Lleida",
+"lat": 41.812767,
+"lon": 1.402777
+},
+{
+"codi_idescat": "082845",
+"codi_ine": "08284",
+"nombre": "Tordera",
+"nombre_indexado": "Tordera",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.701603,
+"lon": 2.718242
+},
+{
+"codi_idescat": "082858",
+"codi_ine": "08285",
+"nombre": "Torelló",
+"nombre_indexado": "Torelló",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 42.046726,
+"lon": 2.262806
+},
+{
+"codi_idescat": "252249",
+"codi_ine": "25224",
+"nombre": "els Torms",
+"nombre_indexado": "Torms, els",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.394169,
+"lon": 0.719725
+},
+{
+"codi_idescat": "252252",
+"codi_ine": "25225",
+"nombre": "Tornabous",
+"nombre_indexado": "Tornabous",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.70166,
+"lon": 1.05308
+},
+{
+"codi_idescat": "252271",
+"codi_ine": "25227",
+"nombre": "la Torre de Cabdella",
+"nombre_indexado": "Torre de Cabdella, la",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.421907,
+"lon": 0.982531
+},
+{
+"codi_idescat": "082861",
+"codi_ine": "08286",
+"nombre": "la Torre de Claramunt",
+"nombre_indexado": "Torre de Claramunt, la",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.533523,
+"lon": 1.658337
+},
+{
+"codi_idescat": "431515",
+"codi_ine": "43151",
+"nombre": "la Torre de Fontaubella",
+"nombre_indexado": "Torre de Fontaubella, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.124365,
+"lon": 0.864296
+},
+{
+"codi_idescat": "431520",
+"codi_ine": "43152",
+"nombre": "la Torre de l'Espanyol",
+"nombre_indexado": "Torre de l'Espanyol, la",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.19181,
+"lon": 0.625099
+},
+{
+"codi_idescat": "252332",
+"codi_ine": "25233",
+"nombre": "Torre-serona",
+"nombre_indexado": "Torre-serona",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.671862,
+"lon": 0.629325
+},
+{
+"codi_idescat": "252265",
+"codi_ine": "25226",
+"nombre": "Torrebesses",
+"nombre_indexado": "Torrebesses",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.426648,
+"lon": 0.595094
+},
+{
+"codi_idescat": "431536",
+"codi_ine": "43153",
+"nombre": "Torredembarra",
+"nombre_indexado": "Torredembarra",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.145662,
+"lon": 1.395631
+},
+{
+"codi_idescat": "252287",
+"codi_ine": "25228",
+"nombre": "Torrefarrera",
+"nombre_indexado": "Torrefarrera",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.673216,
+"lon": 0.606639
+},
+{
+"codi_idescat": "259078",
+"codi_ine": "25907",
+"nombre": "Torrefeta i Florejacs",
+"nombre_indexado": "Torrefeta i Florejacs",
+"comarca": "Segarra",
+"provincia": "Lleida",
+"lat": 41.754011,
+"lon": 1.2737
+},
+{
+"codi_idescat": "252304",
+"codi_ine": "25230",
+"nombre": "Torregrossa",
+"nombre_indexado": "Torregrossa",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.581072,
+"lon": 0.831863
+},
+{
+"codi_idescat": "252311",
+"codi_ine": "25231",
+"nombre": "Torrelameu",
+"nombre_indexado": "Torrelameu",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.704691,
+"lon": 0.702083
+},
+{
+"codi_idescat": "082877",
+"codi_ine": "08287",
+"nombre": "Torrelavit",
+"nombre_indexado": "Torrelavit",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.446417,
+"lon": 1.729599
+},
+{
+"codi_idescat": "082883",
+"codi_ine": "08288",
+"nombre": "Torrelles de Foix",
+"nombre_indexado": "Torrelles de Foix",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.388311,
+"lon": 1.568746
+},
+{
+"codi_idescat": "082896",
+"codi_ine": "08289",
+"nombre": "Torrelles de Llobregat",
+"nombre_indexado": "Torrelles de Llobregat",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.358939,
+"lon": 1.981156
+},
+{
+"codi_idescat": "171978",
+"codi_ine": "17197",
+"nombre": "Torrent",
+"nombre_indexado": "Torrent",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.952011,
+"lon": 3.127693
+},
+{
+"codi_idescat": "252326",
+"codi_ine": "25232",
+"nombre": "Torres de Segre",
+"nombre_indexado": "Torres de Segre",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.535265,
+"lon": 0.513577
+},
+{
+"codi_idescat": "171984",
+"codi_ine": "17198",
+"nombre": "Torroella de Fluvià",
+"nombre_indexado": "Torroella de Fluvià",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.174879,
+"lon": 3.040969
+},
+{
+"codi_idescat": "171997",
+"codi_ine": "17199",
+"nombre": "Torroella de Montgrí",
+"nombre_indexado": "Torroella de Montgrí",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.041071,
+"lon": 3.126103
+},
+{
+"codi_idescat": "431541",
+"codi_ine": "43154",
+"nombre": "Torroja del Priorat",
+"nombre_indexado": "Torroja del Priorat",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.213379,
+"lon": 0.810642
+},
+{
+"codi_idescat": "172001",
+"codi_ine": "17200",
+"nombre": "Tortellà",
+"nombre_indexado": "Tortellà",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.232882,
+"lon": 2.630001
+},
+{
+"codi_idescat": "431554",
+"codi_ine": "43155",
+"nombre": "Tortosa",
+"nombre_indexado": "Tortosa",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.811008,
+"lon": 0.520643
+},
+{
+"codi_idescat": "172018",
+"codi_ine": "17201",
+"nombre": "Toses",
+"nombre_indexado": "Toses",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.321644,
+"lon": 2.016986
+},
+{
+"codi_idescat": "172023",
+"codi_ine": "17202",
+"nombre": "Tossa de Mar",
+"nombre_indexado": "Tossa de Mar",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.718008,
+"lon": 2.93123
+},
+{
+"codi_idescat": "252347",
+"codi_ine": "25234",
+"nombre": "Tremp",
+"nombre_indexado": "Tremp",
+"comarca": "Pallars Jussà",
+"provincia": "Lleida",
+"lat": 42.16741,
+"lon": 0.895259
+},
+{
+"codi_idescat": "172044",
+"codi_ine": "17204",
+"nombre": "Ullà",
+"nombre_indexado": "Ullà",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.050702,
+"lon": 3.107679
+},
+{
+"codi_idescat": "082900",
+"codi_ine": "08290",
+"nombre": "Ullastrell",
+"nombre_indexado": "Ullastrell",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.528666,
+"lon": 1.959822
+},
+{
+"codi_idescat": "172057",
+"codi_ine": "17205",
+"nombre": "Ullastret",
+"nombre_indexado": "Ullastret",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.000437,
+"lon": 3.068546
+},
+{
+"codi_idescat": "431567",
+"codi_ine": "43156",
+"nombre": "Ulldecona",
+"nombre_indexado": "Ulldecona",
+"comarca": "Montsià",
+"provincia": "Tarragona",
+"lat": 40.598239,
+"lon": 0.448875
+},
+{
+"codi_idescat": "431573",
+"codi_ine": "43157",
+"nombre": "Ulldemolins",
+"nombre_indexado": "Ulldemolins",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.322591,
+"lon": 0.876395
+},
+{
+"codi_idescat": "172039",
+"codi_ine": "17203",
+"nombre": "Ultramort",
+"nombre_indexado": "Ultramort",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.036679,
+"lon": 3.034478
+},
+{
+"codi_idescat": "172060",
+"codi_ine": "17206",
+"nombre": "Urús",
+"nombre_indexado": "Urús",
+"comarca": "Cerdanya",
+"provincia": "Girona",
+"lat": 42.35007,
+"lon": 1.854021
+},
+{
+"codi_idescat": "082917",
+"codi_ine": "08291",
+"nombre": "Vacarisses",
+"nombre_indexado": "Vacarisses",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.607228,
+"lon": 1.917909
+},
+{
+"codi_idescat": "170144",
+"codi_ine": "17014",
+"nombre": "la Vajol",
+"nombre_indexado": "Vajol, la",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.403802,
+"lon": 2.800194
+},
+{
+"codi_idescat": "172076",
+"codi_ine": "17207",
+"nombre": "la Vall d'en Bas",
+"nombre_indexado": "Vall d'en Bas, la",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.118256,
+"lon": 2.459063
+},
+{
+"codi_idescat": "172082",
+"codi_ine": "17208",
+"nombre": "la Vall de Bianya",
+"nombre_indexado": "Vall de Bianya, la",
+"comarca": "Garrotxa",
+"provincia": "Girona",
+"lat": 42.210973,
+"lon": 2.453614
+},
+{
+"codi_idescat": "250432",
+"codi_ine": "25043",
+"nombre": "la Vall de Boí",
+"nombre_indexado": "Vall de Boí, la",
+"comarca": "Alta Ribagorça",
+"provincia": "Lleida",
+"lat": 42.505378,
+"lon": 0.801125
+},
+{
+"codi_idescat": "259010",
+"codi_ine": "25901",
+"nombre": "Vall de Cardós",
+"nombre_indexado": "Vall de Cardós",
+"comarca": "Pallars Sobirà",
+"provincia": "Lleida",
+"lat": 42.563505,
+"lon": 1.224936
+},
+{
+"codi_idescat": "172095",
+"codi_ine": "17209",
+"nombre": "Vall-llobrega",
+"nombre_indexado": "Vall-llobrega",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 41.880467,
+"lon": 3.126227
+},
+{
+"codi_idescat": "082922",
+"codi_ine": "08292",
+"nombre": "Vallbona d'Anoia",
+"nombre_indexado": "Vallbona d'Anoia",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.518727,
+"lon": 1.707672
+},
+{
+"codi_idescat": "252385",
+"codi_ine": "25238",
+"nombre": "Vallbona de les Monges",
+"nombre_indexado": "Vallbona de les Monges",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.525016,
+"lon": 1.088563
+},
+{
+"codi_idescat": "082938",
+"codi_ine": "08293",
+"nombre": "Vallcebre",
+"nombre_indexado": "Vallcebre",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.203939,
+"lon": 1.818215
+},
+{
+"codi_idescat": "431589",
+"codi_ine": "43158",
+"nombre": "Vallclara",
+"nombre_indexado": "Vallclara",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.377367,
+"lon": 0.982252
+},
+{
+"codi_idescat": "252402",
+"codi_ine": "25240",
+"nombre": "Vallfogona de Balaguer",
+"nombre_indexado": "Vallfogona de Balaguer",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.752469,
+"lon": 0.813743
+},
+{
+"codi_idescat": "171707",
+"codi_ine": "17170",
+"nombre": "Vallfogona de Ripollès",
+"nombre_indexado": "Vallfogona de Ripollès",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.195386,
+"lon": 2.303633
+},
+{
+"codi_idescat": "431592",
+"codi_ine": "43159",
+"nombre": "Vallfogona de Riucorb",
+"nombre_indexado": "Vallfogona de Riucorb",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.562917,
+"lon": 1.235967
+},
+{
+"codi_idescat": "082943",
+"codi_ine": "08294",
+"nombre": "Vallgorguina",
+"nombre_indexado": "Vallgorguina",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.647413,
+"lon": 2.510551
+},
+{
+"codi_idescat": "082956",
+"codi_ine": "08295",
+"nombre": "Vallirana",
+"nombre_indexado": "Vallirana",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.388007,
+"lon": 1.931889
+},
+{
+"codi_idescat": "431606",
+"codi_ine": "43160",
+"nombre": "Vallmoll",
+"nombre_indexado": "Vallmoll",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.242444,
+"lon": 1.249025
+},
+{
+"codi_idescat": "082969",
+"codi_ine": "08296",
+"nombre": "Vallromanes",
+"nombre_indexado": "Vallromanes",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.531563,
+"lon": 2.297941
+},
+{
+"codi_idescat": "431613",
+"codi_ine": "43161",
+"nombre": "Valls",
+"nombre_indexado": "Valls",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.284176,
+"lon": 1.247753
+},
+{
+"codi_idescat": "259062",
+"codi_ine": "25906",
+"nombre": "les Valls d'Aguilar",
+"nombre_indexado": "Valls d'Aguilar, les",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.294211,
+"lon": 1.341775
+},
+{
+"codi_idescat": "252398",
+"codi_ine": "25239",
+"nombre": "les Valls de Valira",
+"nombre_indexado": "Valls de Valira, les",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.379017,
+"lon": 1.456523
+},
+{
+"codi_idescat": "431628",
+"codi_ine": "43162",
+"nombre": "Vandellòs i l'Hospitalet de l'Infant",
+"nombre_indexado": "Vandellòs i l'Hospitalet de l'Infant",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.019894,
+"lon": 0.83128
+},
+{
+"codi_idescat": "259097",
+"codi_ine": "25909",
+"nombre": "la Vansa i Fórnols",
+"nombre_indexado": "Vansa i Fórnols, la",
+"comarca": "Alt Urgell",
+"provincia": "Lleida",
+"lat": 42.233585,
+"lon": 1.480407
+},
+{
+"codi_idescat": "082975",
+"codi_ine": "08297",
+"nombre": "Veciana",
+"nombre_indexado": "Veciana",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.65613,
+"lon": 1.488401
+},
+{
+"codi_idescat": "431634",
+"codi_ine": "43163",
+"nombre": "el Vendrell",
+"nombre_indexado": "Vendrell, el",
+"comarca": "Baix Penedès",
+"provincia": "Tarragona",
+"lat": 41.220214,
+"lon": 1.534929
+},
+{
+"codi_idescat": "172109",
+"codi_ine": "17210",
+"nombre": "Ventalló",
+"nombre_indexado": "Ventalló",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.148875,
+"lon": 3.026877
+},
+{
+"codi_idescat": "252424",
+"codi_ine": "25242",
+"nombre": "Verdú",
+"nombre_indexado": "Verdú",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.610183,
+"lon": 1.143638
+},
+{
+"codi_idescat": "172116",
+"codi_ine": "17211",
+"nombre": "Verges",
+"nombre_indexado": "Verges",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.060403,
+"lon": 3.046577
+},
+{
+"codi_idescat": "431649",
+"codi_ine": "43164",
+"nombre": "Vespella de Gaià",
+"nombre_indexado": "Vespella de Gaià",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.195199,
+"lon": 1.362571
+},
+{
+"codi_idescat": "082981",
+"codi_ine": "08298",
+"nombre": "Vic",
+"nombre_indexado": "Vic",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.93049,
+"lon": 2.25434
+},
+{
+"codi_idescat": "172121",
+"codi_ine": "17212",
+"nombre": "Vidrà",
+"nombre_indexado": "Vidrà",
+"comarca": "Osona",
+"provincia": "Girona",
+"lat": 42.122472,
+"lon": 2.309885
+},
+{
+"codi_idescat": "172137",
+"codi_ine": "17213",
+"nombre": "Vidreres",
+"nombre_indexado": "Vidreres",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.788884,
+"lon": 2.779223
+},
+{
+"codi_idescat": "252430",
+"codi_ine": "25243",
+"nombre": "Vielha e Mijaran",
+"nombre_indexado": "Vielha e Mijaran",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.70197,
+"lon": 0.795651
+},
+{
+"codi_idescat": "431704",
+"codi_ine": "43170",
+"nombre": "Vila-rodona",
+"nombre_indexado": "Vila-rodona",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.310837,
+"lon": 1.358117
+},
+{
+"codi_idescat": "172305",
+"codi_ine": "17230",
+"nombre": "Vila-sacra",
+"nombre_indexado": "Vila-sacra",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.265499,
+"lon": 3.018132
+},
+{
+"codi_idescat": "252521",
+"codi_ine": "25252",
+"nombre": "Vila-sana",
+"nombre_indexado": "Vila-sana",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.663298,
+"lon": 0.927562
+},
+{
+"codi_idescat": "431711",
+"codi_ine": "43171",
+"nombre": "Vila-seca",
+"nombre_indexado": "Vila-seca",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.110972,
+"lon": 1.145039
+},
+{
+"codi_idescat": "431652",
+"codi_ine": "43165",
+"nombre": "Vilabella",
+"nombre_indexado": "Vilabella",
+"comarca": "Alt Camp",
+"provincia": "Tarragona",
+"lat": 41.246836,
+"lon": 1.329941
+},
+{
+"codi_idescat": "172142",
+"codi_ine": "17214",
+"nombre": "Vilabertran",
+"nombre_indexado": "Vilabertran",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.282695,
+"lon": 2.98156
+},
+{
+"codi_idescat": "172155",
+"codi_ine": "17215",
+"nombre": "Vilablareix",
+"nombre_indexado": "Vilablareix",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 41.952611,
+"lon": 2.794007
+},
+{
+"codi_idescat": "082994",
+"codi_ine": "08299",
+"nombre": "Vilada",
+"nombre_indexado": "Vilada",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 42.137111,
+"lon": 1.931538
+},
+{
+"codi_idescat": "172174",
+"codi_ine": "17217",
+"nombre": "Viladamat",
+"nombre_indexado": "Viladamat",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.133457,
+"lon": 3.074771
+},
+{
+"codi_idescat": "172168",
+"codi_ine": "17216",
+"nombre": "Viladasens",
+"nombre_indexado": "Viladasens",
+"comarca": "Gironès",
+"provincia": "Girona",
+"lat": 42.095723,
+"lon": 2.930171
+},
+{
+"codi_idescat": "083015",
+"codi_ine": "08301",
+"nombre": "Viladecans",
+"nombre_indexado": "Viladecans",
+"comarca": "Baix Llobregat",
+"provincia": "Barcelona",
+"lat": 41.31579,
+"lon": 2.020401
+},
+{
+"codi_idescat": "083008",
+"codi_ine": "08300",
+"nombre": "Viladecavalls",
+"nombre_indexado": "Viladecavalls",
+"comarca": "Vallès Occidental",
+"provincia": "Barcelona",
+"lat": 41.554859,
+"lon": 1.953784
+},
+{
+"codi_idescat": "172180",
+"codi_ine": "17218",
+"nombre": "Vilademuls",
+"nombre_indexado": "Vilademuls",
+"comarca": "Pla de l'Estany",
+"provincia": "Girona",
+"lat": 42.13869,
+"lon": 2.887874
+},
+{
+"codi_idescat": "172207",
+"codi_ine": "17220",
+"nombre": "Viladrau",
+"nombre_indexado": "Viladrau",
+"comarca": "Osona",
+"provincia": "Girona",
+"lat": 41.847516,
+"lon": 2.389982
+},
+{
+"codi_idescat": "172214",
+"codi_ine": "17221",
+"nombre": "Vilafant",
+"nombre_indexado": "Vilafant",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.246983,
+"lon": 2.937576
+},
+{
+"codi_idescat": "083054",
+"codi_ine": "08305",
+"nombre": "Vilafranca del Penedès",
+"nombre_indexado": "Vilafranca del Penedès",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.346408,
+"lon": 1.698173
+},
+{
+"codi_idescat": "252445",
+"codi_ine": "25244",
+"nombre": "Vilagrassa",
+"nombre_indexado": "Vilagrassa",
+"comarca": "Urgell",
+"provincia": "Lleida",
+"lat": 41.648558,
+"lon": 1.105763
+},
+{
+"codi_idescat": "172235",
+"codi_ine": "17223",
+"nombre": "Vilajuïga",
+"nombre_indexado": "Vilajuïga",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.32551,
+"lon": 3.09296
+},
+{
+"codi_idescat": "431750",
+"codi_ine": "43175",
+"nombre": "Vilalba dels Arcs",
+"nombre_indexado": "Vilalba dels Arcs",
+"comarca": "Terra Alta",
+"provincia": "Tarragona",
+"lat": 41.121014,
+"lon": 0.410181
+},
+{
+"codi_idescat": "083067",
+"codi_ine": "08306",
+"nombre": "Vilalba Sasserra",
+"nombre_indexado": "Vilalba Sasserra",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.652725,
+"lon": 2.441078
+},
+{
+"codi_idescat": "252458",
+"codi_ine": "25245",
+"nombre": "Vilaller",
+"nombre_indexado": "Vilaller",
+"comarca": "Alta Ribagorça",
+"provincia": "Lleida",
+"lat": 42.476703,
+"lon": 0.715791
+},
+{
+"codi_idescat": "172240",
+"codi_ine": "17224",
+"nombre": "Vilallonga de Ter",
+"nombre_indexado": "Vilallonga de Ter",
+"comarca": "Ripollès",
+"provincia": "Girona",
+"lat": 42.331156,
+"lon": 2.31214
+},
+{
+"codi_idescat": "431665",
+"codi_ine": "43166",
+"nombre": "Vilallonga del Camp",
+"nombre_indexado": "Vilallonga del Camp",
+"comarca": "Tarragonès",
+"provincia": "Tarragona",
+"lat": 41.211429,
+"lon": 1.205744
+},
+{
+"codi_idescat": "172253",
+"codi_ine": "17225",
+"nombre": "Vilamacolum",
+"nombre_indexado": "Vilamacolum",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.196432,
+"lon": 3.056801
+},
+{
+"codi_idescat": "172266",
+"codi_ine": "17226",
+"nombre": "Vilamalla",
+"nombre_indexado": "Vilamalla",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.217684,
+"lon": 2.970475
+},
+{
+"codi_idescat": "172272",
+"codi_ine": "17227",
+"nombre": "Vilamaniscle",
+"nombre_indexado": "Vilamaniscle",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.37516,
+"lon": 3.067774
+},
+{
+"codi_idescat": "252477",
+"codi_ine": "25247",
+"nombre": "Vilamòs",
+"nombre_indexado": "Vilamòs",
+"comarca": "Val d'Aran",
+"provincia": "Lleida",
+"lat": 42.747442,
+"lon": 0.726887
+},
+{
+"codi_idescat": "172288",
+"codi_ine": "17228",
+"nombre": "Vilanant",
+"nombre_indexado": "Vilanant",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.254596,
+"lon": 2.888685
+},
+{
+"codi_idescat": "431671",
+"codi_ine": "43167",
+"nombre": "Vilanova d'Escornalbou",
+"nombre_indexado": "Vilanova d'Escornalbou",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.112872,
+"lon": 0.936627
+},
+{
+"codi_idescat": "252483",
+"codi_ine": "25248",
+"nombre": "Vilanova de Bellpuig",
+"nombre_indexado": "Vilanova de Bellpuig",
+"comarca": "Pla d'Urgell",
+"provincia": "Lleida",
+"lat": 41.61476,
+"lon": 0.960765
+},
+{
+"codi_idescat": "252496",
+"codi_ine": "25249",
+"nombre": "Vilanova de l'Aguda",
+"nombre_indexado": "Vilanova de l'Aguda",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.911939,
+"lon": 1.252605
+},
+{
+"codi_idescat": "252542",
+"codi_ine": "25254",
+"nombre": "Vilanova de la Barca",
+"nombre_indexado": "Vilanova de la Barca",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.691058,
+"lon": 0.729043
+},
+{
+"codi_idescat": "252509",
+"codi_ine": "25250",
+"nombre": "Vilanova de Meià",
+"nombre_indexado": "Vilanova de Meià",
+"comarca": "Noguera",
+"provincia": "Lleida",
+"lat": 41.995265,
+"lon": 1.022675
+},
+{
+"codi_idescat": "431687",
+"codi_ine": "43168",
+"nombre": "Vilanova de Prades",
+"nombre_indexado": "Vilanova de Prades",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.348046,
+"lon": 0.955454
+},
+{
+"codi_idescat": "083036",
+"codi_ine": "08303",
+"nombre": "Vilanova de Sau",
+"nombre_indexado": "Vilanova de Sau",
+"comarca": "Osona",
+"provincia": "Barcelona",
+"lat": 41.948381,
+"lon": 2.386964
+},
+{
+"codi_idescat": "252516",
+"codi_ine": "25251",
+"nombre": "Vilanova de Segrià",
+"nombre_indexado": "Vilanova de Segrià",
+"comarca": "Segrià",
+"provincia": "Lleida",
+"lat": 41.712645,
+"lon": 0.618835
+},
+{
+"codi_idescat": "083020",
+"codi_ine": "08302",
+"nombre": "Vilanova del Camí",
+"nombre_indexado": "Vilanova del Camí",
+"comarca": "Anoia",
+"provincia": "Barcelona",
+"lat": 41.571941,
+"lon": 1.635338
+},
+{
+"codi_idescat": "089024",
+"codi_ine": "08902",
+"nombre": "Vilanova del Vallès",
+"nombre_indexado": "Vilanova del Vallès",
+"comarca": "Vallès Oriental",
+"provincia": "Barcelona",
+"lat": 41.554177,
+"lon": 2.28915
+},
+{
+"codi_idescat": "083073",
+"codi_ine": "08307",
+"nombre": "Vilanova i la Geltrú",
+"nombre_indexado": "Vilanova i la Geltrú",
+"comarca": "Garraf",
+"provincia": "Barcelona",
+"lat": 41.224267,
+"lon": 1.72592
+},
+{
+"codi_idescat": "431690",
+"codi_ine": "43169",
+"nombre": "Vilaplana",
+"nombre_indexado": "Vilaplana",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.228562,
+"lon": 1.033187
+},
+{
+"codi_idescat": "082140",
+"codi_ine": "08214",
+"nombre": "Vilassar de Dalt",
+"nombre_indexado": "Vilassar de Dalt",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.517205,
+"lon": 2.358406
+},
+{
+"codi_idescat": "082191",
+"codi_ine": "08219",
+"nombre": "Vilassar de Mar",
+"nombre_indexado": "Vilassar de Mar",
+"comarca": "Maresme",
+"provincia": "Barcelona",
+"lat": 41.502293,
+"lon": 2.3926
+},
+{
+"codi_idescat": "172229",
+"codi_ine": "17222",
+"nombre": "Vilaür",
+"nombre_indexado": "Vilaür",
+"comarca": "Alt Empordà",
+"provincia": "Girona",
+"lat": 42.14361,
+"lon": 2.955087
+},
+{
+"codi_idescat": "431726",
+"codi_ine": "43172",
+"nombre": "Vilaverd",
+"nombre_indexado": "Vilaverd",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.334248,
+"lon": 1.177348
+},
+{
+"codi_idescat": "431732",
+"codi_ine": "43173",
+"nombre": "la Vilella Alta",
+"nombre_indexado": "Vilella Alta, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.225413,
+"lon": 0.780465
+},
+{
+"codi_idescat": "431747",
+"codi_ine": "43174",
+"nombre": "la Vilella Baixa",
+"nombre_indexado": "Vilella Baixa, la",
+"comarca": "Priorat",
+"provincia": "Tarragona",
+"lat": 41.220666,
+"lon": 0.761806
+},
+{
+"codi_idescat": "172333",
+"codi_ine": "17233",
+"nombre": "Vilobí d'Onyar",
+"nombre_indexado": "Vilobí d'Onyar",
+"comarca": "Selva",
+"provincia": "Girona",
+"lat": 41.888506,
+"lon": 2.742548
+},
+{
+"codi_idescat": "083041",
+"codi_ine": "08304",
+"nombre": "Vilobí del Penedès",
+"nombre_indexado": "Vilobí del Penedès",
+"comarca": "Alt Penedès",
+"provincia": "Barcelona",
+"lat": 41.38917,
+"lon": 1.661514
+},
+{
+"codi_idescat": "172327",
+"codi_ine": "17232",
+"nombre": "Vilopriu",
+"nombre_indexado": "Vilopriu",
+"comarca": "Baix Empordà",
+"provincia": "Girona",
+"lat": 42.104199,
+"lon": 2.992003
+},
+{
+"codi_idescat": "252537",
+"codi_ine": "25253",
+"nombre": "el Vilosell",
+"nombre_indexado": "Vilosell, el",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.383948,
+"lon": 0.946624
+},
+{
+"codi_idescat": "431763",
+"codi_ine": "43176",
+"nombre": "Vimbodí i Poblet",
+"nombre_indexado": "Vimbodí i Poblet",
+"comarca": "Conca de Barberà",
+"provincia": "Tarragona",
+"lat": 41.400142,
+"lon": 1.050959
+},
+{
+"codi_idescat": "252555",
+"codi_ine": "25255",
+"nombre": "Vinaixa",
+"nombre_indexado": "Vinaixa",
+"comarca": "Garrigues",
+"provincia": "Lleida",
+"lat": 41.428557,
+"lon": 0.9753
+},
+{
+"codi_idescat": "431779",
+"codi_ine": "43177",
+"nombre": "Vinebre",
+"nombre_indexado": "Vinebre",
+"comarca": "Ribera d'Ebre",
+"provincia": "Tarragona",
+"lat": 41.184068,
+"lon": 0.590806
+},
+{
+"codi_idescat": "431785",
+"codi_ine": "43178",
+"nombre": "Vinyols i els Arcs",
+"nombre_indexado": "Vinyols i els Arcs",
+"comarca": "Baix Camp",
+"provincia": "Tarragona",
+"lat": 41.113771,
+"lon": 1.039472
+},
+{
+"codi_idescat": "083089",
+"codi_ine": "08308",
+"nombre": "Viver i Serrateix",
+"nombre_indexado": "Viver i Serrateix",
+"comarca": "Berguedà",
+"provincia": "Barcelona",
+"lat": 41.94607,
+"lon": 1.776308
+},
+{
+"codi_idescat": "430521",
+"codi_ine": "43052",
+"nombre": "Xerta",
+"nombre_indexado": "Xerta",
+"comarca": "Baix Ebre",
+"provincia": "Tarragona",
+"lat": 40.906435,
+"lon": 0.490609
+}
+]
+}
