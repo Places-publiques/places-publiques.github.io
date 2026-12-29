@@ -262,6 +262,7 @@ svg.i-sm{width:15px;height:15px}
 .sal-jor{font-size:var(--t-xs);font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:4px;padding:0 6px}
 .sal-dud{flex-basis:100%;font-size:var(--t-xs);font-weight:600;color:var(--pending)}
 .sal-dud::before{content:"! ";font-weight:800}
+.sal-avi{flex-basis:100%;font-size:var(--t-xs);font-weight:600;color:var(--ink-2)}
 .sal-link{display:inline-flex;align-items:center;gap:4px;min-height:24px;font-size:var(--t-sm);font-weight:600}
 .c-sal-det{font-size:var(--t-sm);color:var(--ink-2)}
 .c-sal-det summary{cursor:pointer;color:var(--ink-3);font-weight:600;min-height:28px;display:flex;align-items:center;width:max-content;max-width:100%}
