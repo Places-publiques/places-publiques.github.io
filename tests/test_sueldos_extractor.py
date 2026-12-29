@@ -310,6 +310,11 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         for texto, esperado in casos.items():
             self.assertEqual(sl.extraer(texto)["jornada"], esperado, texto)
 
+    def test_bases_bilingues_son_una_sola_jornada(self):
+        # Caso real (bases en catalán y castellano): la misma jornada no son «varias jornadas».
+        ex = sl.extraer("Jornada: Parcial (20 h / setmana). ... Jornada: Parcial (20 h/semana).")
+        self.assertEqual(ex["jornada"], "20 h/setmana")
+
     def test_jornada_completa_con_barra_no_es_parcial(self):
         for texto in ("Jornada de 37,5 hores/setmana.", "Jornada de 40 horas/semana.",
                       "Jornada: 35 h/setmana.", "Jornada laboral: 37, 5 hores/setmana"):
