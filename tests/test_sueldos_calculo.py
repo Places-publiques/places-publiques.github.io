@@ -198,9 +198,22 @@ class TestTipo(unittest.TestCase):
         self.assertEqual(e["tipo"], "rpt")
         esperado = float(sl.bruto_anual(D("14394.24"), D("874.83"), D("6600.12"), D("9000")))
         self.assertEqual(e["min"], esperado)
+        # el enlace lleva a la fila del puesto en la RLT, no al CSV entero
+        self.assertEqual(e["fuente_url"],
+                         "https://analisi.transparenciacatalunya.cat/resource/cywt-i78c.csv?codi=0001234")
         ex["codigos_lloc"] = ["0001234", "0009999"]
         rpt["0009999"] = dict(rpt["0001234"], codigo="0009999")
         self.assertNotEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
+
+    def test_rpt_descarta_si_el_cd_de_las_bases_no_coincide(self):
+        rpt = {"0001234": {"codigo": "0001234", "subgrupo": "A2", "nivel_cd": 20, "ce_anual_eur": 9000.0}}
+        ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")
+        ex["codigos_lloc"] = ["0001234"]
+        ex["cd"] = [22]
+        e = self.calc(reg(g="A2", te="generalitat"), ex, rpt)
+        self.assertEqual(e["tipo"], "tabla")
+        ex["cd"] = [20]
+        self.assertEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
 
     def test_min_no_supera_max_y_fuente_http(self):
         for g in ("A1", "A2", "C1", "C2", "AP", "A"):

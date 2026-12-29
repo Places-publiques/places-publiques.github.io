@@ -192,6 +192,17 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         self.assertEqual(ex["subgrupo_vi"], ["C1"])
         self.assertEqual(ex["codigos_lloc"], ["ABC12345"])
 
+    def test_codigo_de_la_ficha_atri(self):
+        ficha = ("Denominació: Auxiliar administratiu/iva Codi: 0029882 Grup: C Subgrup: C2 Nivell: 12 "
+                 "Jornada: normal")
+        self.assertEqual(sl.extraer(ficha)["codigos_lloc"], ["0029882"])
+        self.assertEqual(sl.extraer("Codi postal: 0802912 Codi de verificació: 1234567")["codigos_lloc"], [])
+
+    def test_fragmento_de_la_linea_atri(self):
+        ex = sl.extraer("Denominació: Tècnic superior\nNivell: 21\nÒrgan: Direcció de Serveis\n")
+        self.assertEqual(ex["cd"], [21])
+        self.assertIn("Nivell: 21", ex["fragmento"])
+
     def test_texto_vacio(self):
         ex = sl.extraer("")
         self.assertEqual((ex["cd"], ex["ce"], ex["bruto"], ex["fragmento"]), ([], [], [], ""))

@@ -15,10 +15,11 @@ from __future__ import annotations
 import csv
 import re
 import unicodedata
+import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 1
+EXTRACTOR_VERSION = 2  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
@@ -368,17 +369,20 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                           fuente_bases + _fuentes_tabla(amb))
         # 2) rpt: cruce inequívoco por código de puesto con la RLT de la Generalitat
         if te == "generalitat" and ex.get("codigos_lloc"):
-            puestos = [rpt[c] for c in sorted(set(ex["codigos_lloc"])) if c in rpt]
-            if len(puestos) == 1:
-                p = puestos[0]
+            codigos = [c for c in sorted(set(ex["codigos_lloc"])) if c in rpt]
+            if len(codigos) == 1:
+                p = rpt[codigos[0]]
                 ps = _subgrupo(p.get("subgrupo"))
+                # cruce inequívoco: mismo subgrupo y, si las bases dan el CD, mismo nivel
                 if (ps in SUBGRUPOS and (sub is None or ps == sub) and p.get("nivel_cd")
-                        and p.get("ce_anual_eur") is not None):
+                        and p.get("ce_anual_eur") is not None
+                        and (not cds or cds == [int(p["nivel_cd"])])):
                     b = bruto_funcionario(t, "gencat_funcionaris", ps, int(p["nivel_cd"]),
                                           Decimal(str(p["ce_anual_eur"])))
                     base.update({"subgrupo": ps, "nivel_cd": int(p["nivel_cd"]),
                                  "ce_anual": float(p["ce_anual_eur"]), "categoria": p.get("cuerpos")})
-                    return salida("rpt", b["bruto"], b["bruto"], b["desglose"], t.urls["gencat_rlt"],
+                    url_fila = t.urls["gencat_rlt"] + "?codi=" + urllib.parse.quote(codigos[0], safe="")
+                    return salida("rpt", b["bruto"], b["bruto"], b["desglose"], url_fila,
                                   ["gencat_rlt"] + fuente_bases + _fuentes_tabla("gencat_funcionaris"))
         # 3a) tabla: las bases dan solo el CD
         if len(cds) == 1 and not ces and sub and (amb, sub) in t.sueldos and 1 <= cds[0] <= 30:
@@ -460,6 +464,8 @@ P_GRUPO = re.compile(r"\b(?:grup|grupo|subgrup|subgrupo)\s*(?:de\s+classificaci�
 P_SUBGRUPO_VI = re.compile(r"\bsubgrup\s*(?:professional\s*)?[:\-]?\s*(A1|A2|A3|B1|C1|C2|D1|D2|E)\b", re.I)
 P_VI_CONVENI = re.compile(r"\bVI\s+Conveni\b", re.I)
 P_CODI_LLOC = re.compile(r"\bcodi\s+(?:del\s+)?lloc(?:\s+de\s+treball)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9.\-/]{3,19})\b", re.I)
+# Fichas ATRI: «Codi: 0029882 Grup: C Subgrup: C2 …» (7 dígitos seguidos de los campos del puesto)
+P_CODI_ATRI = re.compile(r"\bCodi\s*:\s*(\d{7})\s+(?=(?:Grup|Subgrup|Nivell)\b)")
 P_FP = re.compile(r"tax[ae]s?|drets?\s+d.examen|derechos?\s+de\s+examen|autoliquidaci|tasa|ingr[ée]s|import\s+de\s+la\s+taxa|fiança|sanci|quota", re.I)
 
 
@@ -649,10 +655,13 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
     ex["grupo"] = sorted({_subgrupo(g) for g in P_GRUPO.findall(t1)})
     ex["vi_conveni"] = bool(P_VI_CONVENI.search(t1))
     ex["subgrupo_vi"] = sorted({s.upper() for s in P_SUBGRUPO_VI.findall(t1)}) if ex["vi_conveni"] else []
-    ex["codigos_lloc"] = sorted({c.upper().rstrip(".-/") for c in P_CODI_LLOC.findall(t1)})
+    ex["codigos_lloc"] = sorted({c.upper().rstrip(".-/") for c in P_CODI_LLOC.findall(t1)}
+                                | set(P_CODI_ATRI.findall(t1)))
     if v["pos"]:
         p = min(v["pos"])
         ex["fragmento"] = t1[max(0, p - 60):p + 240].strip()[:300]
+    elif ex["cd"] and (m := P_CD_LINEA.search(t)):  # ficha ATRI: «Nivell: 21» en su propia línea
+        ex["fragmento"] = re.sub(r"\s+", " ", t[max(0, m.start() - 120):m.end() + 240]).strip()[:300]
     ex["descartados"] = v["descartados"]
     return ex
 

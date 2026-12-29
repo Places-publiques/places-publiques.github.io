@@ -449,7 +449,8 @@ def procesar_bases(plazas: list[dict], docs: dict, cache: dict, tablas: sl.Tabla
                                 "extractor": sl.EXTRACTOR_VERSION, "estado": "error", "error": str(exc)[:80],
                                 "intentos": intentos, "fecha": hoy, "fecha_doc": cands[0].get("fecha")}
             est["errores"] += 1
-    est["parcial"] = est["pendientes"] > 0 and not sin_red
+    # «parcial»: quedan bases sin procesar (por --limite, --presupuesto-min o --sin-red)
+    est["parcial"] = est["pendientes"] > 0
     return est
 
 
@@ -510,8 +511,10 @@ def cargar_rlt(rutas: Rutas, desc, sin_red: bool, anio: int, log=print) -> tuple
     """RLT desde la red (caché local .cache/rlt) o, sin red, desde el puestos_rpt.csv anterior."""
     local = rutas.cache_dir / "rlt" / "cywt-i78c.csv"
     texto = None
+    origen = "descargada"
     if local.is_file():
         texto = local.read_text(encoding="utf-8")
+        origen = "caché local"
     elif not sin_red:
         try:
             datos, _ = desc.obtener(RLT_URL)
@@ -523,7 +526,7 @@ def cargar_rlt(rutas: Rutas, desc, sin_red: bool, anio: int, log=print) -> tuple
     if texto:
         filas, conflictivos = parsear_rlt(texto, anio)
         if filas:
-            return filas, f"descargada ({len(filas)} puestos, {conflictivos} códigos ambiguos descartados)"
+            return filas, f"{origen} ({len(filas)} puestos, {conflictivos} códigos ambiguos descartados)"
     previo = rutas.dir_csv / "puestos_rpt.csv"
     if previo.is_file():
         with open(previo, encoding="utf-8", newline="") as f:

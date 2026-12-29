@@ -339,6 +339,13 @@ class TestCachePorId(Base):
         self.assertEqual(fetch.llamadas, ["https://bop.example.cat/105.pdf"] * 1)  # el más reciente primero
         self.assertTrue(self.sueldos()["meta"]["parcial"])
 
+    def test_sin_red_con_bases_pendientes_es_parcial(self):
+        docs = dict(DOCS, **{"cido-102": doc(102)})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
+        self.assertEqual(self.ejecutar(), 0)
+        self.assertTrue(self.sueldos()["meta"]["parcial"])
+        self.assertTrue(any("caché local" in x for x in self.logs))
+
     def test_nueva_version_del_extractor_reextrae_sin_red(self):
         cache = dict(CACHE)
         cache["cido-106"] = dict(cache["cido-106"], extractor=sl.EXTRACTOR_VERSION - 1)
