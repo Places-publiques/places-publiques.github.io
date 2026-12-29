@@ -1,0 +1,376 @@
+ambito,anio,subgrupo,categoria,concepto,importe_eur,periodicidad,fuente_id,fuente_pagina
+estado_age,2026,A1,,sueldo,16646.88,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,A1,,trienio,640.68,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,A1,,sueldo_paga_extra,856.05,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,A1,,trienio_paga_extra,32.96,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,A2,,sueldo,14394.24,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,A2,,trienio,522.48,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,A2,,sueldo_paga_extra,874.83,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,A2,,trienio_paga_extra,31.74,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,B,,sueldo,12582.60,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,B,,trienio,458.40,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,B,,sueldo_paga_extra,906.26,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,B,,trienio_paga_extra,33.03,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,C1,,sueldo,10807.56,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,C1,,trienio,395.52,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,C1,,sueldo_paga_extra,778.42,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,C1,,trienio_paga_extra,28.45,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,C2,,sueldo,8994.96,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,C2,,trienio,269.28,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,C2,,sueldo_paga_extra,742.75,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,C2,,trienio_paga_extra,22.20,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,AP,,sueldo,8232.84,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,AP,,trienio,202.80,anual_12_mensualidades,sepg_2026,1
+estado_age,2026,AP,,sueldo_paga_extra,686.07,cada_paga_extra_junio_diciembre,sepg_2026,2
+estado_age,2026,AP,,trienio_paga_extra,16.90,cada_paga_extra_junio_diciembre,sepg_2026,2
+gencat_funcionaris,2026,A1,,sou_base_mensual,1387.24,mensual,gencat_taula_2026,1-3 (taula; sou per grup)
+gencat_funcionaris,2026,A2,,sou_base_mensual,1199.52,mensual,gencat_taula_2026,1-3 (taula; sou per grup)
+gencat_funcionaris,2026,C1,,sou_base_mensual,900.63,mensual,gencat_taula_2026,1-3 (taula; sou per grup)
+gencat_funcionaris,2026,C2,,sou_base_mensual,749.58,mensual,gencat_taula_2026,1-3 (taula; sou per grup)
+gencat_funcionaris,2026,AP,,sou_base_mensual,686.07,mensual,gencat_taula_2026,1-3 (taula; sou per grup)
+gencat_funcionaris,2026,A1,,trienni_mensual,53.39,mensual,gencat_taula_2026,1
+gencat_funcionaris,2026,A2,,trienni_mensual,43.54,mensual,gencat_taula_2026,1
+gencat_funcionaris,2026,C1,,trienni_mensual,32.96,mensual,gencat_taula_2026,1
+gencat_funcionaris,2026,C2,,trienni_mensual,22.44,mensual,gencat_taula_2026,1
+gencat_funcionaris,2026,AP,,trienni_mensual,16.90,mensual,gencat_taula_2026,1
+gencat_funcionaris,2026,A1,,sou_paga_extraordinaria,856.05,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,A2,,sou_paga_extraordinaria,874.83,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,C1,,sou_paga_extraordinaria,778.42,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,C2,,sou_paga_extraordinaria,742.75,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,AP,,sou_paga_extraordinaria,686.07,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,A1,,trienni_paga_extraordinaria,32.96,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,A2,,trienni_paga_extraordinaria,31.74,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,C1,,trienni_paga_extraordinaria,28.45,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,C2,,trienni_paga_extraordinaria,22.2,paga_extra,gencat_taula_2026,1
+gencat_funcionaris,2026,AP,,trienni_paga_extraordinaria,16.9,paga_extra,gencat_taula_2026,1
+gencat_funcionaris_llei_art26,2026,A1,,sou_base_anual,16646.88,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A1,,trienni_anual,640.68,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A1,,sou_paga_extraordinaria,856.05,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A1,,trienni_paga_extraordinaria,32.96,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A2,,sou_base_anual,14394.24,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A2,,trienni_anual,522.48,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A2,,sou_paga_extraordinaria,874.83,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,A2,,trienni_paga_extraordinaria,31.74,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,B,,sou_base_anual,12582.60,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,B,,trienni_anual,458.40,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,B,,sou_paga_extraordinaria,906.26,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,B,,trienni_paga_extraordinaria,33.03,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C1,,sou_base_anual,10807.56,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C1,,trienni_anual,395.52,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C1,,sou_paga_extraordinaria,778.42,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C1,,trienni_paga_extraordinaria,28.45,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C2,,sou_base_anual,8994.96,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C2,,trienni_anual,269.28,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C2,,sou_paga_extraordinaria,742.75,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,C2,,trienni_paga_extraordinaria,22.20,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,AP,,sou_base_anual,8232.84,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,AP,,trienni_anual,202.80,anual_12_pagas,gencat_llei_2026,art. 26.1.a (pdf p.38)
+gencat_funcionaris_llei_art26,2026,AP,,sou_paga_extraordinaria,686.07,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_llei_art26,2026,AP,,trienni_paga_extraordinaria,16.90,paga_extra,gencat_llei_2026,art. 26.1.b (pdf p.38)
+gencat_funcionaris_taula_general,2026,A1,nivell 20 fila 1,complement_especific,640.44,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 20 fila 2,complement_especific,683.94,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 21 fila 1,complement_especific,696.62,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 22 fila 1,complement_especific,735.41,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 22 fila 2,complement_especific,913.08,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 22 fila 3,complement_especific,1035.17,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 23 fila 1,complement_especific,1133.80,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 24 fila 1,complement_especific,1310.13,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 24 fila 2,complement_especific,1421.15,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 24 fila 3,complement_especific,1995.25,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 24 fila 4,complement_especific,2198.42,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 25 fila 1,complement_especific,2319.20,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 26 fila 1,complement_especific,2405.19,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 27 fila 1,complement_especific,2573.96,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 27 fila 2,complement_especific,2709.16,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 27 fila 3,complement_especific,2860.17,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 28 fila 1,complement_especific,3052.38,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 29 fila 1,complement_especific,3172.82,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 30 fila 1,complement_especific,3214.42,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A1,nivell 30 fila 2,complement_especific,3380.98,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A2,nivell 16 fila 1,complement_especific,598.52,mensual_14_pagas,gencat_taula_2026,1/3
+gencat_funcionaris_taula_general,2026,A2,nivell 17 fila 1,complement_especific,602.87,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 18 fila 1,complement_especific,618.91,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 19 fila 1,complement_especific,629.70,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 20 fila 1,complement_especific,640.44,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 20 fila 2,complement_especific,683.94,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 21 fila 1,complement_especific,696.62,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 22 fila 1,complement_especific,735.41,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 22 fila 2,complement_especific,811.10,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 23 fila 1,complement_especific,931.85,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 24 fila 1,complement_especific,997.15,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 24 fila 2,complement_especific,1129.50,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 24 fila 3,complement_especific,1668.08,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 24 fila 4,complement_especific,1885.50,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 25 fila 1,complement_especific,2006.22,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 26 fila 1,complement_especific,2078.93,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,A2,nivell 26 fila 2,complement_especific,2189.97,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 12 fila 1,complement_especific,541.40,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 13 fila 1,complement_especific,543.54,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 14 fila 1,complement_especific,589.27,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 15 fila 1,complement_especific,592.73,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 16 fila 1,complement_especific,598.52,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 16 fila 2,complement_especific,599.42,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 17 fila 1,complement_especific,602.87,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 18 fila 1,complement_especific,618.91,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 18* fila 1,complement_especific,968.69,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 19 fila 1,complement_especific,629.70,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 20 fila 1,complement_especific,640.44,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 21 fila 1,complement_especific,648.23,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C1,nivell 22 fila 1,complement_especific,735.41,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 10 fila 1,complement_especific,521.57,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 11 fila 1,complement_especific,523.67,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 12 fila 1,complement_especific,525.81,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 13 fila 1,complement_especific,527.93,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 14 fila 1,complement_especific,589.27,mensual_14_pagas,gencat_taula_2026,2/3
+gencat_funcionaris_taula_general,2026,C2,nivell 15 fila 1,complement_especific,592.73,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,C2,nivell 16 fila 1,complement_especific,598.52,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,C2,nivell 17 fila 1,complement_especific,602.87,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,C2,nivell 18 fila 1,complement_especific,607.66,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,C2,nivell 18* fila 1,complement_especific,968.69,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 8 fila 1,complement_especific,513.15,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 9 fila 1,complement_especific,514.17,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 10 fila 1,complement_especific,515.28,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 11 fila 1,complement_especific,517.37,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 12 fila 1,complement_especific,519.50,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 13 fila 1,complement_especific,521.65,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_funcionaris_taula_general,2026,AP,nivell 14 fila 1,complement_especific,555.24,mensual_14_pagas,gencat_taula_2026,3/3
+gencat_laborals_vi_conveni,2026,A1,subgrup,sou_base_mensual,2306.68,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A1,subgrup,sou_base_anual,32293.52,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A1,subgrup,complement_de_grup_mensual,293.33,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A1,subgrup,complement_de_grup_anual,3519.96,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A1,subgrup,total_retribucions_basiques_mensual,2600.01,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A1,subgrup,total_retribucions_basiques_anual,35813.48,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,sou_base_mensual,2140.32,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,sou_base_anual,29964.48,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,complement_de_grup_mensual,293.33,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,complement_de_grup_anual,3519.96,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,total_retribucions_basiques_mensual,2433.65,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A2,subgrup,total_retribucions_basiques_anual,33484.44,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,sou_base_mensual,2001.66,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,sou_base_anual,28023.24,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,complement_de_grup_mensual,293.33,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,complement_de_grup_anual,3519.96,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,total_retribucions_basiques_mensual,2294.99,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A3,subgrup,total_retribucions_basiques_anual,31543.20,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,sou_base_mensual,1938.63,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,sou_base_anual,27140.82,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,complement_de_grup_mensual,261.62,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,complement_de_grup_anual,3139.44,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,total_retribucions_basiques_mensual,2200.25,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B1,subgrup,total_retribucions_basiques_anual,30280.26,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,sou_base_mensual,1670.26,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,sou_base_anual,23383.64,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,complement_de_grup_mensual,186.29,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,complement_de_grup_anual,2235.48,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,total_retribucions_basiques_mensual,1856.55,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C1,subgrup,total_retribucions_basiques_anual,25619.12,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,sou_base_mensual,1520.78,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,sou_base_anual,21290.92,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,complement_de_grup_mensual,186.29,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,complement_de_grup_anual,2235.48,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,total_retribucions_basiques_mensual,1707.07,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C2,subgrup,total_retribucions_basiques_anual,23526.40,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,sou_base_mensual,1406.43,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,sou_base_anual,19690.02,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,complement_de_grup_mensual,153.09,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,complement_de_grup_anual,1837.08,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,total_retribucions_basiques_mensual,1559.52,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D1,subgrup,total_retribucions_basiques_anual,21527.10,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,sou_base_mensual,1359.22,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,sou_base_anual,19029.08,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,complement_de_grup_mensual,153.09,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,complement_de_grup_anual,1837.08,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,total_retribucions_basiques_mensual,1512.31,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D2,subgrup,total_retribucions_basiques_anual,20866.16,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,sou_base_mensual,1299.96,mensual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,sou_base_anual,18199.44,anual_14_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,complement_de_grup_mensual,149.72,mensual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,complement_de_grup_anual,1796.64,anual_12_pagas,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,total_retribucions_basiques_mensual,1449.68,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,subgrup,total_retribucions_basiques_anual,19996.08,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,trienni_mensual,61.91,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,trienni_anual,866.74,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B,grup,trienni_mensual,56.16,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B,grup,trienni_anual,786.24,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C,grup,trienni_mensual,50.43,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C,grup,trienni_anual,706.02,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D,grup,trienni_mensual,44.71,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D,grup,trienni_anual,625.94,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,grup,trienni_mensual,38.94,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,grup,trienni_anual,545.16,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,EAOP,equips assessorament i orientació psicopedagògica,complement_de_grup_anterior_VI_conveni_mensual,326.52,mensual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,EAOP,equips assessorament i orientació psicopedagògica,complement_de_grup_anterior_VI_conveni_anual,3918.24,anual,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_festiu_treballat_horari_menys_5h,86.59,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_festiu_treballat_horari_5_a_9h,113.66,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_festiu_treballat_horari_mes_9h,149.10,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_festiu_treballat_horari_menys_5h,75.80,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_festiu_treballat_horari_5_a_9h,99.50,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_festiu_treballat_horari_mes_9h,134.89,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_festiu_treballat_horari_menys_5h,64.99,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_festiu_treballat_horari_5_a_9h,85.28,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_festiu_treballat_horari_mes_9h,113.66,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_festiu_treballat_horari_menys_5h,54.21,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_festiu_treballat_horari_5_a_9h,71.11,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_festiu_treballat_horari_mes_9h,99.50,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_festiu_treballat_horari_menys_5h,48.78,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_festiu_treballat_horari_5_a_9h,64.02,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_festiu_treballat_horari_mes_9h,85.28,per_festiu_treballat,gencat_vi_2026,3/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_rotacio_torns_24h_inclosos_festius_diumenges_mensual,742.83,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_rotacio_torns_inclouen_diumenges_festius_o_nocturnitat_mensual,597.98,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,A,grup,plus_rotacio_torns_matí_i_tarda_mensual,453.06,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_rotacio_torns_24h_inclosos_festius_diumenges_mensual,616.11,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_rotacio_torns_inclouen_diumenges_festius_o_nocturnitat_mensual,489.30,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,B,grup,plus_rotacio_torns_matí_i_tarda_mensual,362.51,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_rotacio_torns_24h_inclosos_festius_diumenges_mensual,552.72,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_rotacio_torns_inclouen_diumenges_festius_o_nocturnitat_mensual,434.98,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,C,grup,plus_rotacio_torns_matí_i_tarda_mensual,317.20,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_rotacio_torns_24h_inclosos_festius_diumenges_mensual,453.06,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_rotacio_torns_inclouen_diumenges_festius_o_nocturnitat_mensual,344.44,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,D,grup,plus_rotacio_torns_matí_i_tarda_mensual,235.68,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_rotacio_torns_24h_inclosos_festius_diumenges_mensual,416.80,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_rotacio_torns_inclouen_diumenges_festius_o_nocturnitat_mensual,308.18,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,E,grup,plus_rotacio_torns_matí_i_tarda_mensual,199.51,mensual,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,totes,,complement_penositat_toxicitat_perillositat,9.91,per_dia_treballat,gencat_vi_2026,4/19
+gencat_laborals_vi_conveni,2026,A,grup,hora_extraordinaria_normal,25.59,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,grup,hora_extraordinaria_nocturna_o_festiva,31.94,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,grup,hora_extraordinaria_normal,20.77,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,grup,hora_extraordinaria_nocturna_o_festiva,25.85,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,grup,hora_extraordinaria_normal,20.59,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,grup,hora_extraordinaria_nocturna_o_festiva,25.69,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,grup,hora_extraordinaria_normal,17.06,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,grup,hora_extraordinaria_nocturna_o_festiva,21.28,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,E,grup,hora_extraordinaria_normal,14.63,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,E,grup,hora_extraordinaria_nocturna_o_festiva,18.24,per_hora,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 1,complement_lloc_singularitats_funcionals_tecniques_mensual,135.81,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 1,complement_lloc_singularitats_funcionals_tecniques_mensual,113.08,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,C,nivell 1,complement_lloc_singularitats_funcionals_tecniques_mensual,59.65,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,D,nivell 1,complement_lloc_singularitats_funcionals_tecniques_mensual,29.50,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,E,nivell 1,complement_lloc_singularitats_funcionals_tecniques_mensual,17.63,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 2,complement_lloc_singularitats_funcionals_tecniques_mensual,309.13,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 2,complement_lloc_singularitats_funcionals_tecniques_mensual,152.14,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,C,nivell 2,complement_lloc_singularitats_funcionals_tecniques_mensual,97.51,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,D,nivell 2,complement_lloc_singularitats_funcionals_tecniques_mensual,58.99,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,E,nivell 2,complement_lloc_singularitats_funcionals_tecniques_mensual,44.18,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 3,complement_lloc_singularitats_funcionals_tecniques_mensual,428.26,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 3,complement_lloc_singularitats_funcionals_tecniques_mensual,213.28,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,C,nivell 3,complement_lloc_singularitats_funcionals_tecniques_mensual,151.62,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,D,nivell 3,complement_lloc_singularitats_funcionals_tecniques_mensual,146.28,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,E,nivell 3,complement_lloc_singularitats_funcionals_tecniques_mensual,73.66,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 4,complement_lloc_singularitats_funcionals_tecniques_mensual,569.12,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 4,complement_lloc_singularitats_funcionals_tecniques_mensual,266.72,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,C,nivell 4,complement_lloc_singularitats_funcionals_tecniques_mensual,189.55,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,D,nivell 4,complement_lloc_singularitats_funcionals_tecniques_mensual,177.01,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 5,complement_lloc_singularitats_funcionals_tecniques_mensual,785.67,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 5,complement_lloc_singularitats_funcionals_tecniques_mensual,349.07,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,C,nivell 5,complement_lloc_singularitats_funcionals_tecniques_mensual,227.41,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 6,complement_lloc_singularitats_funcionals_tecniques_mensual,894.00,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,B,nivell 6,complement_lloc_singularitats_funcionals_tecniques_mensual,422.91,mensual,gencat_vi_2026,15/19
+gencat_laborals_vi_conveni,2026,A,nivell 1,complement_lloc_singularitats_funcionals_tecniques_anual,1629.72,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 1,complement_lloc_singularitats_funcionals_tecniques_anual,1356.96,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 1,complement_lloc_singularitats_funcionals_tecniques_anual,715.80,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 1,complement_lloc_singularitats_funcionals_tecniques_anual,354.00,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,E,nivell 1,complement_lloc_singularitats_funcionals_tecniques_anual,211.56,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 2,complement_lloc_singularitats_funcionals_tecniques_anual,3709.56,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 2,complement_lloc_singularitats_funcionals_tecniques_anual,1825.68,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 2,complement_lloc_singularitats_funcionals_tecniques_anual,1170.12,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 2,complement_lloc_singularitats_funcionals_tecniques_anual,707.88,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,E,nivell 2,complement_lloc_singularitats_funcionals_tecniques_anual,530.16,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 3,complement_lloc_singularitats_funcionals_tecniques_anual,5139.12,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 3,complement_lloc_singularitats_funcionals_tecniques_anual,2559.36,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 3,complement_lloc_singularitats_funcionals_tecniques_anual,1819.44,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 3,complement_lloc_singularitats_funcionals_tecniques_anual,1755.36,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,E,nivell 3,complement_lloc_singularitats_funcionals_tecniques_anual,883.92,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 4,complement_lloc_singularitats_funcionals_tecniques_anual,6829.44,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 4,complement_lloc_singularitats_funcionals_tecniques_anual,3200.64,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 4,complement_lloc_singularitats_funcionals_tecniques_anual,2274.60,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 4,complement_lloc_singularitats_funcionals_tecniques_anual,2124.12,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 5,complement_lloc_singularitats_funcionals_tecniques_anual,9428.04,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 5,complement_lloc_singularitats_funcionals_tecniques_anual,4188.84,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 5,complement_lloc_singularitats_funcionals_tecniques_anual,2728.92,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 6,complement_lloc_singularitats_funcionals_tecniques_anual,10728.00,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 6,complement_lloc_singularitats_funcionals_tecniques_anual,5074.92,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,560.10,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,270.70,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,178.26,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,96.76,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 2,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,758.33,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 2,complement_lloc_especial_responsabilitat_desenvolupament_funcional_mensual,399.81,mensual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,6721.20,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,3248.40,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,C,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,2139.12,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,D,nivell 1,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,1161.12,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,A,nivell 2,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,9099.96,anual,gencat_vi_2026,16/19
+gencat_laborals_vi_conveni,2026,B,nivell 2,complement_lloc_especial_responsabilitat_desenvolupament_funcional_anual,4797.72,anual,gencat_vi_2026,16/19
+gencat_mossos,2026,A1,01 Major B · CD 30,complement_especific_anual,69955.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,02 Major A · CD 30,complement_especific_anual,64974.14,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,03 Comissari/ària · CD 30,complement_especific_anual,69955.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,04 Comissari/ària C · CD 29,complement_especific_anual,64974.14,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,05 Comissari/ària B · CD 29,complement_especific_anual,63268.66,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,06 Comissari/ària A · CD 29,complement_especific_anual,59520.86,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,07 Comissari/ària base (a extingir) · CD 29,complement_especific_anual,47374.74,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,08 Comissari/ària B · CD 28,complement_especific_anual,54255.74,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,09 Comissari/ària A · CD 28,complement_especific_anual,50873.34,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,10 Intendent/a B · CD 29,complement_especific_anual,63268.66,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,11 Intendent/a A · CD 29,complement_especific_anual,59520.86,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,12 Intendent/a B · CD 28,complement_especific_anual,54255.74,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,13 Intendent/a A · CD 28,complement_especific_anual,50873.34,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,14 Intendent/a C (a extingir) · CD 27,complement_especific_anual,54255.74,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,15 Intendent/a B (a extingir) · CD 27,complement_especific_anual,50470.0,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,16 Intendent/a · CD 27,complement_especific_anual,50470.0,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,17 Intendent/a A (a extingir) · CD 27,complement_especific_anual,47252.1,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,18 Intendent/a base (a extingir) · CD 27,complement_especific_anual,40735.52,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,19 Intendent/a · CD 26,complement_especific_anual,48779.64,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,20 Inspector/a · CD 26,complement_especific_anual,48779.64,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,21 Inspector/a B · CD 25,complement_especific_anual,47732.3,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,22 Inspector/a C (a extingir) · CD 25,complement_especific_anual,45662.4,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,23 Inspector/a A · CD 25,complement_especific_anual,45020.36,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,24 Inspector/a · CD 24,complement_especific_anual,44379.02,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,25 Inspector/a B (a extingir) · CD 24,complement_especific_anual,41703.34,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,26 Inspector/a A (a extingir) · CD 24,complement_especific_anual,40089.14,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,27 Inspector/a base (a extingir) · CD 23,complement_especific_anual,33958.54,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,28 Sotsinspector/a C (a extingir) · CD 22,complement_especific_anual,45890.04,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,29 Sotsinspector/a B · CD 22,complement_especific_anual,43975.4,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,30 Sotsinspector/a A · CD 22,complement_especific_anual,43442.14,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,31 Sotsinspector/a B · CD 21,complement_especific_anual,43175.72,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,32 Sotsinspector/a B (a extingir) · CD 21,complement_especific_anual,44614.5,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,33 Sotsinspector/a A · CD 21,complement_especific_anual,42909.58,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,34 Sotsinspector/a · CD 20,complement_especific_anual,41430.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,35 Sotsinspector/a 1 (a extingir) · CD 20,complement_especific_anual,41430.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,36 Sotsinspector/a base (a extingir) · CD 20,complement_especific_anual,33368.44,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,37 Sergent/a D · CD 20,complement_especific_anual,41430.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,38 Sergent/a C · CD 18,complement_especific_anual,40000.24,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,39 Sergent/a B · CD 18,complement_especific_anual,37306.5,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,40 Sergent/a A · CD 18,complement_especific_anual,34146.56,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,41 Sergent/a 4 · CD 18,complement_especific_anual,40851.58,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,42 Sergent/a 3 · CD 18,complement_especific_anual,39146.66,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,43 Sergent/a 2 · CD 18,complement_especific_anual,36452.22,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,44 Sergent/a 1 · CD 18,complement_especific_anual,33293.54,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,45 Caporal/a 4 · CD 16,complement_especific_anual,34764.8,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,46 Caporal/a 3 · CD 16,complement_especific_anual,32998.14,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,47 Caporal/a 2 · CD 16,complement_especific_anual,31158.68,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,48 Caporal/a 1 · CD 16,complement_especific_anual,29392.3,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,49 Mosso/a 4 · CD 14,complement_especific_anual,30245.04,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,50 Mosso/a 3 · CD 14,complement_especific_anual,28478.52,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,51 Mosso/a 2 · CD 14,complement_especific_anual,26638.22,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,52 Mosso/a 1 · CD 14,complement_especific_anual,24873.94,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,53 Aspirant a mosso/a (1) · CD -,complement_especific_anual,0.0,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,54 Mosso/a en pràctiques · CD 14,complement_especific_anual,22312.08,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,55 Caporal/a en pràctiques · CD 16,complement_especific_anual,26831.0,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,56 Sergent/a en pràctiques · CD 18,complement_especific_anual,30732.24,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,C1,57 Sotsinspector/a en pràctiques · CD 20,complement_especific_anual,30806.72,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,58 Inspector/a en pràctiques · CD 24,complement_especific_anual,31397.52,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,59 Intendent/a en pràctiques · CD 26,complement_especific_anual,38173.94,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,60 Facultatiu/iva · CD 23,complement_especific_anual,18417.84,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,61 Facultatiu/iva. Programació formativa · CD 28,complement_especific_anual,42716.52,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,62 Facultatiu/iva. Responsable · CD 27,complement_especific_anual,36019.06,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,63 Facultatiu/iva. Coordinador/a · CD 26,complement_especific_anual,33655.86,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,64 Facultatiu/iva. Planificador/a · CD 24,complement_especific_anual,30761.08,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,65 Facultatiu/iva. Especialista · CD 24,complement_especific_anual,19879.58,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,66 Facultatiu/iva · CD 23,complement_especific_anual,15856.54,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A1,67 Facultatiu/iva · CD 22,complement_especific_anual,10278.38,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,68 Tècnic/a. Responsable · CD 26,complement_especific_anual,29093.82,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,69 Tècnic/a. Coordinador/a · CD 24,complement_especific_anual,26384.4,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,70 Tècnic/a. Planificador/a · CD 24,complement_especific_anual,15800.68,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,71 Tècnic/a. Especialista · CD 23,complement_especific_anual,13033.3,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,72 Tècnic/a · CD 22,complement_especific_anual,10235.54,anual_14_pagas,gencat_mossos_2026,
+gencat_mossos,2026,A2,73 Tècnic/a · CD 20,complement_especific_anual,8686.16,anual_14_pagas,gencat_mossos_2026,

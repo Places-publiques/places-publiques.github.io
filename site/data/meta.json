@@ -1,5 +1,6 @@
 {
  "actualizacion": "diaria",
+ "comprobado": "2026-12-29T10:12:24+00:00",
  "esquema": 1,
  "fuentes": [
   {
@@ -24,19 +25,19 @@
    "url": "https://www.openstreetmap.org/copyright"
   }
  ],
- "generado": "2026-12-29T09:08:19+00:00",
+ "generado": "2026-12-29T10:12:24+00:00",
  "geo_origen": {
   "cataluna_sin_municipio": 1,
   "centroide_municipio": 1,
-  "estatal_sin_ubicacion": 124,
+  "estatal_sin_ubicacion": 127,
   "nombre_ente": 1,
-  "sede_ente": 1533,
+  "sede_ente": 1545,
   "sin_ubicacion": 1,
   "toponimo_titulo": 9
  },
- "n_abiertas": 1461,
+ "n_abiertas": 1476,
  "n_pendientes": 209,
- "n_registros": 1670,
- "n_sin_ubicacion": 126,
- "n_ubicados": 1544
+ "n_registros": 1685,
+ "n_sin_ubicacion": 129,
+ "n_ubicados": 1556
 }
