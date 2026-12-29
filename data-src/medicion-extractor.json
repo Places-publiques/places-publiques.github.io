@@ -25,7 +25,7 @@
    "vp": 3
   }
  },
- "extractor": 3,
+ "extractor": 5,
  "muestra": "holdout",
  "n_etiquetadas": 36,
  "n_evaluadas": 27,
