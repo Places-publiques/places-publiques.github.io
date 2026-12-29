@@ -532,7 +532,12 @@ function iniciarMapa() {
     const x = e.popup.getElement()?.querySelector('.leaflet-popup-close-button');
     if (x) { x.setAttribute('aria-label', 'Cerrar'); x.title = 'Cerrar'; }
   });
-  map.on('popupclose', (e) => { if (!esMovil() && e.popup.rid === S.sel) marcarSeleccion(null); });
+  map.on('popupclose', (e) => {
+    const el = e.popup.getElement();
+    const foco = document.activeElement;
+    if (!foco || foco === document.body || el?.contains(foco)) devolverFoco(e.popup.opener);
+    if (!esMovil() && e.popup.rid === S.sel) marcarSeleccion(null);
+  });
   map.on('zoomend moveend', () => aplicarClasesMarcadores());
   mapa.listo = true;
   crearMarcadores();
@@ -595,7 +600,7 @@ function crearMarcadores() {
     m.on('keypress', (e) => {
       if (!esTeclaActivar(e.originalEvent)) return;
       e.originalEvent.preventDefault();
-      onMarcador(r.id, m.getLatLng());
+      onMarcador(r.id, m.getLatLng(), { enfocar: true, opener: document.activeElement });
     });
     mapa.marcadores.set(r.id, m);
   }
@@ -635,9 +640,9 @@ function resaltar(id) {
   if (el) { el.classList.add('is-hover'); mapa.resaltado = el; }
 }
 
-function onMarcador(id, latlng) {
+function onMarcador(id, latlng, opciones = {}) {
   if (S.picking) { elegirHogarEn(latlng); return; }
-  seleccionar(id, 'mapa');
+  seleccionar(id, 'mapa', opciones);
 }
 
 function onClusterClick(e) {
@@ -727,7 +732,7 @@ function marcarSeleccion(id) {
   aplicarClasesMarcadores();
 }
 
-function abrirPopup(r) {
+function abrirPopup(r, { enfocar = false, opener = null } = {}) {
   if (!mapa.listo) return;
   const el = document.createElement('div');
   el.className = 'pop-body';
@@ -735,13 +740,22 @@ function abrirPopup(r) {
   el.addEventListener('click', (e) => { onAct(e); e.stopPropagation(); });
   const popup = window.L.popup({ maxWidth: 310, minWidth: 260, autoPanPadding: [24, 24], className: 'pop', offset: [0, -6] });
   popup.rid = r.id;
+  popup.opener = enfocar ? opener : null;
   popup.setLatLng([r.la, r.lo]).setContent(el).openOn(mapa.map);
+  if (enfocar) el.querySelector('a[href], button')?.focus({ preventScroll: true });
 }
 
-function mostrarPeek(r) {
+/** Devuelve el foco al control que abrió el popup o la tarjeta flotante, si sigue visible. */
+function devolverFoco(el) {
+  if (el && el.isConnected && el.offsetParent !== null) el.focus({ preventScroll: true });
+}
+
+function mostrarPeek(r, { enfocar = false, opener = null } = {}) {
   const peek = $('#peek');
   peek.innerHTML = cardHTML(r, ctxTarjeta(), { peek: true });
   peek.hidden = false;
+  S.peekOpener = enfocar ? opener : null;
+  if (enfocar) peek.querySelector('a[href], button')?.focus({ preventScroll: true });
   if (!mapa.listo) return;
   requestAnimationFrame(() => {
     const tam = mapa.map.getSize();
@@ -754,26 +768,33 @@ function mostrarPeek(r) {
 
 function cerrarPeek() {
   const peek = $('#peek');
-  if (!peek.hidden) { peek.hidden = true; peek.innerHTML = ''; }
+  if (peek.hidden) return;
+  const dentro = peek.contains(document.activeElement);
+  peek.hidden = true;
+  peek.innerHTML = '';
+  if (dentro) devolverFoco(S.peekOpener);
+  S.peekOpener = null;
 }
 
-function seleccionar(id, origen) {
+/** opciones: { enfocar, opener } cuando se activa con teclado (el foco entra y luego vuelve). */
+function seleccionar(id, origen, opciones = {}) {
   const r = buscar(id);
   if (!r) return;
   marcarSeleccion(id);
   if (origen === 'mapa') {
-    if (esMovil()) mostrarPeek(r); else abrirPopup(r);
+    if (esMovil()) mostrarPeek(r, opciones); else abrirPopup(r, opciones);
   }
 }
 
-function verEnMapa(id) {
+function verEnMapa(id, opener = null) {
   const r = buscar(id);
   if (!r || r.pk == null || !mapa.listo) return;
   marcarSeleccion(id);
   const ir = () => {
     const z = Math.max(mapa.map.getZoom(), 13);
     mapa.map.setView([r.la, r.lo], z, { animate: !sinMovimiento() });
-    if (esMovil()) mostrarPeek(r); else abrirPopup(r);
+    const op = { enfocar: true, opener };
+    if (esMovil()) mostrarPeek(r, op); else abrirPopup(r, op);
   };
   if (esMovil()) { setVista('mapa'); requestAnimationFrame(ir); } else ir();
 }
@@ -887,7 +908,7 @@ function onAct(e) {
       centrarEnHogar();
       break;
     }
-    case 'locate': verEnMapa(id); break;
+    case 'locate': verEnMapa(id, b); break;
     case 'tolist': verEnLista(id); break;
     case 'unsel': cerrarPeek(); marcarSeleccion(null); break;
     case 'more': {

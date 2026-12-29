@@ -102,6 +102,15 @@ test('«Tocar el mapa»: tocar un marcador o un grupo también fija el hogar (M2
   assert.match(cuerpo('elegirHogarEn'), /terminarPick\(\)/);
 });
 
+test('«Ver en el mapa» con teclado: foco al popup y vuelta al botón al cerrar (M8)', () => {
+  const cuerpo = (nombre) => APP.split(`function ${nombre}(`)[1]?.split('\n}\n')[0] ?? '';
+  assert.match(APP, /case 'locate': verEnMapa\(id, b\)/);
+  assert.match(cuerpo('verEnMapa'), /enfocar: true, opener/);
+  assert.match(cuerpo('abrirPopup'), /\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(APP, /map\.on\('popupclose', \(e\) => \{[^}]{0,250}devolverFoco\(e\.popup\.opener\)/);
+  assert.match(cuerpo('cerrarPeek'), /devolverFoco/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });
