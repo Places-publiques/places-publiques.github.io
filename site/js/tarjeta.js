@@ -3,6 +3,7 @@
 import { ETIQUETAS } from './filtros.js';
 import { infoPlazo, formatoFecha } from './fechas.js';
 import { formatoKm } from './geo.js';
+import { ETIQUETA_TIPO, SIN_SUELDO, textoCifra, fmtEuros, conCifra } from './sueldos.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -89,13 +90,76 @@ function masDatosHTML(r) {
   return `<details class="c-more"><summary>Más datos</summary><dl>${filas.join('')}</dl></details>`;
 }
 
+// ───────── Sueldo ─────────
+// Forma por tipo (además del texto y el color): círculo lleno, cuadrado, rombo, círculo hueco,
+// raya y raya discontinua. Así la fiabilidad se distingue también sin color.
+const FORMA = {
+  bases: '<circle cx="6" cy="6" r="5"/>',
+  rpt: '<path d="M1.5 1.5h9v9h-9z"/>',
+  tabla: '<path d="M6 .5 11.5 6 6 11.5.5 6z"/>',
+  estimacion: '<circle class="hueco" cx="6" cy="6" r="4.2"/>',
+  sin_dato: '<path class="raya" d="M1.5 6h9"/>',
+  ninguno: '<path class="raya" d="M1 6h3M8 6h3"/>',
+};
+const forma = (tipo) => `<svg class="sal-ico" viewBox="0 0 12 12" aria-hidden="true">${FORMA[tipo]}</svg>`;
+
+const hostDe = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
+
+function desgloseHTML(su, tablas) {
+  const d = su.desglose;
+  const filas = [];
+  const fila = (k, v) => filas.push(`<dt>${k}</dt><dd>${v}</dd>`);
+  if (conCifra(su)) {
+    if ('sueldo' in d) fila('Sueldo base (12 mensualidades)', esc(fmtEuros(d.sueldo)));
+    if ('complemento_grupo' in d) fila('Complemento de grupo', esc(fmtEuros(d.complemento_grupo)));
+    if ('extras' in d) fila('Pagas extra (2)', esc(fmtEuros(d.extras)));
+    if ('cd' in d) fila('Complemento de destino (CD)', esc(fmtEuros(d.cd)));
+    if (d.ce === null || su.incompleto) fila('Complemento específico (CE)', 'No publicado');
+    else if ('ce' in d) fila('Complemento específico (CE)', esc(fmtEuros(d.ce)));
+    if ('ce_referencia_p90' in d) {
+      fila('CE de referencia', `${esc(fmtEuros(d.ce_referencia_p90))} <small>(p90 de la taula general de la Generalitat; no oficial, no se suma)</small>`);
+    }
+    if (su.jornada) fila('Jornada', esc(su.jornada));
+    fila('Bruto anual', `<b>${esc(textoCifra(su))}</b>`);
+  }
+  const avisos = su.avisos.length ? `<ul class="sal-avisos">${su.avisos.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
+  const host = su.fuente ? hostDe(su.fuente) : '';
+  const fuente = su.fuente
+    ? `<p class="sal-fuente"><a href="${esc(su.fuente)}" ${EXTERNO}>${su.tipo === 'sin_dato' ? 'Consulta las bases' : 'Ver la fuente'}${host ? ` (${esc(host)})` : ''} ${I.ext}</a></p>`
+    : '';
+  return `<details class="c-sal-det"><summary>${conCifra(su) ? 'Desglose del sueldo' : 'Por qué no hay cifra'}</summary>
+    ${filas.length ? `<dl>${filas.join('')}</dl>` : ''}${avisos}${fuente}
+    <p class="sal-nota">Bruto anual sin trienios, productividad ni pluses; ${esc(tablas)}. <a href="./sueldos.html#metodo">Cómo se calcula</a></p></details>`;
+}
+
+/**
+ * Bloque de sueldo de una convocatoria: etiqueta de fiabilidad (texto + forma), cifra, jornada,
+ * «tablas 2026», aviso de extracción automática y desglose desplegable. `su` = infoSueldo o null.
+ */
+export function sueldoHTML(su, { tablas = 'tablas 2026' } = {}) {
+  const tipo = su ? su.tipo : 'ninguno';
+  const tag = `<span class="sal-tag">${forma(tipo)}<span>${esc(su ? ETIQUETA_TIPO[su.tipo] : SIN_SUELDO)}</span></span>`;
+  if (!su) return `<div class="c-sal sal-ninguno">${tag}</div>`;
+  let cuerpo = '';
+  if (conCifra(su)) {
+    cuerpo = `<span class="sal-val">${esc(textoCifra(su))}</span><span class="sal-per">bruto anual · ${esc(tablas)}</span>`
+      + (su.jornada ? `<span class="sal-jor">Jornada parcial: ${esc(su.jornada)}</span>` : '')
+      + (su.dudosa ? '<span class="sal-dud">Extraído automáticamente, compruébalo en las bases</span>' : '');
+  } else if (su.fuente) {
+    cuerpo = `<a class="sal-link" href="${esc(su.fuente)}" ${EXTERNO}>Consulta las bases ${I.ext}</a>`;
+  }
+  return `<div class="c-sal sal-${tipo}">${tag}${cuerpo}</div>${desgloseHTML(su, tablas)}`;
+}
+
+const sueldoDe = (r, c) => (c.sueldos ? sueldoHTML(r.su ?? null, { tablas: c.tablas }) : '');
+
 export function fichaHTML(r, clase = 'btn btn-out') {
   const u = urlSegura(r.u) || urlSegura(r.uc);
   if (!u) return '';
   return `<a class="${clase}" href="${esc(u)}" ${EXTERNO} aria-label="Ficha oficial de ${esc(r.t)} (se abre en otra pestaña)">Ficha oficial ${I.ext}</a>`;
 }
 
-/** c: { hoy, hogar, distancias, sel }. */
+/** c: { hoy, hogar, distancias, sel, sueldos (¿se cargó sueldos.json?), tablas («tablas 2026») }. */
 export function cardHTML(r, c, { peek = false } = {}) {
   const idt = `t-${idDom(r.id)}${peek ? '-pk' : ''}`;
   const acciones = [fichaHTML(r)];
@@ -106,6 +170,7 @@ export function cardHTML(r, c, { peek = false } = {}) {
     <h3 lang="ca" id="${idt}">${esc(r.t)}</h3>
     <p class="c-org"><span lang="ca">${esc(r.e)}</span> · ${lugarHTML(r)}</p>
     ${hechosHTML(r)}
+    ${sueldoDe(r, c)}
     <div class="c-actions">${acciones.join('')}</div>
     ${peek ? '' : masDatosHTML(r)}
   </article>`;
@@ -119,5 +184,6 @@ export function popupHTML(r, c) {
     <p class="c-org"><span lang="ca">${esc(r.e)}</span><br>${lugarHTML(r)}</p>
     ${dist}
     ${hechosHTML(r)}
+    ${sueldoDe(r, c)}
     <div class="c-actions">${fichaHTML(r, 'btn btn-primary')}<button type="button" class="btn" data-act="tolist" data-id="${esc(r.id)}">${I.lista} Ver en la lista</button></div>`;
 }

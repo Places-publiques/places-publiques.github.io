@@ -4,27 +4,7 @@ import assert from 'node:assert/strict';
 
 import { esc, urlSegura, idDom, cardHTML, popupHTML } from '../site/js/tarjeta.js';
 import { PLAZAS, HOY } from './datos-prueba.mjs';
-
-const HOSTIL = '"><img src=x onerror="alert(1)">';
-
-// Etiquetas y atributos que la propia plantilla genera; cualquier otro sería inyectado.
-const ETIQUETAS_OK = new Set(['article', 'div', 'span', 'h3', 'p', 'ul', 'li', 'a', 'button', 'time', 'small',
-  'details', 'summary', 'dl', 'dt', 'dd', 'svg', 'path', 'circle', 'b', 'br']);
-const ATRIBUTOS_OK = new Set(['class', 'id', 'tabindex', 'data-id', 'data-act', 'aria-labelledby', 'aria-label',
-  'aria-hidden', 'lang', 'title', 'datetime', 'href', 'target', 'rel', 'type', 'viewBox', 'd', 'cx', 'cy', 'r']);
-
-/** Tokeniza el HTML: falla si hay una etiqueta o un atributo que la plantilla no genera. */
-function comprobarHTML(html) {
-  const resto = html.replace(/<\/?([a-zA-Z0-9]+)((?:\s+[a-zA-Z-]+(?:="[^"<>]*")?)*)\s*\/?>/g, (_, tag, attrs) => {
-    assert.ok(ETIQUETAS_OK.has(tag), `etiqueta inesperada <${tag}>`);
-    for (const m of attrs.matchAll(/([a-zA-Z-]+)(?:="([^"]*)")?/g)) {
-      assert.ok(ATRIBUTOS_OK.has(m[1]), `atributo inesperado ${m[1]} en <${tag}>`);
-      if (m[1] === 'href') assert.match(m[2], /^https?:/, `href no http(s): ${m[2]}`);
-    }
-    return '';
-  });
-  assert.ok(!/[<>]/.test(resto), `quedan < o > sin escapar: ${resto.match(/.{0,30}[<>].{0,30}/)?.[0]}`);
-}
+import { comprobarHTML, HOSTIL } from './html-seguro.mjs';
 
 const ctx = (extra = {}) => ({ hoy: HOY, hogar: null, distancias: new Map(), sel: null, ...extra });
 
