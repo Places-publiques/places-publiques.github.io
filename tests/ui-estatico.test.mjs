@@ -151,6 +151,19 @@ test('textos obligatorios: «Laboral» nunca «laboral fijo»; aviso de sede; ac
   assert.ok(!/semanal/i.test(HTML + APP));
 });
 
+test('docs-entrada solo conserva municipios-cat.json (M6)', () => {
+  assert.deepEqual(readdirSync(join(RAIZ, 'docs-entrada')), ['municipios-cat.json']);
+});
+
+test('sin referencias a documentos ni procesos internos (M6)', () => {
+  const lista = [...ficheros('site'), ...ficheros('scripts'), ...ficheros('tests'), ...ficheros('docs'), ...ficheros('.github'), 'README.md'];
+  const interno = new RegExp(['tarjeta ' + 'C\\b', 'encar' + 'go', 'versi[oó]n ' + 'privada', 'DATA-' + 'SPEC', 'DIS' + 'ENO\\.md', 'mock' + 'up\\.html', 'SUELDOS-' + 'SPEC', '_g-' + 'entrada'].join('|'), 'i');
+  for (const p of lista) {
+    if (p.endsWith('.png')) continue;
+    assert.ok(!interno.test(leer(p)), `referencia interna en ${p}: ${leer(p).match(interno)?.[0]}`);
+  }
+});
+
 function ficheros(dir) {
   const out = [];
   for (const n of readdirSync(join(RAIZ, dir))) {

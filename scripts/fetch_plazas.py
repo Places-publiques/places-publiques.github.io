@@ -49,7 +49,7 @@ PROVINCIAS_CAT = ("Barcelona", "Girona", "Lleida", "Tarragona")
 # Rectángulo amplio de Cataluña (lat, lon).
 RECT_CAT = (40.45, 42.95, 0.10, 3.40)
 
-# --- Mapeos de códigos del CIDO (DATA-SPEC §2) -------------------------------------------
+# --- Mapeos de códigos de la API del CIDO ------------------------------------------------
 
 GRUPOS = {1: "A1", 2: "A2", 3: "C1", 4: "C2", 5: "AP", 6: None, 7: "A", 8: "B"}
 VINCULOS = {

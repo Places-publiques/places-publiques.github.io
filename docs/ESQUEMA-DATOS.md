@@ -25,7 +25,7 @@ ficheros estáticos: nunca llama al CIDO desde el navegador (el CIDO no admite C
 | `id` | id | texto | `"cido-" + data.id` |
 | `t` | titulo | texto | `titol` (en catalán, tal cual) |
 | `e` | ente | texto | `institucioDesenvolupat` |
-| `te` | tipo_ente | código | Heurística de DATA-SPEC §2: `ayuntamiento`, `consell_comarcal`, `diputacion`, `generalitat`, `estado`, `universidad`, `otros` |
+| `te` | tipo_ente | código | Heurística por `ambit` y nombre del ente (`tipo_ente()` del script): `ayuntamiento`, `consell_comarcal`, `diputacion`, `generalitat`, `estado`, `universidad`, `otros` |
 | `m` | municipio | texto | Nombre oficial del Nomenclàtor del municipio de la sede (solo si está en Cataluña o se ubicó por heurística) |
 | `ci` | codi_idescat | texto | Código IDESCAT de 6 dígitos |
 | `co` | comarca | texto | Del dataset de municipios |
@@ -56,7 +56,7 @@ ficheros estáticos: nunca llama al CIDO desde el navegador (el CIDO no admite C
 | `w` | web_ente | URL | `urlWeb` |
 | `ex` | expediente | texto | `expedient` |
 
-No hay campo de sueldo: el CIDO no lo publica (DATA-SPEC §0).
+No hay campo de sueldo: el CIDO no lo publica.
 
 ## `municipios.json`
 
