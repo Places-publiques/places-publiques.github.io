@@ -789,22 +789,21 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
 
 def jornada_parcial(t1: str) -> str | None:
     """«50 %», «20 h/setmana», «parcial (varias jornadas)» o None (completa o sin cifra)."""
-    vistas = []
+    vistas = {}  # (cifra, unidad) -> texto; «20 h/setmana» y «20 h/semana» son la misma jornada
     for m in P_JORNADA_PCT.finditer(t1):
         if P_REDUCCION.search(t1[max(0, m.start() - 25):m.start()]):
             continue
         v = a_decimal(m.group(1).replace(".", ","))
         if v is not None and 0 < v < 100:
-            vistas.append(m.group(1).replace(".", ",") + " %")
+            vistas.setdefault((v, "%"), m.group(1).replace(".", ",") + " %")
     for m in P_JORNADA_HORAS.finditer(t1):
         v = a_decimal(m.group(1).replace(".", ","))
         if v is not None and 0 < v < 35:
             unidad = "h/setmana" if "setman" in m.group(0).lower() else "h/semana"
-            vistas.append(f"{m.group(1).replace('.', ',')} {unidad}")
-    distintas = sorted(set(vistas))
-    if not distintas:
+            vistas.setdefault((v, "h"), f"{m.group(1).replace('.', ',')} {unidad}")
+    if not vistas:
         return None
-    return distintas[0] if len(distintas) == 1 else "parcial (varias jornadas)"
+    return next(iter(vistas.values())) if len(vistas) == 1 else "parcial (varias jornadas)"
 
 
 def referencias_tabla(t: Tablas) -> dict:
