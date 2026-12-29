@@ -51,8 +51,10 @@ la de OpenStreetMap, en el mapa, al pie de la lista y en «Acerca de».
   checkouts de los jobs que no hacen push usan `persist-credentials: false`.
 - Guardarraíl: si la fuente devuelve 0 convocatorias, cae más de un 50 % respecto al JSON anterior o
   la respuesta es incoherente, el script termina con error y **no** sobrescribe los datos buenos.
-- `meta.json` solo cambia si cambian los datos: un día sin novedades no genera commit. La web avisa
-  si los datos tienen más de 4 días y oculta en el navegador las convocatorias cuyo plazo ya terminó.
+- `meta.json` guarda `generado` (último cambio de los datos) y `comprobado` (última ejecución
+  correcta). Sin novedades, `comprobado` solo se refresca cada ~2 días, de modo que un día sin
+  cambios no genera commit. La web avisa si la última comprobación correcta tiene más de 4 días y
+  oculta en el navegador las convocatorias cuyo plazo ya terminó.
 
 Para publicarlo: en la configuración del repositorio, *Pages → Build and deployment → Source:
 GitHub Actions*. Todas las rutas de la web son relativas, así que funciona en cualquier subcarpeta.

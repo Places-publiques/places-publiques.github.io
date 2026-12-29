@@ -71,12 +71,13 @@ a partir de `docs-entrada/municipios-cat.json`.
 
 ## `meta.json`
 
-`generado` (ISO 8601, UTC), `actualizacion` («diaria»), `n_registros`, `n_ubicados`,
+`generado` (ISO 8601, UTC: último cambio de los datos), `comprobado` (ISO 8601, UTC: última
+ejecución correcta del job), `actualizacion` («diaria»), `n_registros`, `n_ubicados`,
 `n_sin_ubicacion`, `n_abiertas`, `n_pendientes`, `geo_origen` (recuento por origen), `fuentes`
 (nombre, URL, licencia) y `esquema`.
 
-**Decisión sobre `generado`:** `meta.json` solo se reescribe si cambia `plazas.json` o algún otro
-dato de meta. Si la descarga diaria da exactamente lo mismo, se conserva la fecha anterior y el job
-no hace commit ni despliegue. Con unas 1.600 convocatorias vivas, que cambian a diario (altas,
-cierres y caducidades), una fecha de más de 4 días indica que la actualización está fallando; por
-eso la web avisa a partir de ese umbral.
+**Decisión sobre `generado` y `comprobado`:** si la descarga diaria da exactamente lo mismo, se
+conserva `generado`. `comprobado` se refresca en cada ejecución con cambios y, sin cambios, solo
+cuando tiene 47 horas o más: así un día sin novedades no genera commit ni despliegue y, aun así, la
+web (que mide la antigüedad con `comprobado`, o con `generado` en un `meta.json` antiguo) solo
+avisa cuando la actualización lleva más de 4 días sin terminar bien.

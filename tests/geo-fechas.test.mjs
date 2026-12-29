@@ -7,7 +7,7 @@ import {
   municipioMasCercano, calcularDistancias, etiquetaPunto, enCataluna, esTeclaActivar,
 } from '../site/js/geo.js';
 import {
-  hoyISO, diasEntre, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos,
+  hoyISO, diasEntre, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos, fechaComprobacion,
 } from '../site/js/fechas.js';
 import { normalizarNombre, normalizarTexto, prepararMunicipios, buscarMunicipios } from '../site/js/texto.js';
 import { prepararRegistros } from '../site/js/filtros.js';
@@ -147,6 +147,15 @@ describe('fechas y urgencia', () => {
     assert.equal(ocultarCaducadas(REGS, '2026-12-28').length, 8);
     assert.equal(ocultarCaducadas(REGS, '2027-01-05').some((r) => r.id === 'cido-1'), false);
     assert.equal(ocultarCaducadas(REGS, '2027-06-01').some((r) => r.id === 'cido-6'), true, 'sin fecha no caduca');
+  });
+
+  test('la antigüedad se mide con «comprobado» (última ejecución correcta) o, si falta, «generado»', () => {
+    assert.equal(fechaComprobacion({ generado: '2026-12-20T05:00:00+00:00', comprobado: '2026-12-28T05:00:00+00:00' }), '2026-12-28T05:00:00+00:00');
+    assert.equal(fechaComprobacion({ generado: '2026-12-20T05:00:00+00:00' }), '2026-12-20T05:00:00+00:00');
+    assert.equal(fechaComprobacion(null), null);
+    const ahora = new Date('2026-12-29T09:00:00Z');
+    const meta = { generado: '2026-12-20T05:00:00+00:00', comprobado: '2026-12-28T05:00:00+00:00' };
+    assert.equal(avisoDatosAntiguos(fechaComprobacion(meta), ahora).antiguo, false);
   });
 
   test('aviso de datos antiguos a partir de más de 4 días', () => {

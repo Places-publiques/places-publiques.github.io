@@ -443,6 +443,33 @@ class TestMainConDescargaInyectada(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual((self.dir / "meta.json").read_text(encoding="utf-8"), antes)
 
+    def test_comprobado_en_la_primera_ejecucion(self):
+        self.ejecutar(respuesta_muestra())
+        meta = json.loads((self.dir / "meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["comprobado"], "2026-12-29T05:20:00+00:00")
+
+    def test_sin_cambios_refresca_comprobado_cada_dos_dias(self):
+        """M9: el aviso de antigüedad mide la última ejecución correcta, no el último cambio."""
+        self.ejecutar(respuesta_muestra())
+        plazas = (self.dir / "plazas.json").read_text(encoding="utf-8")
+        rc = self.ejecutar(respuesta_muestra(), ahora="2026-12-31T05:10:00+00:00")
+        self.assertEqual(rc, 0)
+        meta = json.loads((self.dir / "meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["generado"], "2026-12-29T05:20:00+00:00")
+        self.assertEqual(meta["comprobado"], "2026-12-31T05:10:00+00:00")
+        self.assertEqual((self.dir / "plazas.json").read_text(encoding="utf-8"), plazas)
+
+    def test_meta_antiguo_sin_comprobado_conserva_generado(self):
+        self.ejecutar(respuesta_muestra())
+        ruta = self.dir / "meta.json"
+        meta = json.loads(ruta.read_text(encoding="utf-8"))
+        del meta["comprobado"]
+        ruta.write_text(fp.texto_meta(meta), encoding="utf-8")
+        self.ejecutar(respuesta_muestra(), ahora="2026-12-30T05:20:00+00:00")
+        meta = json.loads(ruta.read_text(encoding="utf-8"))
+        self.assertEqual(meta["generado"], "2026-12-29T05:20:00+00:00")
+        self.assertEqual(meta["comprobado"], "2026-12-30T05:20:00+00:00")
+
     def test_con_cambios_reescribe_meta(self):
         self.ejecutar(respuesta_muestra())
         resp = respuesta_muestra()
@@ -451,6 +478,7 @@ class TestMainConDescargaInyectada(unittest.TestCase):
         self.assertEqual(rc, 0)
         meta = json.loads((self.dir / "meta.json").read_text(encoding="utf-8"))
         self.assertEqual(meta["generado"], "2026-12-30T05:20:00+00:00")
+        self.assertEqual(meta["comprobado"], "2026-12-30T05:20:00+00:00")
 
     def test_cero_registros_no_sobrescribe(self):
         self.ejecutar(respuesta_muestra())

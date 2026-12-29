@@ -560,7 +560,7 @@ def escribir_si_cambia(ruta: Path, texto: str) -> bool:
     return True
 
 
-def construir_meta(registros: list[dict], generado: str) -> dict:
+def construir_meta(registros: list[dict], generado: str, comprobado: str | None = None) -> dict:
     origenes = {}
     for r in registros:
         origenes[r["geo_origen"]] = origenes.get(r["geo_origen"], 0) + 1
@@ -568,6 +568,7 @@ def construir_meta(registros: list[dict], generado: str) -> dict:
     return {
         "esquema": ESQUEMA,
         "generado": generado,
+        "comprobado": comprobado or generado,
         "actualizacion": "diaria",
         "n_registros": len(registros),
         "n_ubicados": ubicados,
@@ -583,12 +584,33 @@ def texto_meta(meta: dict) -> str:
     return json.dumps(meta, sort_keys=True, ensure_ascii=False, indent=1) + "\n"
 
 
+# Con datos idénticos, «comprobado» se refresca como mucho cada ~2 días (47 h, por si el cron se
+# adelanta unos minutos): la web avisa a partir de 4 días y así un día sin novedades no genera commit.
+REFRESCO_COMPROBADO = dt.timedelta(hours=47)
+_FECHAS_META = ("generado", "comprobado")
+
+
+def _comprobado_caducado(previo: dict, ahora: dt.datetime) -> bool:
+    valor = previo.get("comprobado")
+    if not valor:  # meta.json anterior a este campo: se añade ya
+        return True
+    try:
+        t = dt.datetime.fromisoformat(str(valor))
+    except ValueError:
+        return True
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return ahora - t >= REFRESCO_COMPROBADO
+
+
 def actualizar_meta(ruta: Path, registros: list[dict], ahora: dt.datetime,
                     plazas_cambiadas: bool) -> bool:
-    """Reescribe meta.json solo si cambió algo más que la fecha de generación.
+    """Reescribe meta.json si cambió algo más que las fechas, o para refrescar ``comprobado``.
 
-    Decisión: si ``plazas.json`` no cambió y el resto de meta tampoco, se conserva el
-    ``generado`` anterior, de modo que el job no hace commit (ni despliegue) en vano.
+    - ``generado``: última vez que cambiaron los datos. Si ``plazas.json`` y el resto de meta no
+      cambian, se conserva el anterior.
+    - ``comprobado``: última ejecución correcta (la web mide con ella la antigüedad). Sin cambios
+      en los datos se refresca solo si tiene 47 h o más, para no hacer un commit cada día.
     """
     previo_txt = _leer(ruta)
     previo = None
@@ -597,11 +619,14 @@ def actualizar_meta(ruta: Path, registros: list[dict], ahora: dt.datetime,
             previo = json.loads(previo_txt)
         except ValueError:
             previo = None
-    nuevo = construir_meta(registros, ahora.isoformat(timespec="seconds"))
-    if previo and not plazas_cambiadas:
-        comparable = dict(nuevo, generado=previo.get("generado"))
-        if comparable == previo:
-            return False
+    iso = ahora.isoformat(timespec="seconds")
+    nuevo = construir_meta(registros, iso, iso)
+    if isinstance(previo, dict) and not plazas_cambiadas:
+        sin_fechas = lambda m: {k: v for k, v in m.items() if k not in _FECHAS_META}  # noqa: E731
+        if sin_fechas(nuevo) == sin_fechas(previo):
+            if not _comprobado_caducado(previo, ahora):
+                return False
+            nuevo["generado"] = previo.get("generado") or iso
     escribir_atomico(ruta, texto_meta(nuevo))
     return True
 

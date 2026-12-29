@@ -4,7 +4,7 @@ import {
   limpiarFiltros, contarOpciones, opcionesDisponibles, sugerencias, hayFiltros,
 } from './js/filtros.js';
 import {
-  hoyISO, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos,
+  hoyISO, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos, fechaComprobacion,
 } from './js/fechas.js';
 import {
   calcularDistancias, municipioMasCercano, enCataluna, redondear3, etiquetaPunto,
@@ -150,7 +150,8 @@ function setFiltros(f, { desdePanel = false } = {}) {
 
 function pintarActualizado() {
   const el = $('#actualizado');
-  const g = S.meta?.generado;
+  // «Actualizado» = última comprobación correcta del CIDO (aunque no hubiera novedades).
+  const g = fechaComprobacion(S.meta);
   const d = g ? new Date(g) : null;
   const valida = d && !Number.isNaN(d.getTime());
   const aviso = avisoDatosAntiguos(g, new Date());
@@ -171,7 +172,7 @@ function pintarActualizado() {
 
 function pintarAvisos() {
   const partes = [];
-  const aviso = avisoDatosAntiguos(S.meta?.generado, new Date());
+  const aviso = avisoDatosAntiguos(fechaComprobacion(S.meta), new Date());
   if (aviso.antiguo) {
     partes.push(`<div class="banner banner-warn" role="status"><span><b>Datos posiblemente desactualizados${aviso.dias != null ? ` (de hace ${aviso.dias} días)` : ''}.</b> La actualización es diaria y puede estar fallando: comprueba el plazo en la ficha oficial.</span></div>`);
   }
@@ -472,7 +473,8 @@ function iniciarMapa() {
     maxZoom: 19,
     attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>',
   }).addTo(map);
-  const fecha = S.meta?.generado ? formatoFecha(hoyISO(new Date(S.meta.generado)), true) : 's. f.';
+  const fc = fechaComprobacion(S.meta);
+  const fecha = fc ? formatoFecha(hoyISO(new Date(fc)), true) : 's. f.';
   map.attributionControl.addAttribution(`Convocatorias: <a href="https://cido.diba.cat/" target="_blank" rel="noopener noreferrer">CIDO</a> (CC BY 4.0, act. ${esc(fecha)}) · Municipios: ICGC / Dades obertes de Catalunya`);
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
 

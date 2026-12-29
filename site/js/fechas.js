@@ -55,6 +55,14 @@ export function ocultarCaducadas(registros, hoy) {
   return registros.filter((r) => !r.fin || r.fin >= hoy);
 }
 
+/**
+ * Fecha con la que se mide la antigüedad: ``comprobado`` (última ejecución correcta del job
+ * diario) y, en un meta.json antiguo sin ese campo, ``generado`` (último cambio de los datos).
+ */
+export function fechaComprobacion(meta) {
+  return meta?.comprobado || meta?.generado || null;
+}
+
 /** Aviso si los datos tienen más de 4 días (o la fecha no es válida). */
 export function avisoDatosAntiguos(generado, ahora = new Date()) {
   const t = generado ? Date.parse(generado) : NaN;
