@@ -279,6 +279,38 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         self.assertNotIn("@", ex["fragmento"])
         self.assertIn("[correo]", ex["fragmento"])
 
+    def test_jornada_en_horas_por_semana_con_barra_y_decimales(self):
+        # Revisión H (H-B1): «hores/setmana», «h setmanals» y sus formas en castellano.
+        casos = {
+            "Jornada laboral anual de 20 hores/setmana.": "20 h/setmana",
+            "Contracte laboral de 27,87 hores/setmana.": "27,87 h/setmana",
+            "Jornada de 20 hores / setmana.": "20 h/setmana",
+            "Jornada: 25 h/setmana.": "25 h/setmana",
+            "Jornada: 20 h setmanals.": "20 h/setmana",
+            "Jornada de 30 horas/semana.": "30 h/semana",
+            "Jornada de 22,5 horas semanales.": "22,5 h/semana",
+            "Jornada: 18 h semanales.": "18 h/semana",
+            "Jornada: 15 h/semana.": "15 h/semana",
+            "La plaça té una jornada parcial del 57,14 %.": "57,14 %",
+            "Jornada parcial de 68,60%.": "68,60 %",
+        }
+        for texto, esperado in casos.items():
+            self.assertEqual(sl.extraer(texto)["jornada"], esperado, texto)
+
+    def test_jornada_completa_con_barra_no_es_parcial(self):
+        for texto in ("Jornada de 37,5 hores/setmana.", "Jornada de 40 horas/semana.",
+                      "Jornada: 35 h/setmana.", "Jornada laboral: 37, 5 hores/setmana"):
+            self.assertIsNone(sl.extraer(texto)["jornada"], texto)
+
+    def test_jornada_de_los_casos_reales_de_la_revision(self):
+        # Fragmentos literales de las bases de cido-22705258 y cido-22697195 (Recerca Sant Pau).
+        ex = sl.extraer("Jornada laboral anual de 20 hores/setmana. Retribució segons conveni "
+                        "(10.663,06 € bruts anuals). Incorporació al Campus d’Aprenentatge.")
+        self.assertEqual((ex["jornada"], ex["bruto"]), ("20 h/setmana", [10663.06]))
+        ex = sl.extraer("Contracte laboral de 27,87 hores/setmana. Retribució segons conveni: "
+                        "25.405,67 € bruts anuals. Vinculat a la Unitat de Malalties Neuromusculars.")
+        self.assertEqual((ex["jornada"], ex["bruto"]), ("27,87 h/setmana", [25405.67]))
+
     def test_texto_vacio(self):
         ex = sl.extraer("")
         self.assertEqual((ex["cd"], ex["ce"], ex["bruto"], ex["fragmento"]), ([], [], [], ""))

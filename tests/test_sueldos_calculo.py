@@ -252,17 +252,45 @@ class TestTipo(unittest.TestCase):
         e = self.calc(reg(g="C2"), ex)
         self.assertEqual((e["tipo"], e["desglose"]["jornada"]), ("bases", "50 %"))
         self.assertIn("jornada parcial (50 %)", e["avisos"])
-        # cifra calculada con las tablas: es a jornada completa y se dice
+        # el bruto es el de las bases: no se dice que esté calculado a jornada completa
+        self.assertFalse([a for a in e["avisos"] if "jornada completa" in a])
+        # cifra calculada solo con las tablas (sueldo + CD): es a jornada completa y se dice
         ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
-        ex.update(cd=[14], ce=[[309.35, "mensual", False]], jornada="20 h/setmana")
+        ex.update(cd=[14], jornada="20 h/setmana")
         e = self.calc(reg(g="AP"), ex)
-        self.assertEqual(e["min"], 19277.86)
+        self.assertEqual(e["tipo"], "tabla")
         self.assertEqual(e["desglose"]["jornada"], "20 h/setmana")
         self.assertIn("jornada parcial (20 h/setmana): cifra calculada a jornada completa", e["avisos"])
         # sin cifra no hay desglose que mostrar
         ex = sl.extraccion_vacia(url="https://bop.cat/l.pdf")
         ex["jornada"] = "50 %"
         self.assertEqual(self.calc(reg(g="C2", v="laboral"), ex).get("desglose"), {})
+
+    def test_ce_de_las_bases_con_jornada_parcial_no_se_suma_a_tablas_de_jornada_completa(self):
+        # H-B1 (cido-16840391): el CE de las bases corresponde a la jornada parcial y el sueldo y
+        # el CD de las tablas son de jornada completa. No se suman: «Varios importes».
+        for v in ("funcionario_carrera", "laboral"):
+            ex = sl.extraccion_vacia(url="https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367343")
+            ex.update(cd=[14], ce=[[870.6, "anual", False]], jornada="20 h/setmana")
+            e = self.calc(reg(g="AP", te="consell_comarcal", v=v), ex)
+            self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None), v)
+            self.assertIn("Varios importes: consulta las bases", e["avisos"], v)
+            self.assertFalse([a for a in e["avisos"] if "jornada completa" in a], v)
+        # sin jornada parcial, CD + CE de las bases siguen dando la cifra cerrada
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex.update(cd=[14], ce=[[309.35, "mensual", False]])
+        self.assertEqual(self.calc(reg(g="AP"), ex)["min"], 19277.86)
+
+    def test_caso_real_netejador_baix_ebre(self):
+        texto = ("• Jornada de treball: parcial, de 20 hores setmanals (57,14%) • Complement de destí: "
+                 "nivell 14 • Complement específic: 870,60 € bruts anuals, distribuïts en 14 pagues, "
+                 "corresponents a la jornada parcial de 20 hores setmanals • Adscripció orgànica: Àrea "
+                 "de Governació")
+        ex = sl.extraer(texto, "1 plaça de netejador/a", "AP", sl.referencias_tabla(self.t))
+        ex["url"] = "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367343"
+        e = self.calc(reg(g="AP", te="consell_comarcal", v="laboral"), ex)
+        self.assertEqual(e["tipo"], "sin_dato")
+        self.assertIn("Varios importes: consulta las bases", e["avisos"])
 
     def test_dos_jornadas_dan_rango_bases(self):
         ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
