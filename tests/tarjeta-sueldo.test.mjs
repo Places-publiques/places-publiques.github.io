@@ -128,3 +128,39 @@ test('escape: avisos, jornada, fuente y etiqueta de tablas hostiles no inyectan 
   // Una fuente con comillas sigue siendo http(s) pero queda escapada dentro del atributo.
   assert.match(cardHTML(sd, ctx()), /href="https:\/\/x\.cat\/&quot;&gt;&lt;img/);
 });
+
+// ───────── Ronda K ─────────
+const CE_12_14 = {
+  tipo: 'bases', min: 28083.9, max: 29215.78, fuente_url: F,
+  desglose: { sueldo: 10807.56, extras: 1556.84, cd: 8928.22, ce_min: 6791.28, ce_max: 7923.16 },
+  avisos: ['Las bases no dicen si el complemento se cobra en 12 o 14 pagas'],
+};
+const DOS_JORNADAS = {
+  tipo: 'bases', min: 25772.17, max: 38658.26, fuente_url: F,
+  desglose: { jornadas: [{ bruto: 38658.26, jornada: '37,5 h/setmana' }, { bruto: 25772.17, jornada: '25 h/setmana' }] },
+  avisos: ['dos jornadas: se muestran las dos cifras'],
+};
+const fuera = (html) => html.split('<details class="c-sal-det">')[0];
+
+test('J-B1: aviso visible en la tarjeta y CE como rango 12–14 pagas en el desglose', () => {
+  const html = cardHTML(conSu(CE_12_14), ctx());
+  assert.match(texto(fuera(html)), /28\.084 – 29\.216 €/);
+  assert.match(texto(fuera(html)), /Las bases no dicen si el complemento se cobra en 12 o 14 pagas/);
+  const t = texto(html);
+  assert.match(t, /Complemento específico \(CE\) 6\.791 – 7\.923 € \(12 o 14 pagas\)/);
+  assert.ok(!/Complemento específico \(CE\) 7\.923 €/.test(t));
+  assert.ok(!/Complemento específico \(CE\) No publicado/.test(t));
+  comprobarHTML(popupHTML(conSu(CE_12_14), ctx()));
+});
+
+test('J-B2: los dos importes en la tarjeta, cada uno con su jornada, sin «Jornada parcial: 25 h»', () => {
+  const html = cardHTML(conSu(DOS_JORNADAS), ctx());
+  const t = texto(fuera(html));
+  assert.match(t, /38\.658 € \(37,5 h\/setmana\) · 25\.772 € \(25 h\/setmana\)/);
+  assert.ok(!/Jornada parcial/.test(t));
+  assert.ok(!/25\.772 – 38\.658/.test(texto(html)));
+  const hostil = { ...DOS_JORNADAS, desglose: { jornadas: [{ bruto: 38658.26, jornada: HOSTIL }, { bruto: 25772.17, jornada: '25 h' }] } };
+  comprobarHTML(cardHTML(conSu(hostil), ctx()));
+  comprobarHTML(popupHTML(conSu(hostil), ctx()));
+  assert.match(texto(cardHTML(conSu(hostil), ctx())), /38\.658 €/);
+});

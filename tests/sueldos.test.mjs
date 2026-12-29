@@ -183,3 +183,62 @@ test('compararPorSueldo: jornada completa primero, luego jornada parcial, y sin 
   assert.deepEqual(asc.slice(0, 4), ['bajo', 'rango', 'inc', 'parcial']);
   assert.equal(compararPorSueldo(regs[0], regs[1], 'desc'), 0);
 });
+
+// ───────── Ronda K ─────────
+const CE_12_14 = {
+  tipo: 'bases', min: 28083.9, max: 29215.78, fuente_url: 'https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367395',
+  desglose: { sueldo: 10807.56, extras: 1556.84, cd: 8928.22, ce_min: 6791.28, ce_max: 7923.16 },
+  avisos: ['Las bases no dicen si el complemento se cobra en 12 o 14 pagas'],
+};
+const DOS_JORNADAS = {
+  tipo: 'bases', min: 25772.17, max: 38658.26, fuente_url: 'https://www.cpnl.cat/x.pdf',
+  desglose: { jornadas: [{ bruto: 38658.26, jornada: '37,5 h/setmana' }, { bruto: 25772.17, jornada: '25 h/setmana' }] },
+  avisos: ['dos jornadas: se muestran las dos cifras'],
+};
+
+test('J-B1: CE en 12 o 14 pagas: rango, sin CE cerrado y marcado', () => {
+  const su = infoSueldo(CE_12_14);
+  assert.equal(su.cePagas, true);
+  assert.equal(su.desglose.ce, undefined);
+  assert.equal(su.desglose.ce_min, 6791.28);
+  assert.equal(su.desglose.ce_max, 7923.16);
+  assert.equal(textoCifra(su), '28.084 – 29.216 €');
+  assert.equal(infoSueldo({ ...CE_12_14, desglose: { ce: 1 } }).cePagas, false);
+  // mínimo y máximo del CE incoherentes no se marcan
+  assert.equal(infoSueldo({ ...CE_12_14, desglose: { ce_min: 9, ce_max: 5 } }).cePagas, false);
+  // el filtro sigue usando el máximo del rango
+  assert.equal(cifraFiltro(su), 29215.78);
+});
+
+test('J-B2: dos importes, cada uno con su jornada', () => {
+  const su = infoSueldo(DOS_JORNADAS);
+  assert.deepEqual(su.jornadas, [{ bruto: 38658.26, jornada: '37,5 h/setmana' }, { bruto: 25772.17, jornada: '25 h/setmana' }]);
+  assert.equal(su.jornada, null);
+  assert.equal(textoCifra(su), '38.658 € (37,5 h/setmana) · 25.772 € (25 h/setmana)');
+  // pares que no son exactamente el máximo y el mínimo: no se emparejan (se ignora la lista)
+  const malo = infoSueldo({ ...DOS_JORNADAS, desglose: { jornadas: [{ bruto: 38658.26, jornada: '25 h' }, { bruto: 1, jornada: 'x' }] } });
+  assert.equal(malo.jornadas, null);
+  assert.equal(infoSueldo({ ...DOS_JORNADAS, desglose: { jornadas: [{ bruto: 38658.26, jornada: 'a' }, { bruto: 25772.17, jornada: 7 }] } }).jornadas, null);
+  const largo = infoSueldo({ ...DOS_JORNADAS, desglose: { jornadas: [{ bruto: 38658.26, jornada: 'y'.repeat(500) }, { bruto: 25772.17, jornada: '25 h' }] } });
+  assert.ok(largo.jornadas[0].jornada.length <= 60);
+});
+
+test('J-B2: el orden y el filtro no colocan la cifra de 37,5 h como si fuera de 25 h (ni la de 25 h como completa)', () => {
+  const r = (id, e) => ({ id, su: infoSueldo({ fuente_url: 'https://a.cat', ...e }) });
+  const regs = [
+    r('cpnl', DOS_JORNADAS),
+    r('completa30', { tipo: 'bases', min: 30000, max: 30000 }),
+    r('parcial50', { tipo: 'bases', min: 50000, max: 50000, desglose: { jornada: '20 h/setmana' } }),
+  ];
+  // la cifra comparada es la de 37,5 h (jornada completa), en ambos sentidos
+  assert.equal(cifraFiltro(regs[0].su), 38658.26);
+  assert.ok(cumpleMinimo(regs[0].su, 35000));
+  const asc = regs.slice().sort((a, b) => compararPorSueldo(a, b, 'asc')).map((x) => x.id);
+  assert.deepEqual(asc, ['completa30', 'cpnl', 'parcial50']);
+  const desc = regs.slice().sort((a, b) => compararPorSueldo(a, b, 'desc')).map((x) => x.id);
+  assert.deepEqual(desc, ['cpnl', 'completa30', 'parcial50']);
+  // si el importe mayor es de jornada parcial, va con las de jornada parcial
+  const parcial = r('p', { ...DOS_JORNADAS, desglose: { ...DOS_JORNADAS.desglose, jornada: '30 h/setmana' } });
+  assert.equal(parcial.su.jornada, '30 h/setmana');
+  assert.ok(compararPorSueldo(parcial, regs[1], 'desc') > 0);
+});
