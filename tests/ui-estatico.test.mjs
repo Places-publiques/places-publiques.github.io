@@ -94,6 +94,14 @@ test('teclado en el mapa: marcadores y grupos atienden Enter/Espacio (M1)', () =
   assert.match(APP, /esTeclaActivar\(/);
 });
 
+test('«Tocar el mapa»: tocar un marcador o un grupo también fija el hogar (M2)', () => {
+  const cuerpo = (nombre) => APP.split(`function ${nombre}(`)[1]?.split('\n}\n')[0] ?? '';
+  assert.match(cuerpo('onClusterClick'), /if \(S\.picking\) \{ elegirHogarEn\(/);
+  assert.match(cuerpo('onMarcador'), /if \(S\.picking\) \{ elegirHogarEn\(/);
+  assert.match(cuerpo('onClickMapa'), /elegirHogarEn\(e\.latlng\)/);
+  assert.match(cuerpo('elegirHogarEn'), /terminarPick\(\)/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

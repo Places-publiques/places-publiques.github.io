@@ -591,11 +591,11 @@ function crearMarcadores() {
     m.rid = r.id;
     m.pk = r.pk;
     m.tipo = tipo;
-    m.on('click', () => seleccionar(r.id, 'mapa'));
+    m.on('click', (e) => onMarcador(r.id, e.latlng ?? m.getLatLng()));
     m.on('keypress', (e) => {
       if (!esTeclaActivar(e.originalEvent)) return;
       e.originalEvent.preventDefault();
-      seleccionar(r.id, 'mapa');
+      onMarcador(r.id, m.getLatLng());
     });
     mapa.marcadores.set(r.id, m);
   }
@@ -635,8 +635,14 @@ function resaltar(id) {
   if (el) { el.classList.add('is-hover'); mapa.resaltado = el; }
 }
 
+function onMarcador(id, latlng) {
+  if (S.picking) { elegirHogarEn(latlng); return; }
+  seleccionar(id, 'mapa');
+}
+
 function onClusterClick(e) {
   const cluster = e.layer;
+  if (S.picking) { elegirHogarEn(e.latlng ?? cluster.getLatLng()); return; }
   const puntos = [...new Set(cluster.getAllChildMarkers().map((m) => m.pk))].sort();
   if (puntos.length === 1) fijarPunto(puntos[0]);
   else if (mapa.map.getZoom() >= mapa.map.getMaxZoom()) fijarPunto(puntos.join(';'));
@@ -656,9 +662,14 @@ function fijarPunto(clave) {
 
 function onClickMapa(e) {
   if (!S.picking) return;
+  elegirHogarEn(e.latlng);
+}
+
+/** Modo «Tocar el mapa»: el punto tocado (fondo, marcador o grupo) pasa a ser el hogar. */
+function elegirHogarEn(latlng) {
   terminarPick();
-  const lat = redondear3(e.latlng.lat);
-  const lon = redondear3(e.latlng.lng);
+  const lat = redondear3(latlng.lat);
+  const lon = redondear3(latlng.lng);
   const cerca = S.municipios.length ? municipioMasCercano(S.municipios, lat, lon) : null;
   const name = enCataluna(lat, lon) && cerca && cerca.km <= 15 ? `Cerca de ${cerca.municipio.nombre}` : 'Punto elegido en el mapa';
   fijarHogar({ name, lat, lon, src: 'mapa' });
