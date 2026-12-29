@@ -337,6 +337,50 @@ class TestTipo(unittest.TestCase):
         e = self.calc(reg(g="C1", te="ayuntamiento", v="funcionario_carrera"), ex)
         self.assertEqual(e["tipo"], "estimacion")
 
+    def test_laborales_locales_con_solo_cd_quedan_sin_dato(self):
+        # m3 (decisión del coordinador): al personal laboral de ayuntamientos, consells y
+        # diputaciones no se le supone el sueldo base de funcionario aunque las bases den el CD.
+        for te in ("ayuntamiento", "consell_comarcal", "diputacion"):
+            for v in ("laboral", "laboral_temporal"):
+                ex = sl.extraccion_vacia(url="https://bop.cat/l.pdf")
+                ex["cd"] = [18]
+                e = self.calc(reg(g="C1", te=te, v=v), ex)
+                self.assertEqual((e["tipo"], e["min"], e["max"]), ("sin_dato", None, None), (te, v))
+                self.assertEqual(e["fuente_url"], "https://bop.cat/l.pdf")
+                self.assertNotIn("incompleto", e)
+        # funcionarios del mismo ente: siguen siendo «tabla» incompleta
+        ex = sl.extraccion_vacia(url="https://bop.cat/f.pdf")
+        ex["cd"] = [18]
+        for v in ("funcionario_carrera", "funcionario_interino"):
+            self.assertEqual(self.calc(reg(g="C1", v=v), ex)["tipo"], "tabla", v)
+
+    def test_ce_en_puntos_no_se_convierte(self):
+        # m1 (Reus, cido-22421568): «Complement específic: 608 punts (20,97 euros/punt)».
+        ex = sl.extraccion_vacia(url="https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/366854")
+        ex.update(cd=[23], ce_puntos=[608.0])
+        e = self.calc(reg(g="A2", te="ayuntamiento", v="funcionario_carrera"), ex)
+        self.assertEqual(e["tipo"], "tabla")
+        self.assertTrue(e["incompleto"])
+        self.assertIsNone(e["max"])
+        self.assertIsNone(e["desglose"]["ce"])
+        self.assertEqual(e["desglose"]["ce_puntos"], 608.0)
+        self.assertIn("CE en puntos, no convertido", e["avisos"])
+        self.assertNotIn("CE no publicado", e["avisos"])
+
+    def test_caso_real_reus_ce_en_puntos(self):
+        texto = ("Número fitxa a la RLT: 166 - Grup A subgrup A2 - Complement de destí: 23 - Complement "
+                 "específic: 608 punts (20,97 euros/punts o vigent) • Número de places convocades: 1")
+        ex = sl.extraer(texto, "1 plaça de Tècnic/a mitjà/ana", "A2", sl.referencias_tabla(self.t))
+        self.assertEqual((ex["cd"], ex["ce"], ex["ce_puntos"]), ([23], [], [608.0]))
+        ex["url"] = "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/366854"
+        e = self.calc(reg(g="A2", te="ayuntamiento", v="funcionario_carrera"), ex)
+        self.assertEqual((e["tipo"], e["desglose"]["ce_puntos"]), ("tabla", 608.0))
+        self.assertIn("CE en puntos, no convertido", e["avisos"])
+
+    def test_el_valor_del_punto_no_es_el_ce(self):
+        ex = sl.extraer("Complement específic: 900 punts (60,50 euros/punt).")
+        self.assertEqual((ex["ce"], ex["ce_puntos"]), ([], [900.0]))
+
     def test_dos_jornadas_dan_rango_bases(self):
         ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
         ex["bruto"] = [46776.44, 50193.50]

@@ -421,6 +421,16 @@ class TestCachePorId(Base):
         self.assertEqual(self.sueldos()["p"]["cido-100"]["desglose"]["jornada"], "50 %")
         self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-100"]["valores"]["jornada"], "50 %")
 
+    def test_el_ce_en_puntos_se_guarda_en_la_cache_y_llega_al_json(self):
+        # m1: el CE en puntos no se convierte a euros; la caché lo conserva y el desglose lo dice.
+        cache = dict(CACHE, **{"cido-101": entrada(101, cd=[22], ce_puntos=[608.0])})
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        self.assertEqual(self.ejecutar(), 0)
+        e = self.sueldos()["p"]["cido-101"]
+        self.assertEqual((e["tipo"], e["desglose"]["ce_puntos"]), ("tabla", 608.0))
+        self.assertIn("CE en puntos, no convertido", e["avisos"])
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-101"]["valores"]["ce_puntos"], [608.0])
+
     def test_error_se_reintenta_una_vez_y_luego_se_deja(self):
         docs = dict(DOCS, **{"cido-102": doc(102)})
         self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
