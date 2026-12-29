@@ -95,9 +95,78 @@ class TestCargaDeTablas(unittest.TestCase):
 
 
 def reg(**kw):
-    base = {"id": "cido-1", "t": "Plaça", "e": "Ajuntament de Prova", "te": "ayuntamiento"}
+    base = {"id": "cido-1", "t": "Plaça", "e": "Ajuntament de Prova", "te": "ayuntamiento",
+            "v": "funcionario_carrera", "u": "https://cido.diba.cat/oposicions/1"}
     base.update(kw)
     return base
+
+
+DEP_SALUT = "Generalitat de Catalunya - Departament de Salut"
+
+
+class TestRegla1Estimacion(unittest.TestCase):
+    """La estimación (p10-p50 de la RLT) describe a funcionarios de administración general de la
+    Generalitat: solo se aplica a vínculo funcionario de Generalitat, ayuntamientos, consells y
+    diputaciones. El resto, sin cifra: «sin_dato» con enlace a las bases o a la ficha."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = sl.cargar_tablas(TABLAS)
+
+    def calc(self, r, ex=None, rpt=None):
+        return sl.calcular_plaza(r, ex, self.t, rpt or {})
+
+    def test_funcionarios_de_entes_admitidos_tienen_estimacion(self):
+        for te in ("generalitat", "ayuntamiento", "consell_comarcal", "diputacion"):
+            for v in ("funcionario_carrera", "funcionario_interino"):
+                e = self.calc(reg(g="C1", te=te, v=v))
+                self.assertEqual(e["tipo"], "estimacion", (te, v))
+                self.assertIn("referencia: Generalitat (administración general, funcionarios)", e["avisos"])
+
+    def test_vinculos_no_funcionarios_quedan_sin_dato(self):
+        for v in ("laboral", "laboral_temporal", "interino_temporal", "estatutario_fijo",
+                  "estatutario_temporal", "alta_direccion", None):
+            e = self.calc(reg(g="C1", v=v))
+            self.assertEqual(e["tipo"], "sin_dato", v)
+            self.assertIsNone(e["min"], v)
+            self.assertIsNone(e["max"], v)
+            self.assertEqual(e["fuente_url"], "https://cido.diba.cat/oposicions/1")
+
+    def test_entes_no_admitidos_quedan_sin_dato(self):
+        for te in ("estado", "universidad", "otros"):
+            e = self.calc(reg(g="A1", te=te))
+            self.assertEqual(e["tipo"], "sin_dato", te)
+
+    def test_sin_dato_enlaza_a_las_bases_si_las_hay(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/l.pdf")
+        e = self.calc(reg(g="C2", v="laboral_temporal"), ex)
+        self.assertEqual((e["tipo"], e["fuente_url"]), ("sin_dato", "https://bop.cat/l.pdf"))
+
+    def test_sin_dato_sin_enlace_no_tiene_entrada(self):
+        self.assertIsNone(self.calc(reg(g="C2", v="laboral", u=None)))
+        self.assertIsNone(self.calc(reg(g="C2", v="laboral", u="javascript:alert(1)")))
+
+    def test_funcionario_sin_grupo_sigue_sin_entrada(self):
+        self.assertIsNone(self.calc(reg()))
+
+    def test_bases_con_cifra_valen_para_cualquier_vinculo(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/x.pdf")
+        ex["bruto"] = [21978.54]
+        e = self.calc(reg(g="C2", v="laboral_temporal", te="otros"), ex)
+        self.assertEqual(e["tipo"], "bases")
+
+    def test_vi_conveni_solo_entes_de_la_lista(self):
+        self.assertIn(DEP_SALUT, self.t.vi_entes)
+        self.assertNotIn("Forestal Catalana, SA", self.t.vi_entes)
+        ex = sl.extraccion_vacia(url="https://dogc.cat/l.pdf")
+        ex["vi_conveni"] = True
+        ex["subgrupo_vi"] = ["C1"]
+        e = self.calc(reg(g="C1", te="generalitat", e=DEP_SALUT, v="laboral"), ex)
+        self.assertEqual(e["tipo"], "tabla")
+        for ente in ("Forestal Catalana, SA", "Generalitat de Catalunya - Gestió de Serveis Sanitaris (GSS)",
+                     DEP_SALUT.lower(), DEP_SALUT + " (Barcelona)"):
+            e = self.calc(reg(g="C1", te="generalitat", e=ente, v="laboral"), ex)
+            self.assertEqual(e["tipo"], "sin_dato", ente)
 
 
 class TestTipo(unittest.TestCase):
@@ -186,7 +255,7 @@ class TestTipo(unittest.TestCase):
         ex = sl.extraccion_vacia(url="https://dogc.cat/l.pdf")
         ex["vi_conveni"] = True
         ex["subgrupo_vi"] = ["C1"]
-        e = self.calc(reg(g="C1", te="generalitat", e="Departament d'Educació", v="laboral"), ex)
+        e = self.calc(reg(g="C1", te="generalitat", e=DEP_SALUT, v="laboral"), ex)
         self.assertEqual(e["tipo"], "tabla")
         self.assertEqual((e["min"], e["max"]), (25619.12, 25619.12))
 

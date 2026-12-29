@@ -24,6 +24,15 @@ SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
 TIPOS = ("bases", "rpt", "tabla", "estimacion")
+# «sin_dato»: entrada sin cifra (min y max null) con enlace a las bases o a la ficha del CIDO.
+TIPO_SIN_DATO = "sin_dato"
+# La estimación describe a funcionarios de administración general de la Generalitat: solo se
+# aplica a vínculo funcionario (carrera o interino) de estos tipos de ente.
+VINCULOS_ESTIMACION = ("funcionario_carrera", "funcionario_interino")
+ENTES_ESTIMACION = ("generalitat", "ayuntamiento", "consell_comarcal", "diputacion")
+AVISO_ESTIMACION = "referencia: Generalitat (administración general, funcionarios)"
+AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente: consulta las bases"
+FICHERO_VI_ENTES = "gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
 CERO = Decimal(0)
 
@@ -68,6 +77,7 @@ class Tablas:
         self.taula_completa = []  # filas oficiales sou + CD + CE = total
         self.estimacion = {}     # (subgrupo, ambito_llocs) -> fila
         self.vi = {}             # subgrupo VI Conveni -> importes anuales
+        self.vi_entes = frozenset()  # nombres exactos de entes en el ámbito del VI Conveni
         self.mossos = []
         self.urls = {}           # clave de fuente -> URL
         self.filas_generales = []  # para tablas_generales.csv
@@ -251,6 +261,14 @@ def cargar_tablas(directorio: Path) -> Tablas:
                          "fuente_url": f["fuente_url"]})
     for clave in ("sepg", "gencat_llei", "gencat_taula", "gencat_rlt", "gencat_vi", "gencat_mossos"):
         _exigir(es_url_http(t.urls.get(clave)), f"Sin URL de la fuente {clave}.")
+    # Lista explícita de entes en el ámbito del VI Conveni (opcional: sin ella no hay «tabla» VI).
+    ruta_vi = d / FICHERO_VI_ENTES
+    if ruta_vi.is_file():
+        entes = set()
+        for f in _leer_csv(ruta_vi):
+            _exigir(es_url_http(f.get("fuente_url")), f"{FICHERO_VI_ENTES}: fila sin fuente_url http(s).")
+            entes.add(f["ente"].strip())
+        t.vi_entes = frozenset(entes)
     return t
 
 
@@ -311,6 +329,12 @@ def _ce_unicos(ces):
     return list(vistos.values())
 
 
+def estimacion_aplicable(reg: dict) -> bool:
+    """La referencia de la RLT (funcionarios de administración general) solo vale para vínculo
+    funcionario de la Generalitat, ayuntamientos, consells comarcals y diputaciones."""
+    return reg.get("v") in VINCULOS_ESTIMACION and reg.get("te") in ENTES_ESTIMACION
+
+
 def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | None:
     """Entrada de sueldo de una convocatoria o None si no hay grupo preciso.
 
@@ -335,11 +359,18 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
     def salida(tipo, mn, mx, desglose, fuente_url, fuentes):
         av = list(dict.fromkeys(avisos + (ex.get("avisos") if ex else [])))
         r = dict(base)
-        r.update({"tipo": tipo, "min": _f(mn), "max": _f(mx),
+        r.update({"tipo": tipo, "min": None if mn is None else _f(mn), "max": None if mx is None else _f(mx),
                   "desglose": {k: (_f(v) if isinstance(v, (Decimal, int, float)) else v)
                                for k, v in desglose.items()},
                   "fuente_url": fuente_url, "avisos": av, "fuentes": fuentes})
         return r
+
+    def sin_dato():
+        url = url_bases or (reg.get("u") if es_url_http(reg.get("u")) else None)
+        if url is None:
+            return None
+        fuentes = ["bases:" + str(ex.get("id_doc") or reg.get("id"))] if url_bases else []
+        return salida(TIPO_SIN_DATO, None, None, {}, url, fuentes)
 
     if url_bases:
         brutos = sorted({round(float(b), 2) for b in ex.get("bruto") or []})
@@ -398,7 +429,8 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                           fuente_bases + _fuentes_tabla(amb) + ["gencat_taula"])
         # 3b) tabla: laborales del VI Conveni de la Generalitat identificados sin ambigüedad
         subs_vi = sorted(set(ex.get("subgrupo_vi") or []))
-        if (ex.get("vi_conveni") and te == "generalitat" and reg.get("v") in ("laboral", "laboral_temporal")
+        if (ex.get("vi_conveni") and te == "generalitat" and (reg.get("e") or "").strip() in t.vi_entes
+                and reg.get("v") in ("laboral", "laboral_temporal")
                 and len(subs_vi) == 1 and subs_vi[0] in t.vi):
             c = t.vi[subs_vi[0]]
             base.update({"subgrupo": subs_vi[0], "categoria": f"VI Conveni, subgrup {subs_vi[0]}"})
@@ -406,16 +438,24 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                           {"sueldo": c["sou_base"], "complemento_grupo": c["complement_grup"]},
                           t.urls["gencat_vi"], ["gencat_vi"] + fuente_bases)
 
-    # 4) estimación por subgrupo (administración general de la RLT de la Generalitat)
-    if sub in SUBGRUPOS_ESTIMACION:
-        e = t.estimacion[(sub, "cos_AG")]
-        return salida("estimacion", e["p10"], e["p50"], {}, e["fuente_url"], ["gencat_rlt"])
-    if g == "A" and sub is None:
-        a2 = t.estimacion[("A2", "cos_AG")]
-        a1 = t.estimacion[("A1", "cos_AG")]
-        avisos.append("grupo sin precisar")
-        return salida("estimacion", a2["p10"], a1["p50"], {}, a1["fuente_url"], ["gencat_rlt"])
-    return None
+    # 4) estimación por subgrupo (administración general de la RLT de la Generalitat): solo
+    #    funcionarios de la Generalitat, ayuntamientos, consells y diputaciones.
+    if estimacion_aplicable(reg):
+        if sub in SUBGRUPOS_ESTIMACION:
+            e = t.estimacion[(sub, "cos_AG")]
+            avisos.append(AVISO_ESTIMACION)
+            return salida("estimacion", e["p10"], e["p50"], {}, e["fuente_url"], ["gencat_rlt"])
+        if g == "A" and sub is None:
+            a2 = t.estimacion[("A2", "cos_AG")]
+            a1 = t.estimacion[("A1", "cos_AG")]
+            avisos.append("grupo sin precisar")
+            avisos.append(AVISO_ESTIMACION)
+            return salida("estimacion", a2["p10"], a1["p50"], {}, a1["fuente_url"], ["gencat_rlt"])
+        return None  # funcionario sin grupo preciso: sin entrada («sin grupo»)
+    # 5) resto (laborales, estatutarios, alta dirección, Estado o entes sin nivel en las bases):
+    #    sin cifra, con enlace a las bases o, si no hay, a la ficha del CIDO.
+    avisos.append(AVISO_SIN_REFERENCIA)
+    return sin_dato()
 
 
 def _fuentes_tabla(ambito: str) -> list[str]:

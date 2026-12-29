@@ -117,8 +117,9 @@ CREATE TABLE puestos_rpt (
 CREATE TABLE convocatorias_sueldo (
   id_cido TEXT PRIMARY KEY, ente_id TEXT REFERENCES entes, subgrupo TEXT, categoria TEXT,
   nivel_cd INTEGER, ce_anual_eur REAL, bruto_publicado_eur REAL,
-  bruto_min_eur REAL NOT NULL, bruto_max_eur REAL NOT NULL CHECK (bruto_max_eur >= bruto_min_eur),
-  tipo TEXT NOT NULL CHECK (tipo IN ('bases','rpt','tabla','estimacion')),
+  bruto_min_eur REAL CHECK (bruto_min_eur IS NOT NULL OR tipo = 'sin_dato'),
+  bruto_max_eur REAL CHECK (bruto_max_eur IS NULL OR bruto_max_eur >= bruto_min_eur),
+  tipo TEXT NOT NULL CHECK (tipo IN ('bases','rpt','tabla','estimacion','sin_dato')),
   desglose_json TEXT NOT NULL, fuente_ids TEXT NOT NULL, fuente_url TEXT NOT NULL,
   extraccion_json TEXT, avisos TEXT, anio_tablas INTEGER NOT NULL, fecha_calculo TEXT NOT NULL
 );
@@ -548,12 +549,20 @@ def _fuente_id(clave: str, anio: int) -> str:
     return clave if clave.startswith("bases:") else f"{clave}_{anio}"
 
 
+def departamentos_fuera_de_lista(plazas: list[dict], vi_entes) -> list[str]:
+    """Departamentos de la Generalitat con convocatorias que no están en la lista explícita del
+    VI Conveni (para revisarla a mano: la lista no se amplía por nombre aproximado)."""
+    return sorted({(r.get("e") or "").strip() for r in plazas
+                   if (r.get("e") or "").startswith("Generalitat de Catalunya - Departament ")
+                   and (r.get("e") or "").strip() not in vi_entes})
+
+
 def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_datos: str,
               parcial: bool, estado_rlt: str) -> dict:
     anio = tablas.anio
     rpt = rpt_por_codigo(rlt)
     p, filas_conv, entes, bases_fuentes, filas_cache = {}, [], {}, {}, []
-    conteo = {t: 0 for t in sl.TIPOS}
+    conteo = {t: 0 for t in sl.TIPOS + (sl.TIPO_SIN_DATO,)}
     conteo["sin_sueldo"] = 0
     for reg in sorted(plazas, key=lambda r: _clave_id(r["id"])):
         nombre = reg.get("e") or "Sin ente"
@@ -623,12 +632,16 @@ def construir(plazas, docs, cache, tablas: sl.Tablas, rlt: list[dict], fecha_dat
         "fecha_datos": fecha_datos, "licencia": LICENCIA_BD, "extractor": sl.EXTRACTOR_VERSION,
         "fuentes": [{"id": f["fuente_id"], "titulo": f["titulo"], "url": f["fuente_url"], "licencia": f["licencia"]}
                     for f in sorted(fuentes_tabla, key=lambda f: f["fuente_id"])],
-        "conteo_por_tipo": conteo, "n_convocatorias": len(plazas), "n_con_sueldo": len(p),
+        "conteo_por_tipo": conteo, "n_convocatorias": len(plazas),
+        "n_con_sueldo": len(p) - conteo[sl.TIPO_SIN_DATO], "n_sin_dato": conteo[sl.TIPO_SIN_DATO],
         "parcial": bool(parcial), "rlt": estado_rlt.split(" (")[0],
         "trienio_anual": trienios,
-        "nota": ("Bruto anual a jornada completa, sin trienios, productividad ni pluses. "
+        "nota": ("Bruto anual sin trienios, productividad ni pluses. "
                  "tipo: bases (cifra de las bases), rpt (RLT del puesto), tabla (tablas oficiales), "
-                 "estimacion (rango del subgrupo)."),
+                 "estimacion (rango del subgrupo; referencia: funcionarios de administración general "
+                 "de la Generalitat; solo funcionarios de Generalitat, ayuntamientos, consells y "
+                 "diputaciones), sin_dato (sueldo no publicado: sin cifra, enlace a las bases o a la "
+                 "ficha; no cuenta como «con sueldo»)."),
     }
     if fecha_datos and int(fecha_datos[:4]) > anio:
         meta["aviso_tablas"] = (f"Cifras con las tablas de {anio}: las de {int(fecha_datos[:4])} aún no "
@@ -733,13 +746,17 @@ def construir_tablas_web(tablas: sl.Tablas, datos: dict, plazas: list[dict]) -> 
     for r in plazas:
         nombre, te = nombre_de[r["id"]]
         d = por_ente.setdefault(nombre, {"ente": nombre, "tipo_ente": te, "n": 0, "n_con_sueldo": 0,
-                                         "tipos": {}, "_min": None, "_max": None, "_mejor": None})
+                                         "n_sin_dato": 0, "tipos": {}, "_min": None, "_max": None,
+                                         "_mejor": None})
         d["n"] += 1
         e = datos["p"].get(r["id"])
         if not e:
             continue
-        d["n_con_sueldo"] += 1
         d["tipos"][e["tipo"]] = d["tipos"].get(e["tipo"], 0) + 1
+        if e["tipo"] == sl.TIPO_SIN_DATO:
+            d["n_sin_dato"] += 1
+            continue
+        d["n_con_sueldo"] += 1
         d["_min"] = e["min"] if d["_min"] is None else min(d["_min"], e["min"])
         d["_max"] = e["max"] if d["_max"] is None else max(d["_max"], e["max"])
         clave = (orden_tipo[e["tipo"]], _clave_id(r["id"]) * -1)
@@ -892,9 +909,13 @@ def ejecutar(rutas: Rutas, *, limite=None, presupuesto_min=None, sin_red=False, 
     c = datos["meta"]["conteo_por_tipo"]
     if "aviso_tablas" in datos["meta"]:
         log(f"AVISO: {datos['meta']['aviso_tablas']}", file=sys.stderr)
-    log(f"OK: {len(plazas)} convocatorias, {len(datos['p'])} con sueldo "
-        f"(bases {c['bases']}, rpt {c['rpt']}, tabla {c['tabla']}, estimación {c['estimacion']}, "
-        f"sin grupo {c['sin_sueldo']}). Bases: {est['descargados']} descargadas, {est['errores']} con error, "
+    fuera = departamentos_fuera_de_lista(plazas, tablas.vi_entes)
+    if fuera:
+        log(f"AVISO: departamentos fuera de la lista del VI Conveni ({sl.FICHERO_VI_ENTES}): "
+            + "; ".join(fuera), file=sys.stderr)
+    log(f"OK: {len(plazas)} convocatorias, {datos['meta']['n_con_sueldo']} con sueldo "
+        f"(bases {c['bases']}, rpt {c['rpt']}, tabla {c['tabla']}, estimación {c['estimacion']}; "
+        f"sin dato {c['sin_dato']}, sin grupo {c['sin_sueldo']}). Bases: {est['descargados']} descargadas, {est['errores']} con error, "
         f"{est['reextraidos']} reextraídas, {est['en_cache']} en caché, {est['pendientes']} pendientes"
         f"{' (parcial)' if est['parcial'] else ''}. RLT: {estado_rlt}. "
         f"{len(cambiados)} ficheros actualizados en {reloj() - t0:.0f} s.")

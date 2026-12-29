@@ -23,12 +23,17 @@ PLAZAS = [
      "g": "C1", "v": "funcionario_carrera"},
     {"id": "cido-101", "t": "1 plaça de Tècnic superior", "e": "Generalitat de Catalunya - Departament de Prova",
      "te": "generalitat", "g": "A1", "v": "funcionario_interino"},
-    {"id": "cido-102", "t": "Borsa d'Agent", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "C2"},
+    {"id": "cido-102", "t": "Borsa d'Agent", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "C2",
+     "v": "funcionario_interino"},
     {"id": "cido-103", "t": "Beques", "e": "Fundació <b>Prova</b>", "te": "otros"},
     {"id": "cido-104", "t": "1 plaça de Tècnic mitjà", "e": "Generalitat de Catalunya - Departament de Prova",
      "te": "generalitat", "g": "A2", "v": "funcionario_interino"},
-    {"id": "cido-105", "t": "1 plaça de Metge", "e": "Ministeri de Prova", "te": "estado", "g": "A"},
-    {"id": "cido-106", "t": "1 plaça d'Arquitecte", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "A1"},
+    {"id": "cido-105", "t": "1 plaça de Metge", "e": "Ministeri de Prova", "te": "estado", "g": "A",
+     "v": "funcionario_carrera", "u": "https://cido.diba.cat/oposicions/105"},
+    {"id": "cido-106", "t": "1 plaça d'Arquitecte", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "A1",
+     "v": "laboral"},
+    {"id": "cido-107", "t": "1 plaça d'Arquitecte", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "A",
+     "v": "funcionario_carrera"},
 ]
 
 
@@ -147,8 +152,15 @@ class TestContrato(Base):
         self.assertEqual(p["cido-104"]["tipo"], "rpt")
         self.assertEqual(p["cido-104"]["min"],
                          float(sl.bruto_anual("14394.24", "874.83", "6600.12", "9000")))
-        self.assertEqual(p["cido-105"]["avisos"], ["grupo sin precisar"])
-        self.assertEqual(p["cido-106"]["tipo"], "estimacion")  # bases sin cifras
+        # Estado sin nivel en las bases: sin cifra, enlace a la ficha
+        self.assertEqual(p["cido-105"], {"tipo": "sin_dato", "min": None, "max": None,
+                                         "fuente_url": "https://cido.diba.cat/oposicions/105",
+                                         "avisos": p["cido-105"]["avisos"]})
+        # laboral de un ayuntamiento con bases sin cifras: sin cifra, enlace a las bases
+        self.assertEqual(p["cido-106"]["tipo"], "sin_dato")
+        self.assertEqual(p["cido-106"]["fuente_url"], "https://bop.example.cat/106.pdf")
+        self.assertIn("grupo sin precisar", p["cido-107"]["avisos"])
+        self.assertEqual(p["cido-107"]["tipo"], "estimacion")
 
     def test_contrato_del_json(self):
         self.ejecutar()
@@ -156,7 +168,9 @@ class TestContrato(Base):
         self.validar_contrato(d, {r["id"] for r in PLAZAS})
         m = d["meta"]
         self.assertEqual(m["anio_tablas"], 2026)
-        self.assertEqual(m["conteo_por_tipo"], {"bases": 1, "rpt": 1, "tabla": 1, "estimacion": 3, "sin_sueldo": 1})
+        self.assertEqual(m["conteo_por_tipo"], {"bases": 1, "rpt": 1, "tabla": 1, "estimacion": 2, "sin_dato": 2,
+                                                "sin_sueldo": 1})
+        self.assertEqual((m["n_con_sueldo"], m["n_sin_dato"]), (5, 2))
         self.assertEqual(m["trienio_anual"]["A1"], 706.6)
         self.assertFalse(m["parcial"])
         self.assertTrue(all(sl.es_url_http(f["url"]) for f in m["fuentes"]))
@@ -164,10 +178,17 @@ class TestContrato(Base):
     def validar_contrato(self, d, ids):
         self.assertLessEqual(set(d["p"]), ids)
         for i, e in d["p"].items():
-            self.assertIn(e["tipo"], sl.TIPOS, i)
+            self.assertIn(e["tipo"], sl.TIPOS + ("sin_dato",), i)
             self.assertRegex(e["fuente_url"], r"^https?://\S+$", i)
-            self.assertLessEqual(e["min"], e["max"], i)
+            if e["tipo"] == "sin_dato":
+                self.assertIsNone(e["min"], i)
+                self.assertIsNone(e["max"], i)
+                continue
             self.assertGreater(e["min"], 0, i)
+            if e["max"] is not None:
+                self.assertLessEqual(e["min"], e["max"], i)
+            else:
+                self.assertTrue(e.get("incompleto"), i)
             self.assertLessEqual(set(e), {"min", "max", "tipo", "desglose", "fuente_url", "avisos"}, i)
 
     def test_json_publicado_cumple_el_contrato(self):
@@ -185,7 +206,8 @@ class TestContrato(Base):
         self.assertEqual(len(t["niveles_cd"]), 30)
         self.assertTrue(any(r["bruto"] == 80325.64 for r in t["taula_general"]))
         ente = next(e for e in t["entes"] if e["ente"] == "Ajuntament de Prova")
-        self.assertEqual((ente["n"], ente["n_con_sueldo"]), (3, 3))
+        self.assertEqual((ente["n"], ente["n_con_sueldo"], ente["n_sin_dato"]), (4, 3, 1))
+        self.assertEqual(ente["tipos"], {"bases": 1, "estimacion": 2, "sin_dato": 1})
         self.assertEqual(ente["fuente_url"], "https://bop.example.cat/100.pdf")
         for seccion in ("subgrupos", "niveles_cd", "taula_general", "laborales_vi_conveni", "mossos", "entes"):
             for fila in t[seccion]:
@@ -204,6 +226,16 @@ class TestContrato(Base):
         with open(self.rutas.dir_csv / "puestos_rpt.csv", encoding="utf-8", newline="") as f:
             codigos = [r["codigo"] for r in csv.DictReader(f)]
         self.assertEqual(codigos, ["X123", "X125"])  # X124 ambiguo: descartado
+
+    def test_avisa_de_departamentos_fuera_de_la_lista_del_vi_conveni(self):
+        plazas = PLAZAS + [{"id": "cido-9", "e": "Generalitat de Catalunya - Departament de Recerca i Universitats",
+                            "te": "generalitat"},
+                           {"id": "cido-8", "e": "Generalitat de Catalunya - Departament de Salut", "te": "generalitat"}]
+        self.assertEqual(bs.departamentos_fuera_de_lista(plazas, {"Generalitat de Catalunya - Departament de Salut"}),
+                         ["Generalitat de Catalunya - Departament de Prova",
+                          "Generalitat de Catalunya - Departament de Recerca i Universitats"])
+        self.ejecutar()
+        self.assertTrue(any("VI Conveni" in x and "Departament de Prova" in x for x in self.logs))
 
     def test_anio_siguiente_sin_tablas_avisa(self):
         self.escribir_json(self.rutas.meta_plazas, {"generado": "2027-01-04T05:20:00+00:00"})
@@ -284,6 +316,13 @@ class TestSqlite(Base):
             fila = con.execute("SELECT tipo, bruto_min_eur, fuente_url FROM convocatorias_sueldo "
                                "WHERE id_cido='cido-100'").fetchone()
             self.assertEqual(fila, ("bases", 25000.0, "https://bop.example.cat/100.pdf"))
+            fila = con.execute("SELECT tipo, bruto_min_eur, bruto_max_eur FROM convocatorias_sueldo "
+                               "WHERE id_cido='cido-106'").fetchone()
+            self.assertEqual(fila, ("sin_dato", None, None))
+            with self.assertRaises(sqlite3.IntegrityError):  # solo sin_dato admite el mínimo vacío
+                con.execute("INSERT INTO convocatorias_sueldo (id_cido, bruto_min_eur, bruto_max_eur, tipo, "
+                            "desglose_json, fuente_ids, fuente_url, anio_tablas, fecha_calculo) "
+                            "VALUES ('y', NULL, NULL, 'bases', '{}', '[]', 'https://a', 2026, '2026-12-29')")
             with self.assertRaises(sqlite3.IntegrityError):
                 con.execute("INSERT INTO convocatorias_sueldo (id_cido, bruto_min_eur, bruto_max_eur, tipo, "
                             "desglose_json, fuente_ids, fuente_url, anio_tablas, fecha_calculo) "
