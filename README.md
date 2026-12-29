@@ -29,9 +29,68 @@ de cada convocatoria son las que valen.
 | [Caps de municipi de Catalunya georeferenciats](https://analisi.transparenciacatalunya.cat/Sector-P-blic/Caps-de-municipi-de-Catalunya-georeferenciats/wpyq-we8x) (ICGC), Dades obertes de Catalunya | Llicència oberta d'ús d'informació – Catalunya (fuente actualizada el 27/11/2024) | Municipios y buscador del hogar |
 | Teselas de [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL | Fondo del mapa |
 | Leaflet 1.9.4 y Leaflet.markercluster 1.5.3 (en `site/vendor/`, sin modificar) | BSD-2-Clause y MIT | Mapa |
+| Cuantías retributivas 2026 de la SEPG (Ministerio de Hacienda, RDL 14/2025) | Ley 37/2007: reutilización citando la fuente | Sueldos: sueldo, pagas extra y CD |
+| Taules retributives 2026 y [RLT del personal funcionari](https://analisi.transparenciacatalunya.cat/resource/cywt-i78c.csv) de la Generalitat | Llicència oberta d'ús d'informació – Catalunya | Sueldos: CE de referencia, VI Conveni, cruce por código de puesto y rangos de estimación |
+| Bases de cada convocatoria (BOP, DOGC, BOE, tablones) | Documentos oficiales (art. 13 LPI) | Sueldos: solo cifras y un fragmento breve, con enlace |
+
+La base de datos de sueldos derivada se publica con CC BY 4.0, citando esas fuentes
+([`site/data/sueldos/LICENCIA.md`](site/data/sueldos/LICENCIA.md)).
 
 La web muestra la atribución del CIDO con la fecha de la última actualización, la de los municipios y
 la de OpenStreetMap, en el mapa, al pie de la lista y en «Acerca de».
+
+## Base de datos de sueldos
+
+`scripts/build_sueldos.py` (solo biblioteca estándar y `pdftotext`) estima el **bruto anual a jornada
+completa, sin trienios** de cada convocatoria y lo publica en `site/data/sueldos.json` (lo que leerá
+la web), `site/data/sueldos-tablas.json` (referencias por subgrupo, nivel, cuerpo, departamento y
+ente) y un CSV por tabla en `site/data/sueldos/`. La lógica pura (tablas, cálculo, extractor) está
+en `scripts/sueldos_lib.py`.
+
+```sh
+python3 scripts/fetch_plazas.py                      # convocatorias y documentos de bases
+python3 scripts/build_sueldos.py --limite 30         # descarga como mucho 30 bases nuevas
+python3 scripts/build_sueldos.py --sin-red           # solo caché y copias locales
+python3 scripts/build_sueldos.py --presupuesto-min 20
+python3 scripts/build_sueldos.py --solo-sqlite       # site/data/sueldos.sqlite desde los CSV
+```
+
+- **Cálculo:** sueldo (12 mensualidades) + 2 pagas extra + CD × 14/12 + CE anual (en 14 pagas).
+  No incluye trienios (se publica el importe anual de cada trienio por subgrupo en `meta`),
+  productividad, pluses ni complementos personales.
+- **`tipo` de cada cifra**, de más a menos fiable (siempre con `fuente_url`):
+  `bases` (las bases dan el bruto anual, o el CD y el CE), `rpt` (el código de puesto de la ficha
+  coincide con un único puesto de la RLT de la Generalitat, con el mismo subgrupo y CD), `tabla`
+  (las bases solo dan el CD: rango de CE 0 al p90 de la taula general, con el aviso «CE no
+  publicado»; o laborales del VI Conveni identificados sin ambigüedad) y `estimacion` (solo se conoce
+  el subgrupo: p10–p50 de los puestos de administración general de la RLT; grupo «A» sin precisar:
+  A2 p10 – A1 p50 con aviso). Sin grupo, no hay cifra.
+- **Ámbito de las tablas:** convocatorias del Estado con las tablas de la SEPG; el resto con las de la
+  Generalitat. En 2026 sueldo, pagas extra y CD coinciden al céntimo; cada ente local fija su propio
+  CE, que solo se usa si viene en las bases.
+- **Extractor de bases:** expresiones regulares sobre `pdftotext -layout` con ventana por la
+  denominación del puesto o por bloque del subgrupo cuando el anuncio trae varias plazas, descarte de
+  tasas y cuotas, brutos entre 8.000 y 150.000 €, CD entre 1 y 30 y periodicidad del CE inferida y
+  marcada. Si quedan varios importes, no se publica como `bases` («varios importes en las bases»).
+  Se evalúa en los tests con 72 bases etiquetadas a mano.
+- **Descarga cortés:** agente `plazas-publicas-cat/1.0 (datos abiertos)`, al menos 1 s entre peticiones
+  al mismo servidor, reintentos con espera creciente, respeta 429/503 y corta a 30 MB.
+- **Caché:** `data-src/cache/bases-extraido.json` (versionado) guarda por convocatoria el documento
+  usado, su sha256, la versión del extractor, los valores extraídos y un fragmento de ≤300 caracteres,
+  nunca el PDF. Así cada día solo se descargan las bases nuevas y el resultado es reproducible sin
+  red. Los PDF van a `.cache/bases/` (no versionado: pesan cientos de MB y son documentos de
+  terceros); si cambia la versión del extractor se reextraen desde ahí o, si faltan, se vuelven a
+  descargar.
+- **Guardarraíl:** si falta la tabla general del año o una cifra clave, o si las convocatorias con
+  `tipo` `bases` o `rpt` caen más de un 50 %, termina con error y no sobrescribe nada publicado.
+  Si se agota el presupuesto (`--limite`, `--presupuesto-min`) termina bien y marca `parcial` en
+  `meta`; las bases pendientes se procesan en ejecuciones posteriores.
+- **Año nuevo sin tablas:** mientras no se publiquen las tablas de 2027 se siguen usando las de 2026,
+  con la etiqueta «tablas 2026» y un aviso en `meta` (no se recalcula nada por estimación).
+- Por ahora se ejecuta a mano; falta integrarlo en el workflow diario.
+- **Fase 2 (fuera de alcance):** RPT municipales y de diputaciones (Diputació de Barcelona, Reus,
+  Sabadell, Santa Coloma…), convenio SISCAT, IV Convenio Único de la AGE, tablas de universidades y
+  cruce ATRI ↔ RLT por denominación.
 
 ## Actualización diaria y despliegue
 
@@ -71,7 +130,7 @@ python3 -m http.server -d site       # y abre http://localhost:8000
 Sin instalar nada:
 
 ```sh
-python3 -m unittest discover -s tests   # script, normalización, guardarraíl y workflows
+python3 -m unittest discover -s tests   # scripts, normalización, sueldos, guardarraíles y workflows
 node --test tests/                      # lógica de la web (filtros, URL, mapa, fechas) y comprobaciones estáticas
 ```
 
