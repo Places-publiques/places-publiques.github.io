@@ -22,6 +22,11 @@ from pathlib import Path
 EXTRACTOR_VERSION = 6  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
+# Intervalos de nivel de CD por subgrupo de la función pública catalana (A1 20–30, A2 16–26,
+# C1 11–22, C2 9–18, AP 7–14); contienen los niveles de la taula general 2026 y los de la AGE.
+# B no tiene intervalo propio: se admite de C1 a A2. Un nivel fuera del intervalo no es un CD
+# del puesto y no se usa en ningún tipo (bases, rpt, tabla).
+RANGO_CD = {"A1": (20, 30), "A2": (16, 26), "B": (11, 26), "C1": (11, 22), "C2": (9, 18), "AP": (7, 14)}
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
 TIPOS = ("bases", "rpt", "tabla", "estimacion")
 # «sin_dato»: entrada sin cifra (min y max null) con enlace a las bases o a la ficha del CIDO.
@@ -35,6 +40,7 @@ AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente:
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
 AVISO_CE_SIN_PERIODICIDAD = "periodicidad del CE no consta: se trata como CE no publicado"
 AVISO_VARIOS = "Varios importes: consulta las bases"
+AVISO_CD_FUERA = "nivel de CD fuera del intervalo del subgrupo: no se usa"
 AVISO_JORNADA_MIXTA = ("jornada parcial: el CE de las bases no se suma al sueldo y al CD de las tablas "
                        "(son de otra jornada)")
 AVISO_BLOQUE_SUBGRUPO = "importe tomado del bloque del subgrupo"
@@ -335,6 +341,11 @@ def _ce_unicos(ces):
     return list(vistos.values())
 
 
+def nivel_cd_valido(subgrupo: str | None, nivel: int) -> bool:
+    lo, hi = RANGO_CD.get(subgrupo, (1, 30))
+    return lo <= int(nivel) <= hi
+
+
 def estimacion_aplicable(reg: dict) -> bool:
     """La referencia de la RLT (funcionarios de administración general) solo vale para vínculo
     funcionario de la Generalitat, ayuntamientos, consells comarcals y diputaciones."""
@@ -387,13 +398,17 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
 
     if url_bases:
         brutos = sorted({round(float(b), 2) for b in ex.get("bruto") or []})
-        cds = sorted({int(c) for c in ex.get("cd") or []})
+        cds_extraidos = sorted({int(c) for c in ex.get("cd") or []})
+        cds = [c for c in cds_extraidos if nivel_cd_valido(sub, c)]
+        if len(cds) < len(cds_extraidos):
+            avisos.append(AVISO_CD_FUERA)
         ces = _ce_unicos(ex.get("ce") or [])
         fuente_bases = ["bases:" + str(ex.get("id_doc") or reg.get("id"))]
         dos_jornadas = len(brutos) == 2 and bool(ex.get("jornadas"))
         # Regla 4: varios importes sin asignación inequívoca al puesto (por denominación o código).
         # El bloque del subgrupo no ata el importe al puesto: tampoco basta.
-        varios = ((len(brutos) > 1 and not dos_jornadas) or len(cds) > 1 or len(ces) > 1
+        # Los CD se cuentan todos (uno fuera del intervalo del subgrupo suele ser de otra plaza).
+        varios = ((len(brutos) > 1 and not dos_jornadas) or len(cds_extraidos) > 1 or len(ces) > 1
                   or AVISO_BLOQUE_SUBGRUPO in (ex.get("avisos") or []))
         # 1) bases: bruto anual publicado (uno, o dos si son dos jornadas)
         if not varios and (len(brutos) == 1 or dos_jornadas):
@@ -444,6 +459,7 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                 ps = _subgrupo(p.get("subgrupo"))
                 # cruce inequívoco: mismo subgrupo y, si las bases dan el CD, mismo nivel
                 if (ps in SUBGRUPOS and (sub is None or ps == sub) and p.get("nivel_cd")
+                        and nivel_cd_valido(ps, p["nivel_cd"])
                         and p.get("ce_anual_eur") is not None
                         and (not cds or cds == [int(p["nivel_cd"])])):
                     b = bruto_funcionario(t, "gencat_funcionaris", ps, int(p["nivel_cd"]),
@@ -515,7 +531,6 @@ P_CD = [
     re.compile(_COMP + r"\s+(?:de\s+)?" + _DEST + r"\b\s*(?:\(\s*CD\s*\))?\s*[:\-]?\s*(?:corresponent\s+al\s+|correspondiente\s+al\s+|de\s+)?nivel+\s*[:\-]?\s*(\d{1,2})\b", re.I),
     re.compile(_COMP + r"\s+(?:de\s+)?" + _DEST + r"\b\s*[:\-]?\s*(\d{1,2})\b(?![.,]\d)", re.I),
     re.compile(r"\bnivel+\s+(?:de\s+)?CD\s*[:\-]?\s*(\d{1,2})\b", re.I),
-    re.compile(r"\bCD\s*[:\-]?\s*(?:nivel+\s*)?(\d{1,2})\b(?![.,]\d)"),
     re.compile(r"\bnivel+\s*(\d{1,2})\s+(?:de\s+)?" + _COMP + r"\s+(?:de\s+)?(?:destinaci[óo]|destino)", re.I),
     re.compile(r"\bnivel+\s+(?:de\s+)?dest[íi](?:naci[óo])?\b\s*[:\-]?\s*(\d{1,2})\b", re.I),
     re.compile(r"\bnivel\s+(?:de\s+)?destino\s*[:\-]?\s*(\d{1,2})\b", re.I),
@@ -525,6 +540,11 @@ P_CD = [
     # Fichas ATRI en una sola línea: «Nivell: 24.3 Complement específic…» (seguido de otro campo)
     re.compile(r"\bNivell\s*:\s*(\d{2})(?:[.,]\d)?\s+(?=(?:Complement|Jornada|Horari|Tipus|R[èe]gim|Retribuci|Localitat|Unitat|Subgrup|Grup|Cos\b|Escala|Dedicaci))"),
 ]
+# La sigla sola («CD: 18», «CD 26») exige separador y contexto retributivo cerca: «limfòcits CD4»
+# o «CD 4 inferior a 200 cèl./μl» (exclusiones médicas) no son un complemento de destino.
+P_CD_SIGLA = re.compile(r"\bCD(?:\s*[:\-]\s*|\s+)(?:nivel+\s*)?(\d{1,2})\b(?![.,]\d)")
+P_CONTEXTO_CD = re.compile(r"nivel|complement|retribu|dest[íi]|destino|\bsou\b|sueldo|salari|subgrup|\bgrup|"
+                           r"\bCE\b|espec[íi]fic", re.I)
 # Fichas ATRI por líneas: «Nivell: 21» o «Nivell: 24.3» (2 dígitos: «Nivell: 3.1» es nivel laboral)
 P_CD_LINEA = re.compile(r"(?mi)^\s*Nivell\s*:\s*(\d{2})(?:[.,]\d+)?\s*$")
 P_CE = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,120}?" + NUM + EUR, re.I | re.S)
@@ -608,6 +628,12 @@ def _valores(t: str, t1: str, desde: int = 0, hasta: int | None = None) -> dict:
             if 1 <= v <= 30:
                 res["cd"].append(v)
                 res["pos"].append(desde + m.start())
+    for m in P_CD_SIGLA.finditer(seg):
+        v = int(m.group(1))
+        entorno = seg[max(0, m.start() - 150):m.start()] + seg[m.end():m.end() + 80]
+        if 1 <= v <= 30 and P_CONTEXTO_CD.search(entorno):
+            res["cd"].append(v)
+            res["pos"].append(desde + m.start())
     if desde == 0 and hasta is None:
         for m in P_CD_LINEA.finditer(t):
             v = int(m.group(1))
