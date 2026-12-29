@@ -387,6 +387,23 @@ class TestSqlite(Base):
             con.close()
         self.assertEqual([p.name for p in destino.parent.glob(".sueldos-*")], [])
 
+    def test_un_fallo_no_deja_el_temporal(self):
+        # mJ5: si la SQLite falla a medias, se borra site/data/.sueldos-*.sqlite y se relanza el error
+        self.ejecutar()
+        destino = self.raiz / "site" / "data" / "sueldos.sqlite"
+        csv_conv = self.rutas.dir_csv / "convocatorias_sueldo.csv"
+        lineas = csv_conv.read_text(encoding="utf-8").splitlines(keepends=True)
+        csv_conv.write_text(lineas[0] + lineas[1] + lineas[1], encoding="utf-8")  # clave repetida
+        with self.assertRaises(sqlite3.IntegrityError):
+            bs.construir_sqlite(self.rutas.dir_csv, destino)
+        self.assertEqual([p.name for p in destino.parent.glob(".sueldos-*")], [])
+        self.assertFalse(destino.exists())
+        # columnas inesperadas (fallo antes de insertar): tampoco queda el temporal
+        csv_conv.write_text("otra,cabecera\n", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            bs.construir_sqlite(self.rutas.dir_csv, destino)
+        self.assertEqual([p.name for p in destino.parent.glob(".sueldos-*")], [])
+
 
 class TestCachePorId(Base):
     def test_segunda_ejecucion_con_red_caida_no_descarga(self):
