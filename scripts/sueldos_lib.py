@@ -19,7 +19,7 @@ import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 5  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
+EXTRACTOR_VERSION = 6  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 SUBGRUPOS_VI = ("A1", "A2", "A3", "B1", "C1", "C2", "D1", "D2", "E")
@@ -35,6 +35,8 @@ AVISO_SIN_REFERENCIA = "sin referencia oficial aplicable a este vínculo o ente:
 AVISO_CE_REFERENCIA = "el CE de referencia (p90 de la taula general) no es una cifra oficial del puesto"
 AVISO_CE_SIN_PERIODICIDAD = "periodicidad del CE no consta: se trata como CE no publicado"
 AVISO_VARIOS = "Varios importes: consulta las bases"
+AVISO_JORNADA_MIXTA = ("jornada parcial: el CE de las bases no se suma al sueldo y al CD de las tablas "
+                       "(son de otra jornada)")
 AVISO_BLOQUE_SUBGRUPO = "importe tomado del bloque del subgrupo"
 FICHERO_VI_ENTES = "gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
@@ -422,6 +424,12 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
         # 1b) bases: CD + CE (el sueldo sale de la tabla del ámbito)
         if not varios and len(cds) == 1 and len(ces) == 1 and sub and (amb, sub) in t.sueldos \
                 and 1 <= cds[0] <= 30:
+            if ex.get("jornada"):
+                # El CE de unas bases de jornada parcial no se suma al sueldo y al CD de las tablas,
+                # que son de jornada completa: no se puede calcular todo a la misma jornada.
+                avisos.append(AVISO_JORNADA_MIXTA)
+                avisos.append(AVISO_VARIOS)
+                return sin_dato()
             v, per, _ = ces[0]
             ce_anual = Decimal(str(v)) * (14 if per == "mensual" else 1)
             b = bruto_funcionario(t, amb, sub, cds[0], ce_anual)
@@ -545,9 +553,10 @@ P_CODI_ATRI = re.compile(r"\bCodi\s*:\s*(\d{7})\s+(?=(?:Grup|Subgrup|Nivell)\b)"
 # (?<!…): la cifra no puede ser la parte decimal de otra («37,5», «37, 5», «37’5»).
 _NO_DECIMAL = r"(?<![\d.,'’´])(?<!\d[.,'’´]\s)"
 P_JORNADA_PCT = re.compile(r"\bjornada\b[^.%\n]{0,40}?" + _NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*%", re.I)
-P_JORNADA_HORAS = re.compile(_NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)\s+"
-                             r"(setmanals|a\s+la\s+setmana|per\s+setmana|semanales|a\s+la\s+semana|por\s+semana)\b",
-                             re.I)
+# «20 hores setmanals», «20 hores/setmana», «20 h setmanals», «27,87 horas/semana», «20 h semanales»…
+P_JORNADA_HORAS = re.compile(_NO_DECIMAL + r"(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:hores|horas|h)"
+                             r"(?:\s*/\s*(?:setmana|semana)|\s+(?:setmanals|a\s+la\s+setmana|per\s+setmana|"
+                             r"semanales|a\s+la\s+semana|por\s+semana))\b", re.I)
 P_CORREO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 P_REDUCCION = re.compile(r"reducci[óo]n?\s+(?:de\s+)?(?:la\s+)?$", re.I)
 P_FP = re.compile(r"tax[ae]s?|drets?\s+d.examen|derechos?\s+de\s+examen|autoliquidaci|tasa|ingr[ée]s|import\s+de\s+la\s+taxa|fiança|sanci|quota", re.I)
@@ -764,8 +773,7 @@ def jornada_parcial(t1: str) -> str | None:
     for m in P_JORNADA_HORAS.finditer(t1):
         v = a_decimal(m.group(1).replace(".", ","))
         if v is not None and 0 < v < 35:
-            unidad = "h/setmana" if m.group(2).lower().startswith(("setmanal", "a la setmana", "per setmana")) \
-                else "h/semana"
+            unidad = "h/setmana" if "setman" in m.group(0).lower() else "h/semana"
             vistas.append(f"{m.group(1).replace('.', ',')} {unidad}")
     distintas = sorted(set(vistas))
     if not distintas:
