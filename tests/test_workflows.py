@@ -6,6 +6,17 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 WF = RAIZ / ".github" / "workflows"
+# Identidad pública del bot de GitHub Actions (no es la de ninguna persona).
+BOT_NOMBRE = "github-actions[bot]"
+BOT_CORREO = "41898282+github-actions[bot]@users.noreply.github.com"
+
+
+def paso(bloque, marca):
+    """Texto del paso (desde su «- name:» o «- uses:») que contiene ``marca``."""
+    antes, despues = bloque.split(marca, 1)
+    inicio = max(antes.rfind("- name:"), antes.rfind("- uses:"), antes.rfind("- id:"))
+    fin = despues.find("\n      - ")
+    return antes[inicio:] + marca + (despues if fin < 0 else despues[:fin])
 
 
 def leer(nombre):
@@ -108,8 +119,8 @@ class TestActualizar(ComunWorkflows, unittest.TestCase):
         b = self.jobs["actualizar"]
         self.assertIn("python3 scripts/fetch_plazas.py", b)
         self.assertIn("git diff --cached --quiet", b)
-        self.assertIn('user.name="Plazas públicas"', b)
-        self.assertIn('user.email="plazas-publicas@example.invalid"', b)
+        self.assertIn(f'user.name="{BOT_NOMBRE}"', b)
+        self.assertIn(f'user.email="{BOT_CORREO}"', b)
         self.assertIn("GITHUB_OUTPUT", b)
         # Los documentos de bases que lee build_sueldos.py también se versionan cada día.
         self.assertRegex(b, r"git add site/data data-src/cido-documentos\.json")
@@ -142,7 +153,7 @@ class TestActualizar(ComunWorkflows, unittest.TestCase):
         self.assertIn("git diff --cached --quiet", s)
         self.assertRegex(s, r"git add site/data/sueldos\.json site/data/sueldos-tablas\.json site/data/sueldos "
                             r"data-src/cache data-src/medicion-extractor\.json")
-        self.assertIn('user.email="plazas-publicas@example.invalid"', s)
+        self.assertIn(f'user.email="{BOT_CORREO}"', s)
         self.assertIn("cambios=true", s)
         self.assertRegex(s, r"outputs:\s*\n\s+cambios:\s*\$\{\{ steps\.commit\.outputs\.cambios \}\}")
 
@@ -159,6 +170,17 @@ class TestActualizar(ComunWorkflows, unittest.TestCase):
         b = self.jobs["desplegar"]
         self.assertIn("python3 scripts/build_sueldos.py --solo-sqlite", b)
         self.assertLess(b.index("--solo-sqlite"), b.index("upload-pages-artifact"))
+
+    def test_un_fallo_de_la_sqlite_no_impide_publicar(self):
+        # m6: sin SQLite se publica igual (convocatorias, sueldos.json y CSV).
+        self.assertRegex(paso(self.jobs["desplegar"], "--solo-sqlite"), r"continue-on-error:\s*true")
+
+    def test_commits_del_action_con_la_identidad_del_bot(self):
+        # H-B3: los dos commits del Action van firmados por github-actions[bot].
+        lineas = re.findall(r"git -c user\.name=\"([^\"]+)\" -c user\.email=\"([^\"]+)\"", self.texto)
+        self.assertEqual(lineas, [(BOT_NOMBRE, BOT_CORREO)] * 2)
+        self.assertNotIn("Plazas públicas", self.texto)
+        self.assertNotIn("example.invalid", self.texto)
 
 
 class TestPages(ComunWorkflows, unittest.TestCase):
@@ -177,6 +199,13 @@ class TestPages(ComunWorkflows, unittest.TestCase):
         b = self.jobs["desplegar"]
         self.assertIn("python3 scripts/build_sueldos.py --solo-sqlite", b)
         self.assertLess(b.index("--solo-sqlite"), b.index("upload-pages-artifact"))
+
+    def test_un_fallo_de_la_sqlite_no_impide_publicar(self):
+        self.assertRegex(paso(self.jobs["desplegar"], "--solo-sqlite"), r"continue-on-error:\s*true")
+
+    def test_no_hace_commits(self):
+        self.assertNotIn("git -c user.", self.texto)
+        self.assertNotIn("example.invalid", self.texto)
 
     def test_ejecuta_ambas_baterias_antes_de_desplegar(self):
         self.assertIn("python3 -m unittest discover -s tests", self.texto)
