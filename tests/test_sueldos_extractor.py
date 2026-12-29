@@ -190,6 +190,19 @@ class TestFalsosPositivosSinteticos(unittest.TestCase):
         ex = sl.extraer("D'acord amb la Directiva 2005/36/CE i el Reial decret 1837/2008.")
         self.assertEqual((ex["cd"], ex["ce"], ex["bruto"]), ([], [], []))
 
+    def test_limfocits_cd4_no_es_cd(self):
+        # H-B2 (cido-22329601): cuadro de exclusiones médicas de la Policia Local.
+        for texto in ("14.2 Sida i infecció per VIH: tenir una xifra de limfòcits CD4 inferior a 350 cèl./μl.",
+                      "Recompte de limfòcits CD 4 inferior a 200 cèl./μl.",
+                      "Linfocitos CD4: 350 células/μl."):
+            self.assertEqual(sl.extraer(texto)["cd"], [], texto)
+
+    def test_cd_con_contexto_retributivo_se_mantiene(self):
+        for texto, cd in (("Subgrup C1. CD: 18. Complement específic: 900,00 € mensuals.", [18]),
+                          ("Retribucions: grup A1, CD 26.", [26]),
+                          ("Complement de destí: nivell 14.", [14])):
+            self.assertEqual(sl.extraer(texto)["cd"], cd, texto)
+
     def test_cd_fuera_de_rango(self):
         ex = sl.extraer("Complement de destinació: nivell 45.")
         self.assertEqual(ex["cd"], [])

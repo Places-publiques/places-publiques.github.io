@@ -292,6 +292,51 @@ class TestTipo(unittest.TestCase):
         self.assertEqual(e["tipo"], "sin_dato")
         self.assertIn("Varios importes: consulta las bases", e["avisos"])
 
+    def test_intervalos_de_nivel_incluyen_la_taula_general(self):
+        # H-B2: los intervalos de nivel por subgrupo no pueden excluir niveles oficiales.
+        for (g, nivel) in self.t.ce:
+            lo, hi = sl.RANGO_CD[g]
+            self.assertTrue(lo <= nivel <= hi, (g, nivel))
+        self.assertEqual(sl.RANGO_CD["C1"], (11, 22))
+
+    def test_cd_fuera_del_intervalo_del_subgrupo_no_se_usa(self):
+        # H-B2 (cido-22329601): Agent de la Policia Local, C1, sin nivel de CD en las bases.
+        ex = sl.extraccion_vacia(url="https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/365879")
+        ex["cd"] = [4]
+        e = self.calc(reg(g="C1", te="ayuntamiento", v="funcionario_carrera"), ex)
+        self.assertEqual(e["tipo"], "estimacion")
+        self.assertNotEqual(e["min"], 14855.28)
+        self.assertEqual(self.calc(reg(g="C1", v="laboral"), ex)["tipo"], "sin_dato")
+        # en los límites del intervalo, sí
+        for cd, tipo in ((11, "tabla"), (22, "tabla"), (10, "estimacion"), (23, "estimacion")):
+            ex["cd"] = [cd]
+            self.assertEqual(self.calc(reg(g="C1"), ex)["tipo"], tipo, cd)
+
+    def test_cd_fuera_de_intervalo_tampoco_vale_en_bases_ni_en_rpt(self):
+        ex = sl.extraccion_vacia(url="https://bop.cat/t.pdf")
+        ex.update(cd=[4], ce=[[309.35, "mensual", False]])  # AP: 7–14
+        self.assertNotEqual(self.calc(reg(g="AP"), ex)["tipo"], "bases")
+        ex.update(cd=[14], bruto=[19277.86])
+        self.assertEqual(self.calc(reg(g="AP"), ex)["desglose"]["cd"], 5341.98)
+        ex["cd"] = [28]
+        e = self.calc(reg(g="AP"), ex)
+        self.assertEqual((e["tipo"], e["min"]), ("bases", 19277.86))  # el bruto publicado sigue
+        self.assertNotIn("cd", e["desglose"])
+        rpt = {"0001234": {"codigo": "0001234", "subgrupo": "A2", "nivel_cd": 30, "ce_anual_eur": 9000.0}}
+        ex = sl.extraccion_vacia(url="https://dogc.cat/r.pdf")
+        ex["codigos_lloc"] = ["0001234"]
+        self.assertNotEqual(self.calc(reg(g="A2", te="generalitat"), ex, rpt)["tipo"], "rpt")
+
+    def test_caso_real_agent_policia_local(self):
+        texto = ("14.2 Sida i infecció per VIH: queden exclosos els portadors en fase de malaltia o amb "
+                 "risc oportunista, establert pel fet de tenir una xifra de limfòcits CD4 inferior a 350 "
+                 "cèl./μl. 14.3 Processos hereditaris amb repercussió permanent. Grup C, subgrup C1.")
+        ex = sl.extraer(texto, "6 places d'Agent de la Policia Local", "C1", sl.referencias_tabla(self.t))
+        self.assertEqual(ex["cd"], [])
+        ex["url"] = "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/365879"
+        e = self.calc(reg(g="C1", te="ayuntamiento", v="funcionario_carrera"), ex)
+        self.assertEqual(e["tipo"], "estimacion")
+
     def test_dos_jornadas_dan_rango_bases(self):
         ex = sl.extraccion_vacia(url="https://x.cat/b.pdf")
         ex["bruto"] = [46776.44, 50193.50]
