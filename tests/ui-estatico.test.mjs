@@ -111,6 +111,12 @@ test('«Ver en el mapa» con teclado: foco al popup y vuelta al botón al cerrar
   assert.match(cuerpo('cerrarPeek'), /devolverFoco/);
 });
 
+test('el toast se coloca por encima de la atribución del mapa (M3)', () => {
+  const cuerpo = APP.split('function toast(')[1]?.split('\n}\n')[0] ?? '';
+  assert.match(cuerpo, /\.leaflet-control-attribution/);
+  assert.match(cuerpo, /style\.bottom/);
+});
+
 test('el hogar no se escribe en la URL', () => {
   assert.ok(!/searchParams\.set\('hogar'|[?&]hogar=/.test(APP));
 });

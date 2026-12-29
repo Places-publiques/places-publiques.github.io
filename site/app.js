@@ -851,6 +851,10 @@ function toast(msg, accion = null, etiqueta = 'Deshacer') {
   const t = $('#toast');
   t.innerHTML = `<span>${esc(msg)}</span>${accion ? `<button type="button">${esc(etiqueta)}</button>` : ''}`;
   if (accion) t.querySelector('button').addEventListener('click', () => { t.classList.remove('on'); accion(); });
+  // Por encima de la franja de atribución (OSM, CIDO) si el mapa está visible; si no, la del CSS.
+  const atr = document.querySelector('.leaflet-control-attribution');
+  const caja = atr && atr.offsetParent !== null ? atr.getBoundingClientRect() : null;
+  t.style.bottom = caja && caja.height ? `${Math.max(20, Math.ceil(window.innerHeight - caja.top) + 8)}px` : '';
   t.classList.add('on');
   clearTimeout(toastT);
   toastT = setTimeout(() => t.classList.remove('on'), accion ? 7000 : 4000);
