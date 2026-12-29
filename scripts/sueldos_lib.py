@@ -294,7 +294,7 @@ def ambito_tabla(tipo_ente: str | None) -> str:
 def extraccion_vacia(url=None, **extra) -> dict:
     ex = {"url": url, "formato": None, "cd": [], "ce": [], "bruto": [], "grupo": [],
           "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "codigos_lloc": [],
-          "metodo": "documento", "fragmento": "", "avisos": []}
+          "metodo": "documento", "fragmento": "", "avisos": [], "descartados": 0}
     ex.update(extra)
     return ex
 

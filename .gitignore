@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 .env
 node_modules/
+# Base de datos de sueldos: la SQLite se genera desde los CSV (--solo-sqlite);
+# los PDF de las bases y la RLT descargada son caché local (no se versionan).
+site/data/sueldos.sqlite
+.cache/

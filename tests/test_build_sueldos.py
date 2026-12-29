@@ -1,0 +1,413 @@
+"""build_sueldos.py: contrato del JSON, determinismo, guardarraíl, SQLite y caché por id.
+
+Sin red real: la descarga se simula con un ``fetch`` inyectado.
+"""
+
+import csv
+import json
+import shutil
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+import build_sueldos as bs  # noqa: E402
+import sueldos_lib as sl  # noqa: E402
+
+PLAZAS = [
+    {"id": "cido-100", "t": "1 plaça d'Auxiliar administratiu", "e": "Ajuntament de Prova", "te": "ayuntamiento",
+     "g": "C1", "v": "funcionario_carrera"},
+    {"id": "cido-101", "t": "1 plaça de Tècnic superior", "e": "Generalitat de Catalunya - Departament de Prova",
+     "te": "generalitat", "g": "A1", "v": "funcionario_interino"},
+    {"id": "cido-102", "t": "Borsa d'Agent", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "C2"},
+    {"id": "cido-103", "t": "Beques", "e": "Fundació <b>Prova</b>", "te": "otros"},
+    {"id": "cido-104", "t": "1 plaça de Tècnic mitjà", "e": "Generalitat de Catalunya - Departament de Prova",
+     "te": "generalitat", "g": "A2", "v": "funcionario_interino"},
+    {"id": "cido-105", "t": "1 plaça de Metge", "e": "Ministeri de Prova", "te": "estado", "g": "A"},
+    {"id": "cido-106", "t": "1 plaça d'Arquitecte", "e": "Ajuntament de Prova", "te": "ayuntamiento", "g": "A1"},
+]
+
+
+def doc(i, fecha="2026-12-01"):
+    return [{"id_doc": f"d{i}", "fase": "Bases específiques", "fecha": fecha, "pdf": f"https://bop.example.cat/{i}.pdf"}]
+
+
+DOCS = {"cido-100": doc(100), "cido-101": doc(101), "cido-104": doc(104), "cido-106": doc(106)}
+
+
+def entrada(i, **valores):
+    ex = sl.extraccion_vacia()
+    ex.update(valores)
+    return bs.entrada_cache(doc(i)[0], f"https://bop.example.cat/{i}.pdf", "pdf", "0" * 64, "texto", ex,
+                            "2026-12-02")
+
+
+CACHE = {"cido-100": entrada(100, bruto=[25000.0]), "cido-101": entrada(101, cd=[22]),
+         "cido-104": entrada(104, codigos_lloc=["X123"]), "cido-106": entrada(106)}
+
+RLT_CSV = ('"codi","nom_lloc","departament","unitat_directiva","localitat","grup","nivell",'
+           '"complement_espec_fic","cossos"\n'
+           '"X123","Tècnic/a mitjà/ana","Departament de Prova","SG","Barcelona","B","20","9000.00","Cos de gestió"\n'
+           '"X124","Cap de secció","Departament de Prova","SG","Girona","A","26","20000","Cos superior"\n'
+           '"X124","Cap de secció","Departament de Prova","SG","Girona","A","27","20000","Cos superior"\n'
+           '"X125","Auxiliar","Departament de Prova","SG","Lleida","CD","14","5000","Cos auxiliar"\n')
+
+
+class FetchFalso:
+    """fetch inyectable: responde según un dict url → (status, cabeceras, bytes) o lanza."""
+
+    def __init__(self, respuestas=None, error=None):
+        self.respuestas = respuestas or {}
+        self.error = error
+        self.llamadas = []
+
+    def __call__(self, url, timeout, max_bytes):
+        self.llamadas.append(url)
+        if self.error:
+            raise self.error
+        status, cab, datos = self.respuestas.get(url, (404, {}, b""))
+        return status, cab, datos, url
+
+
+class Reloj:
+    def __init__(self):
+        self.t = 0.0
+        self.esperas = []
+
+    def __call__(self):
+        return self.t
+
+    def dormir(self, s):
+        self.esperas.append(round(s, 3))
+        self.t += s
+
+
+def descargador(fetch):
+    r = Reloj()
+    return bs.Descargador(fetch=fetch, dormir=r.dormir, reloj=r), r
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self.tmp.name)
+        shutil.copytree(RAIZ / "data-src" / "tablas", self.raiz / "data-src" / "tablas")
+        self.rutas = bs.Rutas(self.raiz)
+        self.escribir_json(self.rutas.plazas, {"esquema": 1, "plazas": PLAZAS})
+        self.escribir_json(self.rutas.meta_plazas, {"generado": "2026-12-29T05:20:00+00:00"})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": DOCS})
+        self.rutas.cache_json.parent.mkdir(parents=True, exist_ok=True)
+        self.rutas.cache_json.write_text(bs.serializar_cache(dict(CACHE)), encoding="utf-8")
+        rlt = self.rutas.cache_dir / "rlt" / "cywt-i78c.csv"
+        rlt.parent.mkdir(parents=True)
+        rlt.write_text(RLT_CSV, encoding="utf-8")
+        self.logs = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def escribir_json(self, ruta, obj):
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+
+    def log(self, *a, **k):
+        self.logs.append(" ".join(str(x) for x in a))
+
+    def ejecutar(self, **kw):
+        kw.setdefault("sin_red", True)
+        kw.setdefault("desc", descargador(FetchFalso(error=AssertionError("sin red en los tests")))[0])
+        kw.setdefault("pdftotext", lambda ruta: "")
+        kw.setdefault("hoy", lambda: "2026-12-29")
+        return bs.ejecutar(self.rutas, log=self.log, **kw)
+
+    def sueldos(self):
+        return json.loads((self.rutas.salida / "sueldos.json").read_text(encoding="utf-8"))
+
+    def salidas(self):
+        d = self.rutas.salida
+        rutas = [d / "sueldos.json", d / "sueldos-tablas.json"] + sorted((d / "sueldos").glob("*.csv"))
+        return {p.relative_to(d).as_posix(): p.read_bytes() for p in rutas}
+
+
+class TestContrato(Base):
+    def test_tipos_y_reglas(self):
+        self.assertEqual(self.ejecutar(), 0, self.logs)
+        p = self.sueldos()["p"]
+        self.assertEqual(p["cido-100"]["tipo"], "bases")
+        self.assertEqual((p["cido-100"]["min"], p["cido-100"]["max"]), (25000.0, 25000.0))
+        self.assertEqual(p["cido-100"]["fuente_url"], "https://bop.example.cat/100.pdf")
+        self.assertEqual(p["cido-101"]["tipo"], "tabla")
+        self.assertIn("CE no publicado", p["cido-101"]["avisos"])
+        self.assertEqual(p["cido-102"]["tipo"], "estimacion")
+        self.assertNotIn("cido-103", p)
+        self.assertEqual(p["cido-104"]["tipo"], "rpt")
+        self.assertEqual(p["cido-104"]["min"],
+                         float(sl.bruto_anual("14394.24", "874.83", "6600.12", "9000")))
+        self.assertEqual(p["cido-105"]["avisos"], ["grupo sin precisar"])
+        self.assertEqual(p["cido-106"]["tipo"], "estimacion")  # bases sin cifras
+
+    def test_contrato_del_json(self):
+        self.ejecutar()
+        d = self.sueldos()
+        self.validar_contrato(d, {r["id"] for r in PLAZAS})
+        m = d["meta"]
+        self.assertEqual(m["anio_tablas"], 2026)
+        self.assertEqual(m["conteo_por_tipo"], {"bases": 1, "rpt": 1, "tabla": 1, "estimacion": 3, "sin_sueldo": 1})
+        self.assertEqual(m["trienio_anual"]["A1"], 706.6)
+        self.assertFalse(m["parcial"])
+        self.assertTrue(all(sl.es_url_http(f["url"]) for f in m["fuentes"]))
+
+    def validar_contrato(self, d, ids):
+        self.assertLessEqual(set(d["p"]), ids)
+        for i, e in d["p"].items():
+            self.assertIn(e["tipo"], sl.TIPOS, i)
+            self.assertRegex(e["fuente_url"], r"^https?://\S+$", i)
+            self.assertLessEqual(e["min"], e["max"], i)
+            self.assertGreater(e["min"], 0, i)
+            self.assertLessEqual(set(e), {"min", "max", "tipo", "desglose", "fuente_url", "avisos"}, i)
+
+    def test_json_publicado_cumple_el_contrato(self):
+        real = RAIZ / "site" / "data" / "sueldos.json"
+        if not real.exists():
+            self.skipTest("todavía no hay sueldos.json publicado")
+        d = json.loads(real.read_text(encoding="utf-8"))
+        plazas = json.loads((RAIZ / "site" / "data" / "plazas.json").read_text(encoding="utf-8"))
+        self.validar_contrato(d, {r["id"] for r in plazas["plazas"]})
+
+    def test_tablas_web(self):
+        self.ejecutar()
+        t = json.loads((self.rutas.salida / "sueldos-tablas.json").read_text(encoding="utf-8"))
+        self.assertEqual([s["subgrupo"] for s in t["subgrupos"]], list(sl.SUBGRUPOS))
+        self.assertEqual(len(t["niveles_cd"]), 30)
+        self.assertTrue(any(r["bruto"] == 80325.64 for r in t["taula_general"]))
+        ente = next(e for e in t["entes"] if e["ente"] == "Ajuntament de Prova")
+        self.assertEqual((ente["n"], ente["n_con_sueldo"]), (3, 3))
+        self.assertEqual(ente["fuente_url"], "https://bop.example.cat/100.pdf")
+        for seccion in ("subgrupos", "niveles_cd", "taula_general", "laborales_vi_conveni", "mossos", "entes"):
+            for fila in t[seccion]:
+                if "rango" in fila or seccion != "entes":
+                    self.assertRegex(fila["fuente_url"], r"^https?://", seccion)
+        self.assertLess((self.rutas.salida / "sueldos-tablas.json").stat().st_size, 400_000)
+
+    def test_csv_por_tabla(self):
+        self.ejecutar()
+        for tabla, cols in bs.COLUMNAS.items():
+            with open(self.rutas.dir_csv / f"{tabla}.csv", encoding="utf-8", newline="") as f:
+                filas = list(csv.reader(f))
+            self.assertEqual(filas[0], cols, tabla)
+        texto = (self.rutas.dir_csv / "convocatorias_sueldo.csv").read_bytes()
+        self.assertNotIn(b"\r\n", texto)
+        with open(self.rutas.dir_csv / "puestos_rpt.csv", encoding="utf-8", newline="") as f:
+            codigos = [r["codigo"] for r in csv.DictReader(f)]
+        self.assertEqual(codigos, ["X123", "X125"])  # X124 ambiguo: descartado
+
+    def test_anio_siguiente_sin_tablas_avisa(self):
+        self.escribir_json(self.rutas.meta_plazas, {"generado": "2027-01-04T05:20:00+00:00"})
+        self.assertEqual(self.ejecutar(), 0)
+        m = self.sueldos()["meta"]
+        self.assertEqual(m["etiqueta_tablas"], "tablas 2026")
+        self.assertIn("2027", m["aviso_tablas"])
+        self.assertTrue(any("AVISO" in x for x in self.logs))
+
+
+class TestDeterminismo(Base):
+    def test_dos_ejecuciones_mismos_bytes(self):
+        self.ejecutar()
+        primera = self.salidas()
+        cache = self.rutas.cache_json.read_bytes()
+        self.ejecutar()
+        self.assertEqual(self.salidas(), primera)
+        self.assertEqual(self.rutas.cache_json.read_bytes(), cache)
+        self.assertGreaterEqual(len(primera), 9)
+
+    def test_desde_cero_en_otro_directorio_mismos_bytes(self):
+        self.ejecutar()
+        primera = self.salidas()
+        otro = Base("run")
+        otro.setUp()
+        try:
+            otro.ejecutar()
+            self.assertEqual(otro.salidas(), primera)
+        finally:
+            otro.tearDown()
+
+
+class TestGuardarrail(Base):
+    def test_sin_tabla_general_no_toca_nada(self):
+        self.ejecutar()
+        antes = self.salidas()
+        (self.rutas.tablas / "estado_2026_sueldo_trienios.csv").unlink()
+        self.assertEqual(self.ejecutar(), 3)
+        self.assertEqual(self.salidas(), antes)
+        self.assertTrue(any("guardarraíl" in x for x in self.logs))
+
+    def test_sin_tablas_en_la_primera_ejecucion_no_escribe(self):
+        (self.rutas.tablas / "gencat_funcionaris_2026_ce.csv").unlink()
+        self.assertEqual(self.ejecutar(), 3)
+        self.assertFalse((self.rutas.salida / "sueldos.json").exists())
+
+    def test_caida_de_mas_del_50_por_ciento(self):
+        self.ejecutar()
+        antes = self.salidas()
+        cache = dict(CACHE)
+        del cache["cido-100"], cache["cido-104"]
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        self.assertEqual(self.ejecutar(), 3)
+        self.assertEqual(self.salidas(), antes)
+
+    def test_caida_menor_pasa(self):
+        self.ejecutar()
+        cache = dict(CACHE)
+        del cache["cido-104"]
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        self.assertEqual(self.ejecutar(), 0)
+
+
+class TestSqlite(Base):
+    def test_sqlite_desde_csv(self):
+        self.ejecutar()
+        destino = self.raiz / "site" / "data" / "sueldos.sqlite"
+        conteos = bs.construir_sqlite(self.rutas.dir_csv, destino)
+        con = sqlite3.connect(destino)
+        try:
+            self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
+            for tabla in bs.COLUMNAS:
+                with open(self.rutas.dir_csv / f"{tabla}.csv", encoding="utf-8", newline="") as f:
+                    n = sum(1 for _ in csv.reader(f)) - 1
+                self.assertEqual(con.execute(f"SELECT count(*) FROM {tabla}").fetchone()[0], n, tabla)
+                self.assertEqual(conteos[tabla], n)
+            fila = con.execute("SELECT tipo, bruto_min_eur, fuente_url FROM convocatorias_sueldo "
+                               "WHERE id_cido='cido-100'").fetchone()
+            self.assertEqual(fila, ("bases", 25000.0, "https://bop.example.cat/100.pdf"))
+            with self.assertRaises(sqlite3.IntegrityError):
+                con.execute("INSERT INTO convocatorias_sueldo (id_cido, bruto_min_eur, bruto_max_eur, tipo, "
+                            "desglose_json, fuente_ids, fuente_url, anio_tablas, fecha_calculo) "
+                            "VALUES ('x', 1, 2, 'inventado', '{}', '[]', 'https://a', 2026, '2026-12-29')")
+        finally:
+            con.close()
+        self.assertEqual([p.name for p in destino.parent.glob(".sueldos-*")], [])
+
+
+class TestCachePorId(Base):
+    def test_segunda_ejecucion_con_red_caida_no_descarga(self):
+        fetch = FetchFalso(error=OSError("red caída"))
+        desc, _ = descargador(fetch)
+        self.assertEqual(self.ejecutar(sin_red=False, desc=desc), 0)
+        self.assertEqual(fetch.llamadas, [])
+        self.assertEqual(self.sueldos()["p"]["cido-100"]["tipo"], "bases")
+
+    def test_descarga_nueva_y_reutiliza(self):
+        docs = dict(DOCS, **{"cido-102": doc(102)})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
+        html = "<html><body><p>Retribució bruta anual: 21.500,00 €</p></body></html>".encode()
+        fetch = FetchFalso({"https://bop.example.cat/102.pdf": (200, {"content-type": "text/html"}, html)})
+        desc, _ = descargador(fetch)
+        self.assertEqual(self.ejecutar(sin_red=False, desc=desc), 0)
+        self.assertEqual(fetch.llamadas, ["https://bop.example.cat/102.pdf"])
+        e = self.sueldos()["p"]["cido-102"]
+        self.assertEqual((e["tipo"], e["min"]), ("bases", 21500.0))
+        cache = bs.leer_cache(self.rutas.cache_json)
+        self.assertEqual(cache["cido-102"]["id_doc"], "d102")
+        self.assertEqual(len(cache["cido-102"]["sha256"]), 64)
+        self.assertLessEqual(len(cache["cido-102"]["fragmento"]), 300)
+        fetch2 = FetchFalso(error=OSError("red caída"))
+        self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch2)[0]), 0)
+        self.assertEqual(fetch2.llamadas, [])
+
+    def test_error_se_reintenta_una_vez_y_luego_se_deja(self):
+        docs = dict(DOCS, **{"cido-102": doc(102)})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
+        llamadas = []
+        for _ in range(3):
+            fetch = FetchFalso({"https://bop.example.cat/102.pdf": (404, {}, b"")})
+            self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch)[0]), 0)
+            llamadas.append(len(fetch.llamadas))
+        self.assertEqual(llamadas, [1, 1, 0])
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-102"]["estado"], "error")
+        self.assertEqual(self.sueldos()["p"]["cido-102"]["tipo"], "estimacion")
+
+    def test_limite_y_parcial(self):
+        docs = dict(DOCS, **{"cido-102": doc(102), "cido-105": doc(105)})
+        self.escribir_json(self.rutas.docs, {"esquema": 1, "docs": docs})
+        fetch = FetchFalso()
+        self.assertEqual(self.ejecutar(sin_red=False, desc=descargador(fetch)[0], limite=1), 0)
+        self.assertEqual(fetch.llamadas, ["https://bop.example.cat/105.pdf"] * 1)  # el más reciente primero
+        self.assertTrue(self.sueldos()["meta"]["parcial"])
+
+    def test_nueva_version_del_extractor_reextrae_sin_red(self):
+        cache = dict(CACHE)
+        cache["cido-106"] = dict(cache["cido-106"], extractor=sl.EXTRACTOR_VERSION - 1)
+        self.rutas.cache_json.write_text(bs.serializar_cache(cache), encoding="utf-8")
+        pdf = self.rutas.cache_dir / "bases" / "d106.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"%PDF-1.4 falso")
+        fetch = FetchFalso(error=OSError("red caída"))
+        self.ejecutar(sin_red=False, desc=descargador(fetch)[0],
+                      pdftotext=lambda ruta: "Retribució bruta anual: 41.000,00 €")
+        self.assertEqual(fetch.llamadas, [])
+        self.assertEqual(self.sueldos()["p"]["cido-106"]["min"], 41000.0)
+        self.assertEqual(bs.leer_cache(self.rutas.cache_json)["cido-106"]["extractor"], sl.EXTRACTOR_VERSION)
+
+
+class TestDescargaCortes(unittest.TestCase):
+    def test_pausa_de_un_segundo_por_host(self):
+        fetch = FetchFalso({"https://a.cat/1": (200, {}, b"x"), "https://a.cat/2": (200, {}, b"y"),
+                            "https://b.cat/1": (200, {}, b"z")})
+        desc, reloj = descargador(fetch)
+        desc.obtener("https://a.cat/1")
+        desc.obtener("https://b.cat/1")
+        desc.obtener("https://a.cat/2")
+        self.assertEqual(reloj.esperas, [1.0])
+
+    def test_429_respeta_retry_after(self):
+        respuestas = [(429, {"retry-after": "7"}, b""), (200, {}, b"ok")]
+
+        def fetch(url, timeout, max_bytes):
+            s, c, d = respuestas.pop(0)
+            return s, c, d, url
+        desc, reloj = descargador(fetch)
+        self.assertEqual(desc.obtener("https://a.cat/x")[0], b"ok")
+        self.assertIn(7.0, reloj.esperas)
+
+    def test_retry_after_acotado(self):
+        fetch = FetchFalso({"https://a.cat/x": (503, {"retry-after": "3600"}, b"")})
+        desc, reloj = descargador(fetch)
+        with self.assertRaises(bs.DescargaError):
+            desc.obtener("https://a.cat/x")
+        self.assertEqual(len(fetch.llamadas), bs.INTENTOS_HTTP)
+        self.assertLessEqual(max(reloj.esperas), bs.MAX_RETRY_AFTER_S)
+
+    def test_404_sin_reintentos_y_errores_de_red_con_espera_creciente(self):
+        fetch = FetchFalso({"https://a.cat/x": (404, {}, b"")})
+        desc, _ = descargador(fetch)
+        with self.assertRaises(bs.DescargaError):
+            desc.obtener("https://a.cat/x")
+        self.assertEqual(len(fetch.llamadas), 1)
+        fetch = FetchFalso(error=TimeoutError())
+        desc, reloj = descargador(fetch)
+        with self.assertRaises(bs.DescargaError):
+            desc.obtener("https://a.cat/y")
+        self.assertEqual(reloj.esperas, [2.0, 4.0])
+
+    def test_solo_http(self):
+        desc, _ = descargador(FetchFalso())
+        for url in ("file:///etc/passwd", "javascript:alert(1)", "ftp://a/b"):
+            with self.assertRaises(bs.DescargaError):
+                desc.obtener(url)
+
+    def test_html_a_texto_y_enlaces_pdf(self):
+        h = (b'<html><script>var x="Retribuci\xc3\xb3 bruta anual: 99.999,00 \xe2\x82\xac"</script>'
+             b'<p>Sou <b>base</b></p><a href="/docs/bases.pdf">Bases</a><a href="javascript:x.pdf">x</a></html>')
+        self.assertNotIn("99.999", bs.html_a_texto(h))
+        self.assertIn("Sou base", bs.html_a_texto(h))
+        self.assertEqual(bs.enlaces_pdf(h, "https://seu.example.cat/anunci/1"),
+                         ["https://seu.example.cat/docs/bases.pdf"])
+
+
+if __name__ == "__main__":
+    unittest.main()
