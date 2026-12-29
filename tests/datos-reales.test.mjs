@@ -11,6 +11,10 @@ import {
 import { ocultarCaducadas, hoyISO } from '../site/js/fechas.js';
 import { prepararMunicipios, buscarMunicipios } from '../site/js/texto.js';
 import { agruparPorPunto, calcularDistancias } from '../site/js/geo.js';
+import { infoSueldo, adjuntarSueldos, etiquetaTablas, conCifra } from '../site/js/sueldos.js';
+import { sueldoHTML } from '../site/js/tarjeta.js';
+import { resumenSueldo } from '../site/js/filtros.js';
+import { comprobarHTML } from './html-seguro.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(join(RAIZ, p), 'utf8'));
@@ -54,6 +58,34 @@ test('municipios.json: 947 municipios con coordenadas', () => {
   assert.equal(m.length, 947);
   assert.ok(m.every((x) => Number.isFinite(x.lat) && Number.isFinite(x.lon) && x.clave));
   assert.equal(buscarMunicipios(m, 'L’Hospitalet')[0].nombre, "l'Hospitalet de Llobregat");
+});
+
+test('sueldos.json real: la web acepta cada entrada y su HTML es seguro', () => {
+  const S = json('site/data/sueldos.json');
+  const tipos = {};
+  for (const [id, e] of Object.entries(S.p)) {
+    assert.match(id, /^cido-\d+$/);
+    const su = infoSueldo(e);
+    assert.ok(su, `${id}: la web descartaría la entrada`);
+    tipos[su.tipo] = (tipos[su.tipo] ?? 0) + 1;
+    comprobarHTML(sueldoHTML(su, { tablas: etiquetaTablas(S.meta) }));
+  }
+  for (const t of ['bases', 'rpt', 'tabla', 'estimacion', 'sin_dato']) assert.ok(tipos[t] > 0, t);
+  assert.equal(etiquetaTablas(S.meta), 'tablas 2026');
+});
+
+test('filtro y orden por sueldo con los datos reales por debajo de 300 ms', () => {
+  const t0 = performance.now();
+  const regs = adjuntarSueldos(ocultarCaducadas(prepararRegistros(PLAZAS.plazas), hoyISO()), json('site/data/sueldos.json'));
+  const ctx = { hoy: hoyISO(), hogar: null, distancias: new Map(), registros: regs };
+  const f = { ...filtrosPorDefecto(), sueldoMin: 30000 };
+  const res = filtrar(regs, f, ctx);
+  ordenar(res.principal, 'sueldo', ctx);
+  const rs = resumenSueldo(regs, f, ctx);
+  const ms = performance.now() - t0;
+  assert.ok(ms < 300, `${ms.toFixed(0)} ms`);
+  assert.ok(res.principal.length > 0);
+  assert.equal(rs.fuera, regs.filter((r) => !conCifra(r.su)).length);
 });
 
 test('cálculo en memoria con los datos reales por debajo de 300 ms', () => {

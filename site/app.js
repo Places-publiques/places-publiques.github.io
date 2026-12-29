@@ -1,8 +1,9 @@
 // Plazas públicas · Cataluña — interfaz (DOM + Leaflet). La lógica pura vive en ./js/*.js.
 import {
   ETIQUETAS, filtrosPorDefecto, prepararRegistros, filtrar, ordenar, chipsActivos, quitarChip,
-  limpiarFiltros, contarOpciones, opcionesDisponibles, sugerencias, hayFiltros,
+  limpiarFiltros, contarOpciones, opcionesDisponibles, sugerencias, hayFiltros, resumenSueldo,
 } from './js/filtros.js';
+import { adjuntarSueldos, etiquetaTablas, normalizarMinimo } from './js/sueldos.js';
 import {
   hoyISO, formatoFecha, infoPlazo, ocultarCaducadas, avisoDatosAntiguos, fechaComprobacion,
 } from './js/fechas.js';
@@ -38,6 +39,7 @@ const S = {
   f: filtrosPorDefecto(), hogar: null, distancias: new Map(), hoy: hoyISO(),
   sel: null, vista: 'lista', limite: BLOQUE, limiteSp: BLOQUE_SP,
   recuperados: false, picking: false, ultimo: null, kmClave: null, opener: null,
+  sueldosOk: false, tablas: etiquetaTablas(null),
 };
 const ctx = () => ({ hoy: S.hoy, hogar: S.hogar, distancias: S.distancias, registros: S.vigentes });
 const ordenEfectivo = () => (S.f.orden === 'dist' && !S.hogar ? 'plazo' : S.f.orden);
@@ -52,6 +54,8 @@ async function leerJSON(url) {
 async function cargar() {
   const lista = $('#lista');
   lista.setAttribute('aria-busy', 'true');
+  // En paralelo con plazas.json; si falla, la web funciona igual sin sueldos.
+  const pSueldos = leerJSON('./data/sueldos.json').catch(() => null);
   let plazas;
   try {
     plazas = await leerJSON('./data/plazas.json');
@@ -64,12 +68,15 @@ async function cargar() {
     $('#count').textContent = '';
     return;
   }
-  const [meta, munis] = await Promise.all([
+  const [meta, munis, sueldos] = await Promise.all([
     leerJSON('./data/meta.json').catch(() => null),
     leerJSON('./data/municipios.json').catch(() => null),
+    pSueldos,
   ]);
   S.meta = meta;
-  S.plazas = prepararRegistros(plazas.plazas ?? []);
+  S.sueldosOk = !!(sueldos && typeof sueldos.p === 'object' && sueldos.p);
+  S.tablas = etiquetaTablas(sueldos?.meta);
+  S.plazas = adjuntarSueldos(prepararRegistros(plazas.plazas ?? []), S.sueldosOk ? sueldos : null);
   S.municipios = munis ? prepararMunicipios(munis) : [];
   prepararVigentes();
   S.hogar = cargarHogar(almacen.get(CLAVE_HOGAR));
@@ -132,6 +139,7 @@ function render() {
   const chips = chipsActivos(S.f, c);
   pintarChips(chips);
   pintarContador(res, chips.length);
+  pintarNotaSueldo(resumenSueldo(S.vigentes, S.f, c), orden);
   pintarLista();
   pintarSinPunto();
   pintarPanel();
@@ -252,8 +260,39 @@ function pintarContador(res, nFiltros) {
   $('#applyBtn').textContent = total ? `Ver ${plural(total, 'convocatoria', 'convocatorias')}` : 'Ninguna convocatoria';
 }
 
+/**
+ * Junto al contador: el filtro de sueldo nunca oculta en silencio. Dice cuántas sin sueldo
+ * calculable quedan fuera (con «Incluirlas»), que con «Desde X €» se compara X y cómo ordena.
+ */
+function pintarNotaSueldo(rs, orden) {
+  const el = $('#salNota');
+  const partes = [];
+  const porSueldo = orden === 'sueldo' || orden === 'sueldo_asc';
+  if (!S.sueldosOk && (rs.activo || porSueldo)) {
+    partes.push('<span>No se han podido cargar los sueldos.</span>');
+  } else {
+    if (rs.fuera) {
+      partes.push(`<span><b>${fmtN(rs.fuera)}</b> sin sueldo calculable fuera del filtro</span> <button type="button" class="btn-link" data-act="incl-sin">Incluirlas</button>`);
+    } else if (rs.inclSin && rs.sinCifra) {
+      partes.push(`<span>Incluidas ${plural(rs.sinCifra, 'convocatoria', 'convocatorias')} sin sueldo calculable</span> <button type="button" class="btn-link" data-act="excl-sin">Quitarlas</button>`);
+    }
+    if (rs.activo && rs.incompletos) {
+      partes.push(`<span>${plural(rs.incompletos, 'cifra', 'cifras')} con CE no publicado: se compara el «desde».</span>`);
+    }
+    if (porSueldo) {
+      const detras = [];
+      if (rs.parciales) detras.push(`las ${fmtN(rs.parciales)} de jornada parcial`);
+      if (rs.sinCifra && (!rs.activo || rs.inclSin)) detras.push('las que no tienen cifra');
+      partes.push(`<span>Orden por sueldo (tablas 2026)${detras.length ? `: primero jornada completa; después ${detras.join(' y, al final, ')}` : ''}.</span>`);
+    }
+  }
+  const html = partes.join(' ');
+  el.hidden = !html;
+  if (el.innerHTML !== html) el.innerHTML = html;
+}
+
 // ───────────────────────── Tarjetas (HTML en ./js/tarjeta.js) ─────────────────────────
-const ctxTarjeta = () => ({ hoy: S.hoy, hogar: S.hogar, distancias: S.distancias, sel: S.sel });
+const ctxTarjeta = () => ({ hoy: S.hoy, hogar: S.hogar, distancias: S.distancias, sel: S.sel, sueldos: S.sueldosOk, tablas: S.tablas });
 
 function pintarLista() {
   const { lista, res } = S.ultimo;
@@ -333,11 +372,32 @@ function pintarPanel() {
   }).join('');
   const q = $('#q');
   if (document.activeElement !== q && q.value !== S.f.q) q.value = S.f.q;
+  pintarPanelSueldo();
+}
+
+function pintarPanelSueldo() {
+  const fs = $('#fgSueldo');
+  fs.disabled = !S.sueldosOk;
+  $('#fSueldoErr').hidden = S.sueldosOk;
+  const campo = $('#fSueldo');
+  if (document.activeElement !== campo) campo.value = S.f.sueldoMin ? String(S.f.sueldoMin) : '';
+  $$('.chips[data-f="sueldo"] .chip').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === S.f.sueldoMin)));
+  $('#fEstim').checked = S.f.estimaciones !== false;
+  $$('#sort [value^="sueldo"]').forEach((o) => { o.disabled = !S.sueldosOk; });
+}
+
+function fijarSueldoMin(valor) {
+  const n = normalizarMinimo(valor);
+  if (n === S.f.sueldoMin) return;
+  setFiltros({ ...S.f, sueldoMin: n, inclSin: n > 0 ? S.f.inclSin : false }, { desdePanel: true });
 }
 
 function alternarChip(grupo, v) {
   const f = { ...S.f };
-  if (grupo === 'plazo') f.plazo = f.plazo === Number(v) ? null : Number(v);
+  if (grupo === 'sueldo') {
+    f.sueldoMin = f.sueldoMin === Number(v) ? 0 : normalizarMinimo(v);
+    if (!f.sueldoMin) f.inclSin = false;
+  } else if (grupo === 'plazo') f.plazo = f.plazo === Number(v) ? null : Number(v);
   else if (grupo === 'bolsa') f.bolsa = !f.bolsa;
   else f[grupo] = f[grupo].includes(v) ? f[grupo].filter((x) => x !== v) : [...f[grupo], v];
   setFiltros(f, { desdePanel: true });
@@ -870,6 +930,7 @@ function limpiar() {
   S.limiteSp = BLOQUE_SP;
   $('#q').value = '';
   $('#fAntes').value = '';
+  $('#fSueldo').value = '';
   render();
   toast('Filtros quitados.');
 }
@@ -932,6 +993,8 @@ function onAct(e) {
       $$('#listaSp .card')[desde]?.focus();
       break;
     }
+    case 'incl-sin': setFiltros({ ...S.f, inclSin: true }); break;
+    case 'excl-sin': setFiltros({ ...S.f, inclSin: false }); break;
     case 'fit': ajustarCataluna(); break;
     case 'gohome': if (S.hogar) centrarEnHogar(); else abrirHogar(); break;
     case 'retry': cargar(); break;
@@ -970,6 +1033,14 @@ function enlazarEventos() {
   $('#sort').addEventListener('change', (e) => { S.f = { ...S.f, orden: e.target.value }; render(); });
   $('#fNp').addEventListener('change', (e) => setFiltros({ ...S.f, minPlazas: Number(e.target.value) }, { desdePanel: true }));
   $('#fAntes').addEventListener('change', (e) => setFiltros({ ...S.f, antes: e.target.value || null }, { desdePanel: true }));
+  let ts = null;
+  $('#fSueldo').addEventListener('input', (e) => {
+    clearTimeout(ts);
+    const v = e.target.value;
+    ts = setTimeout(() => fijarSueldoMin(v), 600);
+  });
+  $('#fSueldo').addEventListener('change', (e) => { clearTimeout(ts); fijarSueldoMin(e.target.value); });
+  $('#fEstim').addEventListener('change', (e) => setFiltros({ ...S.f, estimaciones: e.target.checked }, { desdePanel: true }));
   let raf = 0;
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'km') return;

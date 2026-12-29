@@ -8,6 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Plazas públicas · Cataluña</title>
 <link rel="preload" href="./data/plazas.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./data/sueldos.json" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="./vendor/leaflet.markercluster/MarkerCluster.css">
 <link rel="stylesheet" href="./styles.css">
@@ -69,6 +70,24 @@
               <dt>AP</dt><dd>Agrupaciones profesionales: sin titulación exigida.</dd>
             </dl>
           </details>
+        </fieldset>
+        <fieldset class="f-group" id="fgSueldo">
+          <legend>Sueldo bruto anual mínimo</legend>
+          <div class="sal-input">
+            <label class="sr" for="fSueldo">Sueldo bruto anual mínimo, en euros</label>
+            <input id="fSueldo" class="txt" type="number" inputmode="numeric" min="0" max="200000" step="1000" placeholder="Ej.: 30000" autocomplete="off">
+            <span class="sal-unit" aria-hidden="true">€/año</span>
+          </div>
+          <div class="chips" data-f="sueldo">
+            <button type="button" class="chip" data-v="25000" aria-pressed="false">25.000 €</button>
+            <button type="button" class="chip" data-v="30000" aria-pressed="false">30.000 €</button>
+            <button type="button" class="chip" data-v="35000" aria-pressed="false">35.000 €</button>
+            <button type="button" class="chip" data-v="40000" aria-pressed="false">40.000 €</button>
+            <button type="button" class="chip" data-v="50000" aria-pressed="false">50.000 €</button>
+          </div>
+          <label class="f-check"><input id="fEstim" type="checkbox" checked> Incluir estimaciones</label>
+          <p class="f-hint">Con un rango se compara el máximo; con «Desde X € + CE no publicado», se compara X. Las convocatorias sin sueldo calculable no se ocultan en silencio: junto al contador verás cuántas quedan fuera. Bruto sin trienios, tablas 2026.</p>
+          <p class="f-hint" id="fSueldoErr" role="status" hidden>No se han podido cargar los sueldos: este filtro no está disponible.</p>
         </fieldset>
         <fieldset class="f-group">
           <legend>Tipo de ente</legend>
@@ -141,10 +160,13 @@
               <option value="plazo">Cierra antes</option>
               <option value="dist">Más cerca</option>
               <option value="pub">Más recientes</option>
+              <option value="sueldo">Sueldo: mayor primero</option>
+              <option value="sueldo_asc">Sueldo: menor primero</option>
             </select>
           </label>
         </div>
       </div>
+      <p class="salnota" id="salNota" aria-live="polite" hidden></p>
       <p class="f-hint distnote" id="distnote" hidden></p>
     </section>
 
@@ -213,6 +235,15 @@
     <p>Cada punto del mapa es la <b>sede del ente convocante</b>, no el lugar del puesto: las de la Generalitat o las universidades suelen caer en Barcelona aunque el puesto esté en otro sitio. Las distancias son <b>en línea recta</b> hasta esa sede. Las convocatorias estatales y las que no tienen sede en Cataluña van aparte, sin punto en el mapa.</p>
     <h3>Privacidad</h3>
     <p>Tu hogar se guarda <b>solo en tu navegador</b> (localStorage) y nunca va en la dirección de la página, así que compartir un enlace no revela dónde vives. Con «Usar mi ubicación» se guarda un punto aproximado (unos 100 m). No usamos cookies, analítica ni rastreadores. El mapa descarga las teselas de OpenStreetMap.</p>
+    <h3>Sueldos</h3>
+    <p>Cada convocatoria muestra, si se puede calcular, el <b>bruto anual sin trienios</b>: sueldo base, dos pagas extra, complemento de destino (CD) y complemento específico (CE). No incluye trienios, productividad, gratificaciones ni pluses. Las cifras usan las <b>tablas 2026</b> (las de 2027 aún no están publicadas). La etiqueta dice de dónde sale:</p>
+    <ul>
+      <li><b>Según bases</b>: lo dicen las bases de la convocatoria (extraído automáticamente: compruébalo en las bases).</li>
+      <li><b>Registro de puestos</b>: el código del puesto coincide con uno solo de la RLT de la Generalitat.</li>
+      <li><b>Tabla oficial</b>: tablas retributivas oficiales; «Desde X € + CE no publicado» si las bases solo dan el CD.</li>
+      <li><b>Estimación (referencia Generalitat)</b>: solo se conoce el grupo; rango de los funcionarios de administración general de la Generalitat. Solo para funcionarios de Generalitat, ayuntamientos, consells y diputaciones.</li>
+      <li><b>Sueldo no publicado</b>: no hay una referencia oficial aplicable; consulta las bases.</li>
+    </ul>
     <h3>Grupos</h3>
     <p>A1 y A2: título universitario · A: A1 o A2 sin precisar · B: técnico superior de FP · C1: bachillerato o técnico de FP · C2: ESO · AP: agrupaciones profesionales, sin titulación exigida.</p>
     <h3>Atribuciones</h3>
@@ -221,6 +252,7 @@
       <li>Teselas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL).</li>
       <li>Convocatorias: CIDO – Diputació de Barcelona (CC BY 4.0).</li>
       <li>Municipios: ICGC / Dades obertes de Catalunya.</li>
+      <li>Sueldos: cuantías retributivas 2026 de la SEPG (Ministerio de Hacienda), taules retributives y RLT de la Generalitat (Dades obertes de Catalunya) y bases de cada convocatoria. La base de datos derivada se ofrece con CC BY 4.0.</li>
     </ul>
   </div>
 </dialog>
