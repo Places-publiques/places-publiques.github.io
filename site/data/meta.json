@@ -1,0 +1,42 @@
+{
+ "actualizacion": "diaria",
+ "esquema": 1,
+ "fuentes": [
+  {
+   "api": "https://api.diba.cat/dadesobertes/cido/v1/",
+   "id": "cido",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+   "nombre": "CIDO – Diputació de Barcelona",
+   "url": "https://cido.diba.cat/"
+  },
+  {
+   "actualizado": "2024-11-27",
+   "id": "municipios",
+   "licencia": "Llicència oberta d'ús d'informació – Catalunya",
+   "nombre": "Caps de municipi de Catalunya georeferenciats (ICGC) – Dades obertes de Catalunya",
+   "url": "https://analisi.transparenciacatalunya.cat/Sector-P-blic/Caps-de-municipi-de-Catalunya-georeferenciats/wpyq-we8x"
+  },
+  {
+   "id": "osm",
+   "licencia": "ODbL",
+   "nombre": "OpenStreetMap (teselas del mapa)",
+   "url": "https://www.openstreetmap.org/copyright"
+  }
+ ],
+ "generado": "2026-12-29T08:24:28+00:00",
+ "geo_origen": {
+  "cataluna_sin_municipio": 1,
+  "centroide_municipio": 1,
+  "estatal_sin_ubicacion": 121,
+  "nombre_ente": 1,
+  "sede_ente": 1523,
+  "sin_ubicacion": 1,
+  "toponimo_titulo": 9
+ },
+ "n_abiertas": 1449,
+ "n_pendientes": 208,
+ "n_registros": 1657,
+ "n_sin_ubicacion": 123,
+ "n_ubicados": 1534
+}
