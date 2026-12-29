@@ -131,8 +131,10 @@ python3 scripts/medir_extractor.py                   # precisión del extractor 
   forma del icono y por el borde (no solo por el color; funciona en claro y oscuro): «Según bases»
   (círculo), «Registro de puestos» (cuadrado), «Tabla oficial» (rombo), «Estimación (referencia
   Generalitat)» (círculo hueco, borde discontinuo) y «Sueldo no publicado» (raya, borde punteado, con
-  enlace a las bases). Sin entrada en `sueldos.json`: «Sin sueldo calculable». `incompleto`: «Desde
-  X € + CE no publicado». `extraccion_dudosa`: «extraído automáticamente, compruébalo en las bases».
+  enlace a las bases). Sin entrada en `sueldos.json`: «Sin sueldo calculable». `incompleto`: etiqueta
+  «Tabla oficial · cifra parcial» y «Desde X € + complemento específico no publicado» (o «… en
+  puntos, no convertido»). Estimación de una sola cifra: «≈X €». `extraccion_dudosa`: «extraído
+  automáticamente, compruébalo en las bases».
   La jornada parcial va junto a la cifra y todo lleva «tablas 2026». «Desglose del sueldo» (un
   `<details>`): sueldo, pagas extra, CD, CE (o «No publicado»), CE de referencia no oficial, jornada,
   avisos, enlace a la fuente y la nota «sin trienios».

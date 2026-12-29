@@ -16,10 +16,19 @@ export const ETIQUETA_TIPO = {
 /** Convocatoria sin entrada en sueldos.json (p. ej. funcionario sin grupo). */
 export const SIN_SUELDO = 'Sin sueldo calculable';
 
+/** Etiqueta de una cifra «desde» (solo CD): que no se lea como cifra completa. */
+export const ETIQUETA_INCOMPLETO = 'Tabla oficial · cifra parcial';
+
+/** Etiqueta de fiabilidad visible de una convocatoria (`su` = infoSueldo o null). */
+export function etiquetaSueldo(su) {
+  if (!su) return SIN_SUELDO;
+  return su.incompleto ? ETIQUETA_INCOMPLETO : ETIQUETA_TIPO[su.tipo];
+}
+
 export const ATAJOS_SUELDO = [25000, 30000, 35000, 40000, 50000];
 export const MAX_SUELDO_FILTRO = 200000;
 
-const CAMPOS_DESGLOSE = ['sueldo', 'extras', 'cd', 'ce', 'ce_referencia_p90', 'complemento_grupo'];
+const CAMPOS_DESGLOSE = ['sueldo', 'extras', 'cd', 'ce', 'ce_puntos', 'ce_referencia_p90', 'complemento_grupo'];
 const MAX_AVISOS = 10;
 
 const tiene = (o, k) => o != null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
@@ -97,11 +106,15 @@ export function fmtEuros(n) {
 export function textoCifra(su) {
   if (!su) return SIN_SUELDO;
   if (!conCifra(su)) return ETIQUETA_TIPO.sin_dato;
-  if (su.incompleto) return `Desde ${fmtEuros(su.min)} + CE no publicado`;
+  if (su.incompleto) {
+    const ce = 'ce_puntos' in su.desglose ? 'en puntos, no convertido' : 'no publicado';
+    return `Desde ${fmtEuros(su.min)} + complemento específico ${ce}`;
+  }
   if (su.max != null && Math.round(su.max) !== Math.round(su.min)) {
     return `${fmtEuros(su.min).slice(0, -2)} – ${fmtEuros(su.max)}`;
   }
-  return fmtEuros(su.min);
+  // Una estimación de una sola cifra (p10 = p50) sigue siendo aproximada.
+  return `${su.tipo === 'estimacion' ? '≈' : ''}${fmtEuros(su.min)}`;
 }
 
 /** «tablas 2026» (o el año de las tablas que diga meta), nunca un texto arbitrario. */

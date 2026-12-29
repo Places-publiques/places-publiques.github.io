@@ -3,7 +3,7 @@
 import { ETIQUETAS } from './filtros.js';
 import { infoPlazo, formatoFecha } from './fechas.js';
 import { formatoKm } from './geo.js';
-import { ETIQUETA_TIPO, SIN_SUELDO, textoCifra, fmtEuros, conCifra } from './sueldos.js';
+import { etiquetaSueldo, textoCifra, fmtEuros, conCifra } from './sueldos.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -114,7 +114,8 @@ function desgloseHTML(su, tablas) {
     if ('complemento_grupo' in d) fila('Complemento de grupo', esc(fmtEuros(d.complemento_grupo)));
     if ('extras' in d) fila('Pagas extra (2)', esc(fmtEuros(d.extras)));
     if ('cd' in d) fila('Complemento de destino (CD)', esc(fmtEuros(d.cd)));
-    if (d.ce === null || su.incompleto) fila('Complemento específico (CE)', 'No publicado');
+    if ('ce_puntos' in d) fila('Complemento específico (CE)', `${esc(String(d.ce_puntos).replace('.', ','))} puntos (no convertido a euros)`);
+    else if (d.ce === null || su.incompleto) fila('Complemento específico (CE)', 'No publicado');
     else if ('ce' in d) fila('Complemento específico (CE)', esc(fmtEuros(d.ce)));
     if ('ce_referencia_p90' in d) {
       fila('CE de referencia', `${esc(fmtEuros(d.ce_referencia_p90))} <small>(p90 de la taula general de la Generalitat; no oficial, no se suma)</small>`);
@@ -138,7 +139,7 @@ function desgloseHTML(su, tablas) {
  */
 export function sueldoHTML(su, { tablas = 'tablas 2026' } = {}) {
   const tipo = su ? su.tipo : 'ninguno';
-  const tag = `<span class="sal-tag">${forma(tipo)}<span>${esc(su ? ETIQUETA_TIPO[su.tipo] : SIN_SUELDO)}</span></span>`;
+  const tag = `<span class="sal-tag">${forma(tipo)}<span>${esc(etiquetaSueldo(su))}</span></span>`;
   if (!su) return `<div class="c-sal sal-ninguno">${tag}</div>`;
   let cuerpo = '';
   if (conCifra(su)) {
