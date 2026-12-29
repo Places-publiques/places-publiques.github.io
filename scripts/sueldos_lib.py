@@ -19,7 +19,7 @@ import urllib.parse
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-EXTRACTOR_VERSION = 6  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
+EXTRACTOR_VERSION = 7  # súbase al cambiar el extractor: la caché se reextrae (o se redescarga)
 SUBGRUPOS = ("A1", "A2", "B", "C1", "C2", "AP")
 SUBGRUPOS_ESTIMACION = ("A1", "A2", "C1", "C2", "AP")
 # Intervalos de nivel de CD por subgrupo de la función pública catalana (A1 20–30, A2 16–26,
@@ -47,6 +47,7 @@ AVISO_CD_FUERA = "nivel de CD fuera del intervalo del subgrupo: no se usa"
 AVISO_JORNADA_MIXTA = ("jornada parcial: el CE de las bases no se suma al sueldo y al CD de las tablas "
                        "(son de otra jornada)")
 AVISO_BLOQUE_SUBGRUPO = "importe tomado del bloque del subgrupo"
+AVISO_CE_PAGAS = "Las bases no dicen si el complemento se cobra en 12 o 14 pagas"
 FICHERO_VI_ENTES = "gencat_laborals_vi_conveni_entes.csv"
 CENT = Decimal("0.01")
 CERO = Decimal(0)
@@ -326,7 +327,7 @@ def ambito_tabla(tipo_ente: str | None) -> str:
 
 
 def extraccion_vacia(url=None, **extra) -> dict:
-    ex = {"url": url, "formato": None, "cd": [], "ce": [], "ce_puntos": [], "bruto": [], "grupo": [],
+    ex = {"url": url, "formato": None, "cd": [], "ce": [], "ce_puntos": [], "ce_pagas": [], "bruto": [], "grupo": [],
           "vi_conveni": False, "subgrupo_vi": [], "jornadas": False, "jornada": None, "codigos_lloc": [],
           "metodo": "documento", "fragmento": "", "avisos": [], "descartados": 0}
     ex.update(extra)
@@ -449,7 +450,19 @@ def calcular_plaza(reg: dict, ex: dict | None, t: Tablas, rpt: dict) -> dict | N
                 avisos.append(AVISO_VARIOS)
                 return sin_dato()
             v, per, _ = ces[0]
-            ce_anual = Decimal(str(v)) * (14 if per == "mensual" else 1)
+            pagas = sorted(set(ex.get("ce_pagas") or []))
+            if per == "mensual" and pagas not in ([12], [14]):
+                # J-B1: CE mensual y las bases no dicen en cuántas pagas (ni hay bruto que lo
+                # confirme): rango con CE × 12 y CE × 14; el CE no se presenta como cifra cerrada.
+                b12 = bruto_funcionario(t, amb, sub, cds[0], Decimal(str(v)) * 12)
+                b14 = bruto_funcionario(t, amb, sub, cds[0], Decimal(str(v)) * 14)
+                desglose = {k: b14["desglose"][k] for k in ("sueldo", "extras", "cd")}
+                desglose.update(ce_min=b12["desglose"]["ce"], ce_max=b14["desglose"]["ce"])
+                base["nivel_cd"] = cds[0]
+                avisos.append(AVISO_CE_PAGAS)
+                return salida("bases", b12["bruto"], b14["bruto"], desglose, url_bases,
+                              fuente_bases + _fuentes_tabla(amb))
+            ce_anual = Decimal(str(v)) * (pagas[0] if per == "mensual" else 1)
             b = bruto_funcionario(t, amb, sub, cds[0], ce_anual)
             base.update({"nivel_cd": cds[0], "ce_anual": _f(ce_anual)})
             return salida("bases", b["bruto"], b["bruto"], b["desglose"], url_bases,
@@ -564,6 +577,9 @@ P_CE = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,120}?" + NUM +
 P_CE_PUNTOS = re.compile(_COMP + r"\s+espec[íi]fic[o]?\b(?:(?!\n\n).){0,60}?(?<![\d.,])"
                          r"((?:\d{1,3}(?:\.\d{3})+|\d{1,4})(?:,\d{1,2})?)\s*(?:punts|puntos)\b", re.I | re.S)
 P_POR_PUNTO = re.compile(r"\s*/\s*punt", re.I)
+# Número de pagas del CE dicho por las bases junto al importe: «distribuïts en 14 pagues», «(12 pagues)».
+P_CE_PAGAS = re.compile(r"\b(12|14|dotze|catorze|doce|catorce)\s+(?:pagues|pagas|mensualitats|mensualidades)\b", re.I)
+NUM_PAGAS = {"12": 12, "14": 14, "dotze": 12, "doce": 12, "catorze": 14, "catorce": 14}
 # «CE: 1+ (860,38)»: código del puesto y el importe mensual entre paréntesis
 P_CE_PAREN = re.compile(r"\bCE\s*:\s*[\w+.]{1,6}\s*\(\s*" + NUM + r"\s*(?:€|euros?)?\s*\)")
 P_BRUTO = [
@@ -789,6 +805,7 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
         for c in brutos_ctx:
             horas |= set(P_HORAS.findall(c))
         ex["jornadas"] = len(horas) >= 2 or bool(re.search(r"jornada.{0,80}jornada", " ".join(brutos_ctx), re.I))
+    ex["ce_pagas"] = _ce_pagas(t1, {c[0] for c in ex["ce"]})
     ex["ce_puntos"] = _ce_puntos(t1, titulo)
     ex["grupo"] = sorted({_subgrupo(g) for g in P_GRUPO.findall(t1)})
     ex["vi_conveni"] = bool(P_VI_CONVENI.search(t1))
@@ -804,6 +821,16 @@ def extraer(texto: str, titulo: str | None = None, grupo: str | None = None,
     ex["descartados"] = v["descartados"]
     ex["jornada"] = jornada_parcial(t1)
     return ex
+
+
+def _ce_pagas(t1: str, valores: set) -> list[int]:
+    """Pagas del CE (12 o 14) que las bases dicen en los 80 caracteres que siguen al importe."""
+    pagas = set()
+    for m in P_CE.finditer(t1):
+        v = a_decimal(m.group(1))
+        if v is not None and round(float(v), 2) in valores:
+            pagas.update(NUM_PAGAS[x.lower()] for x in P_CE_PAGAS.findall(t1[m.end():m.end() + 80]))
+    return sorted(pagas)
 
 
 def _ce_puntos(t1: str, titulo: str | None) -> list[float]:
